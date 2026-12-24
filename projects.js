@@ -553,21 +553,25 @@ window.TAPEECO_PROJECTS = [
     descZh: "一键电路优化器，将全加器从 54 个门减少到 9 个门。",
   },
 
-  /* ===================== 4. Currently Building ===================== */
   {
-    section: "building",
+    section: "community",
     name: "TapeEcoHub",
     nameZh: "TapeEcoHub",
     logo: "assets/logos/tapeoutworld.jpg",
-    handle: "",
-    twitter: "",
+    handle: "@mdtoukib34567",
+    twitter: "https://x.com/mdtoukib34567",
     website: "https://tapeecohub.pages.dev",
+    url2: "https://github.com/mdtoukib34567/TapeEcoHub",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
     launchedAt: "2026-12-24",
     category: "Directory",
     tags: ["This Site", "Directory", "X Layer"],
     desc: "This community ecosystem and builder directory, tracking official tools, winners, non-winners and active builders on TapeOut and X Layer.",
     descZh: "本站：社区生态与建设者目录，追踪 TapeOut 与 X Layer 上的官方工具、获奖项目、未获奖项目与活跃建设者。",
   },
+
+  /* ===================== 4. Currently Building ===================== */
   {
     section: "building",
     name: "TapeGit Open-Source Builders",
