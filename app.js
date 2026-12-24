@@ -77,20 +77,20 @@
       ctaBtn: "Submit Your Project →",
       footerNote: "A community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
       modalTitle: "Submit Your Project",
-      modalSub: "Submit your project in one click — it is free for every builder.",
-      banner: "Free for all builders. After submitting on GitHub, our AI curator automatically verifies launch date, reward status, and category within ~1–2 minutes and publishes it to TapeEcoHub.",
+      modalSub: "Submit your project in one click — free for every builder, no login needed.",
+      banner: "Free for all builders. No login needed — after you submit, our AI curator automatically verifies launch date, reward status, and category within 1–3 minutes and publishes it to TapeEcoHub.",
       fName: "Project Name *", fNameZh: "Project Name (Chinese)", fSection: "Section", fCategory: "Category",
-      fHandle: "X / Twitter Username", fHandleHint: "@username, username or https://x.com/username all work", fUrl: "Website Link", fGithub: "GitHub Code Link (Optional)", fDesc: "Project Details", fDescPh: "Describe your project, its features, or recent updates…",
-      submitGh: "Submit for Auto-Review (GitHub)",
-      copyJson: "Copy JSON for manual edit",
-      ghNote: "GitHub opens in a new tab with your details pre-filled — just click “Create” to finish.",
-      ghOpened: "GitHub opened — click “Create” there to finish your submission.", fDescZh: "Description (Chinese)",
+      fHandle: "X / Twitter Username *", fHandleHint: "@username, username or https://x.com/username all work", fUrl: "Website Link", fGithub: "GitHub Code Link (Optional)", fDesc: "Project Details", fDescPh: "Describe your project, its features, or recent updates…",
+      submitProject: "Submit Project", submitting: "Submitting...",
+      submitOk: "Submitted! Auto-review will check and list your project in 1–3 minutes.",
+      submitFail: "Submission failed. Please check your connection and try again.",
+      errUrl: "Links must start with http:// or https://.", fDescZh: "Description (Chinese)",
       secBuilding: "Currently Building", secCommunity: "Community Builders (Non-Winners)", secWinners: "Award Winners", secEco: "TapeOut Ecosystem",
       generateBtn: "Generate Entry",
       outputLabel: "Your submission as JSON",
       copyBtn: "Copy", copied: "Copied!", copyFail: "Copy failed — select the text and copy it manually.",
       errName: "Please enter the project name.",
-      errUrl: "The URL must start with https:// (or leave it empty).",
+      errHandleRequired: "Please enter your X / Twitter username.",
       errHandle: "Please enter a valid X handle, e.g. @yourhandle.",
     },
     zh: {
@@ -134,20 +134,20 @@
       ctaBtn: "提交你的项目 →",
       footerNote: "由社区构建的 TapeOut 生态目录，并非 TapeOut 官方网站。",
       modalTitle: "提交你的项目",
-      modalSub: "一键提交你的项目——面向每一位开发者免费开放。",
-      banner: "面向所有开发者免费开放。在 GitHub 提交后，我们的 AI 审核员将在约 1–2 分钟内自动核验上线时间、获奖状态与分类，并自动发布到 TapeEcoHub。",
+      modalSub: "一键提交你的项目——面向每一位开发者免费开放，无需登录。",
+      banner: "面向所有开发者免费开放，无需登录。提交后，我们的 AI 审核员将在 1–3 分钟内自动核验上线时间、获奖状态与分类，并发布到 TapeEcoHub。",
       fName: "项目名称 *", fNameZh: "项目名称（中文）", fSection: "板块", fCategory: "分类",
-      fHandle: "X / Twitter 用户名", fHandleHint: "可填写 @username、username 或 https://x.com/username", fUrl: "项目网站链接", fGithub: "GitHub 代码链接（可选）", fDesc: "项目详细介绍", fDescPh: "详细介绍你的项目、功能或最新更新…",
-      submitGh: "提交自动审核 (GitHub)",
-      copyJson: "复制 JSON",
-      ghNote: "GitHub 将在新标签页打开并自动填好你的信息——点击 “Create” 即可完成提交。",
-      ghOpened: "已打开 GitHub——在那里点击 “Create” 即可完成提交。", fDescZh: "介绍（中文）",
+      fHandle: "X / Twitter 用户名 *", fHandleHint: "可填写 @username、username 或 https://x.com/username", fUrl: "项目网站链接", fGithub: "GitHub 代码链接（可选）", fDesc: "项目详细介绍", fDescPh: "详细介绍你的项目、功能或最新更新…",
+      submitProject: "提交项目", submitting: "提交中...",
+      submitOk: "已提交！自动审核将在 1–3 分钟内验证并上架您的项目。",
+      submitFail: "提交失败，请检查网络后重试。",
+      errUrl: "链接必须以 http:// 或 https:// 开头。", fDescZh: "介绍（中文）",
       secBuilding: "正在建设", secCommunity: "社区建设者（未获奖）", secWinners: "获奖项目", secEco: "TapeOut 生态系统",
       generateBtn: "生成条目",
       outputLabel: "你的提交内容（JSON）",
       copyBtn: "复制", copied: "已复制！", copyFail: "复制失败——请手动选中文本复制。",
       errName: "请输入项目名称。",
-      errUrl: "链接必须以 https:// 开头（或留空）。",
+      errHandleRequired: "请输入你的 X / Twitter 用户名。",
       errHandle: "请输入有效的 X 账号，例如 @yourhandle。",
     },
   };
@@ -250,6 +250,7 @@
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
     });
     $$(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
+    if (submitting) $("#submitBtn").textContent = t("submitting");
     fillCategorySelect();
     renderMobileTabs();
     renderSections();
@@ -526,54 +527,6 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  function q(s) { return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n") + '"'; }
-
-  function generateEntry(f) {
-    var name = f.name.value.trim();
-    var nameZh = f.nameZh ? (f.nameZh.value.trim() || name) : name;
-    var handle = normalizeHandle(f.handle.value);
-    handle = handle ? "@" + handle : "";
-    var url = normalizeUrl(f.url.value);
-    var gh = normalizeUrl(f.github ? f.github.value : "");
-    var lines = [
-      "  {",
-      "    section: " + q(f.section ? f.section.value : "building") + ",",
-      "    name: " + q(name) + ",",
-      "    nameZh: " + q(nameZh) + ",",
-      "    logo: " + q("") + ",",
-      "    handle: " + q(handle) + ",",
-      "    twitter: " + q(handle ? "https://x.com/" + handle.slice(1) : "") + ",",
-      "    website: " + q(url) + ",",
-      "    githubUrl: " + q(gh) + ",",
-      "    launchedAt: " + q("") + ",",
-      "    category: " + q(f.category ? f.category.value : "Tool") + ",",
-      "    tags: [],",
-      "    desc: " + q(f.desc.value.trim()) + ",",
-      "    descZh: " + q(f.descZh ? (f.descZh.value.trim() || f.desc.value.trim()) : f.desc.value.trim()) + ",",
-      "  },",
-    ];
-    return lines.join("\n");
-  }
-
-  function toast(msg) {
-    var el = $("#toast");
-    el.textContent = msg;
-    el.hidden = false;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.hidden = true; }, 1800);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
-      document.body.removeChild(ta);
-    });
-  }
-
   /* ---------------- events ---------------- */
   document.addEventListener("click", function (e) {
     var tab = e.target.closest(".tab");
@@ -595,9 +548,6 @@
       state.query = ""; $("#search").value = ""; $("#searchClear").hidden = true; renderSections(); $("#search").focus(); return;
     }
 
-    if (e.target.closest("#copyBtn")) {
-      copyText($("#outputCode").textContent).then(function () { toast(t("copied")); }, function () { toast(t("copyFail")); });
-    }
   });
 
   $("#search").addEventListener("input", function (e) {
@@ -606,7 +556,8 @@
     renderSections();
   });
 
-  var GH_ISSUES_NEW = "https://github.com/mdtoukib34567/TapeEcoHub/issues/new";
+  var SUBMIT_URL = "https://tapeecohub-submit.mdtoukibahmed.workers.dev/submit";
+  var submitting = false;
 
   function normalizeHandle(h) {
     h = String(h || "").trim()
@@ -620,87 +571,74 @@
     if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
     return u;
   }
-  function readForm(f) {
-    var handle = normalizeHandle(f.handle.value);
-    return {
-      name: f.name.value.trim(),
-      handle: handle ? "@" + handle : "",
-      twitter: handle ? "https://x.com/" + handle : "",
-      website: normalizeUrl(f.url.value),
-      githubUrl: normalizeUrl(f.github ? f.github.value : ""),
-      desc: f.desc.value.trim(),
-    };
+  function validUrl(u) {
+    if (!u) return true;
+    if (u.length > 300) return false;
+    try { var x = new URL(u); return x.protocol === "http:" || x.protocol === "https:"; } catch (e) { return false; }
   }
-  function buildJson(d, f) {
-    return JSON.stringify({
-      name: d.name,
-      handle: d.handle,
-      twitter: d.twitter,
-      website: d.website,
-      githubUrl: d.githubUrl,
-      description: d.desc,
-    }, null, 2);
-  }
-
-  function buildIssueUrl(d) {
-    var title = "[Submission] " + d.name;
-    var body = [
-      "### TapeEcoHub Project Submission",
-      "",
-      "- **Project Name:** " + d.name,
-      "- **X Handle:** " + (d.handle || "(none)"),
-      "- **X / Twitter:** " + (d.twitter || "(none)"),
-      "- **Website Link:** " + (d.website || "(none)"),
-      "- **GitHub Code Link:** " + (d.githubUrl || "(none)"),
-      "",
-      "### Project Details",
-      d.desc || "(none)",
-      "",
-      "---",
-      "_Submitted via the TapeEcoHub Submit Project form. Auto-review checks launch date, reward status and category._",
-    ].join("\n");
-    return GH_ISSUES_NEW + "?labels=submission&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  function showError(key, field) {
+    var err = $("#formError");
+    err.textContent = t(key);
+    err.hidden = false;
+    $("#formSuccess").hidden = true;
+    if (field) field.focus();
   }
   function validateForm(f) {
-    var err = $("#formError");
-    var d = readForm(f);
-    if (!d.name) { err.textContent = t("errName"); err.hidden = false; f.name.focus(); return null; }
-    if (d.handle && !/^[A-Za-z0-9_]{1,15}$/.test(d.handle.slice(1))) { err.textContent = t("errHandle"); err.hidden = false; f.handle.focus(); return null; }
-    err.hidden = true;
+    var name = f.name.value.trim();
+    var handle = normalizeHandle(f.handle.value);
+    var d = {
+      name: name,
+      handle: handle ? "@" + handle : "",
+      website: normalizeUrl(f.url.value),
+      github: normalizeUrl(f.github.value),
+      details: f.desc.value.trim(),
+      company: f.company ? f.company.value : "",
+    };
+    if (!d.name) { showError("errName", f.name); return null; }
+    if (!handle) { showError("errHandleRequired", f.handle); return null; }
+    if (!/^[A-Za-z0-9_]{1,15}$/.test(handle)) { showError("errHandle", f.handle); return null; }
+    if (!validUrl(d.website)) { showError("errUrl", f.url); return null; }
+    if (!validUrl(d.github)) { showError("errUrl", f.github); return null; }
+    $("#formError").hidden = true;
     return d;
   }
-  function submitToGitHub() {
+  function setSubmitting(on) {
+    submitting = on;
+    var btn = $("#submitBtn");
+    btn.disabled = on;
+    btn.textContent = t(on ? "submitting" : "submitProject");
+  }
+
+  function submitProject() {
+    if (submitting) return;
     var f = $("#submitForm");
     var d = validateForm(f);
     if (!d) return;
-    var url = buildIssueUrl(d);
-    var a = $("#ghSubmitLink");
-    if (a) a.href = url;
-    window.open(url, "_blank", "noopener");
-    toast(t("ghOpened"));
+    setSubmitting(true);
+    $("#formSuccess").hidden = true;
+
+    fetch(SUBMIT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(d),
+    })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return res.ok && j.ok === true; }); })
+      .then(function (ok) {
+        if (!ok) throw new Error("rejected");
+        f.reset();
+        var msg = $("#formSuccess");
+        msg.textContent = t("submitOk");
+        msg.hidden = false;
+      })
+      .catch(function () { showError("submitFail"); })
+      .then(function () { setSubmitting(false); });
   }
 
   $("#submitForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    submitToGitHub();
+    submitProject();
   });
 
-  document.addEventListener("click", function (e) {
-    if (e.target.closest("#jsonBtn")) {
-      var f = $("#submitForm");
-      var d = validateForm(f);
-      if (!d) return;
-      f.url.value = d.website;
-      if (f.github) f.github.value = d.githubUrl;
-      f.handle.value = d.handle;
-      $("#outputCode").textContent = buildJson(d, f);
-      $("#output").hidden = false;
-      copyText($("#outputCode").textContent).then(function () { toast(t("copied")); }, function () { toast(t("copyFail")); });
-      $("#output").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  });
-
-  window.TapeEcoHub = { buildIssueUrl: buildIssueUrl, buildJson: buildJson, launchInfo: launchInfo };
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !modal.hidden) closeModal();

@@ -94,39 +94,31 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
       <h2 id="modalTitle" data-i18n="modalTitle">Submit Your Project</h2>
-      <p class="modal-sub" data-i18n="modalSub">Fill in the form and generate a ready-to-paste projects.js entry. Copy it and send it to the TapeEcoHub maintainer, or add it yourself on GitHub.</p>
+      <p class="modal-sub" data-i18n="modalSub">Submit your project in one click — free for every builder, no login needed.</p>
 
       <div class="review-banner" role="note">
         <span class="review-banner-icon" aria-hidden="true">🤖</span>
         <div>
-          <p lang="en">Free for all builders. After submitting on GitHub, our AI curator automatically verifies launch date, reward status, and category within ~1–2 minutes and publishes it to TapeEcoHub.</p>
-          <p class="review-banner-alt" lang="zh-CN">面向所有开发者免费开放。在 GitHub 提交后，我们的 AI 审核员将在约 1–2 分钟内自动核验上线时间、获奖状态与分类，并自动发布到 TapeEcoHub。</p>
+          <p lang="en">Free for all builders. No login needed — after you submit, our AI curator automatically verifies launch date, reward status, and category within 1–3 minutes and publishes it to TapeEcoHub.</p>
+          <p class="review-banner-alt" lang="zh-CN">面向所有开发者免费开放，无需登录。提交后，我们的 AI 审核员将在 1–3 分钟内自动核验上线时间、获奖状态与分类，并发布到 TapeEcoHub。</p>
         </div>
       </div>
 
       <form id="submitForm" novalidate>
         <div class="form-grid">
-          <label class="full"><span data-i18n="fName">Project Name *</span><input name="name" required maxlength="80" autocomplete="off" /></label>
-          <label class="full"><span data-i18n="fHandle">X / Twitter Username</span><input name="handle" placeholder="@username" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" /><small class="field-hint" data-i18n="fHandleHint">@username, username or https://x.com/username all work</small></label>
+          <label class="full"><span data-i18n="fName">Project Name *</span><input name="name" required maxlength="100" autocomplete="off" /></label>
+          <label class="full"><span data-i18n="fHandle">X / Twitter Username *</span><input name="handle" required placeholder="@username" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" /><small class="field-hint" data-i18n="fHandleHint">@username, username or https://x.com/username all work</small></label>
           <label class="full"><span data-i18n="fUrl">Website Link</span><input name="url" type="url" inputmode="url" placeholder="https://yourproject.xyz" maxlength="300" autocomplete="off" /></label>
           <label class="full"><span data-i18n="fGithub">GitHub Code Link (Optional)</span><input name="github" type="url" inputmode="url" placeholder="https://github.com/username/repo" maxlength="300" autocomplete="off" /></label>
-          <label class="full"><span data-i18n="fDesc">Project Details</span><textarea name="desc" class="details-area" rows="6" maxlength="5000" data-i18n-placeholder="fDescPh" placeholder="Describe your project, its features, or recent updates…"></textarea></label>
+          <label class="full"><span data-i18n="fDesc">Project Details</span><textarea name="desc" class="details-area" rows="6" maxlength="2000" data-i18n-placeholder="fDescPh" placeholder="Describe your project, its features, or recent updates…"></textarea></label>
         </div>
-        <p class="form-error" id="formError" hidden></p>
+        <div class="hp-field" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off" /></label></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="form-success" id="formSuccess" role="status" hidden></p>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-gold" id="ghSubmitBtn"><span aria-hidden="true">⚡</span> <span data-i18n="submitGh">Submit for Auto-Review (GitHub)</span></button>
-          <button type="button" class="btn btn-ghost btn-sm" id="jsonBtn" data-i18n="copyJson">Copy JSON for manual edit</button>
+          <button type="submit" class="btn btn-gold" id="submitBtn" data-i18n="submitProject">Submit Project</button>
         </div>
-        <p class="gh-note"><a id="ghSubmitLink" href="https://github.com/mdtoukib34567/TapeEcoHub/issues/new?labels=submission" target="_blank" rel="noopener noreferrer" data-i18n="ghNote">GitHub opens in a new tab with your details pre-filled — just click “Create” to finish.</a></p>
       </form>
-
-      <div class="output" id="output" hidden>
-        <div class="output-head">
-          <span data-i18n="outputLabel">Your submission as JSON</span>
-          <button class="btn btn-cyan btn-sm" id="copyBtn" data-i18n="copyBtn">Copy</button>
-        </div>
-        <pre><code id="outputCode"></code></pre>
-      </div>
     </div>
   </div>
 
