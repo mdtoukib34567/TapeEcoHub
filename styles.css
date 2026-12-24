@@ -315,3 +315,54 @@ button { cursor: pointer; }
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== Upgrade: real logos, link buttons, age badges, auto-review modal ===== */
+.brand-logo {
+  display: block; width: 38px; height: 38px; border-radius: 11px; object-fit: cover;
+  border: 1.5px solid rgba(245, 166, 35, 0.75);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.12), 0 0 18px rgba(245, 166, 35, 0.45);
+}
+.avatar.has-logo { background: #0d111a; padding: 0; overflow: visible; }
+.avatar-img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 11px; }
+.avatar-img[hidden], .avatar-initials[hidden] { display: none; }
+.avatar-initials { display: grid; place-items: center; width: 100%; height: 100%; }
+
+.badges { align-items: flex-start; max-width: 48%; }
+.age-badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em;
+  border: 1px solid var(--line-strong); color: var(--muted); background: rgba(255, 255, 255, 0.03);
+}
+.age-badge.age-new { color: #34d399; border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.12); }
+.age-badge.age-recent { color: #f5c46b; border-color: rgba(245, 166, 35, 0.4); background: var(--gold-soft); }
+
+.card-link { min-height: 36px; cursor: pointer; }
+.card-link .li { font-size: 0.95rem; line-height: 1; }
+.card-link .arr { opacity: 0.6; font-size: 0.8rem; }
+.card-link.website { border-color: rgba(245, 166, 35, 0.45); color: #f5c46b; background: rgba(245, 166, 35, 0.07); }
+.card-link.website:hover { background: rgba(245, 166, 35, 0.16); border-color: var(--gold); color: #ffd98a; }
+.card-link.x { border-color: rgba(226, 232, 240, 0.28); color: #e6ebf3; background: rgba(255, 255, 255, 0.04); }
+.card-link.x:hover { border-color: #fff; color: #fff; background: rgba(255, 255, 255, 0.1); }
+.card-link.secondary { color: var(--muted); }
+
+.review-banner {
+  display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 18px; padding: 12px 14px;
+  border-radius: 12px; border: 1px solid rgba(245, 166, 35, 0.35);
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.12), rgba(56, 189, 248, 0.08));
+}
+.review-banner-icon { font-size: 1.3rem; line-height: 1.2; }
+.review-banner p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: #e6ebf3; }
+.review-banner .review-banner-alt { margin-top: 6px; color: #b6becd; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 18px; }
+.gh-note { margin: 10px 0 0; font-size: 0.78rem; color: var(--muted); text-align: right; }
+.gh-note a { color: var(--muted); text-decoration: underline dotted; }
+.gh-note a:hover { color: var(--cyan); }
+
+@media (max-width: 640px) {
+  .brand-logo { width: 32px; height: 32px; border-radius: 9px; }
+  .badges { max-width: 46%; }
+  .card-link { min-height: 40px; padding: 8px 12px; }
+  .modal-actions { justify-content: stretch; }
+  .modal-actions .btn { flex: 1 1 auto; }
+  .gh-note { text-align: left; }
+}

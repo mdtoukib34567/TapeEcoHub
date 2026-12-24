@@ -61,21 +61,27 @@
         cf: "⭐ TapeOut Community Foundation (@TapeOutCF) Special Grants — 100 BEM each",
       },
       badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", community: "Community", building: "Building", eco: "Official" },
-      visit: "Visit", github: "GitHub", onX: "X", noLink: "No public link yet",
+      visit: "Website", website: "Website", github: "GitHub", onX: "X / Twitter", noLink: "No public link yet",
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
       ctaBtn: "Submit Your Project →",
       footerNote: "A community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
       modalTitle: "Submit Your Project",
-      modalSub: "Fill in the form and generate a ready-to-paste projects.js entry. Copy it and send it to the TapeEcoHub maintainer, or add it yourself on GitHub.",
+      modalSub: "Submit your project in one click — it is free for every builder.",
+      banner: "Free for all builders. After submitting on GitHub, our AI curator automatically verifies launch date, reward status, and category within ~1–2 minutes and publishes it to TapeEcoHub.",
       fName: "Project Name *", fNameZh: "Project Name (Chinese)", fSection: "Section", fCategory: "Category",
-      fHandle: "X Handle", fUrl: "Website / GitHub URL", fDesc: "Description (English)", fDescZh: "Description (Chinese)",
+      fHandle: "X / Twitter Handle", fUrl: "Website URL (optional)", fDesc: "Short Description (optional)",
+      submitGh: "Submit for Auto-Review (GitHub)",
+      copyJson: "Copy JSON for manual edit",
+      ghNote: "GitHub opens in a new tab with your details pre-filled — just click “Create” to finish.",
+      ghOpened: "GitHub opened — click “Create” there to finish your submission.", fDescZh: "Description (Chinese)",
       secBuilding: "Currently Building", secCommunity: "Community Builders (Non-Winners)", secWinners: "Award Winners", secEco: "TapeOut Ecosystem",
       generateBtn: "Generate Entry",
       outputLabel: "Your projects.js entry — paste it before the final \"];\"",
       copyBtn: "Copy", copied: "Copied!", copyFail: "Copy failed — select the text and copy it manually.",
       errName: "Please enter the project name.",
       errUrl: "The URL must start with https:// (or leave it empty).",
+      errHandle: "Please enter a valid X handle, e.g. @yourhandle.",
     },
     zh: {
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
@@ -112,21 +118,27 @@
         cf: "⭐ TapeOut 社区基金会（@TapeOutCF）特别资助 — 每队 100 BEM",
       },
       badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", community: "社区项目", building: "建设中", eco: "官方" },
-      visit: "访问", github: "GitHub", onX: "X", noLink: "暂无公开链接",
+      visit: "官网", website: "官网", github: "GitHub", onX: "X / Twitter", noLink: "暂无公开链接",
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
       ctaBtn: "提交你的项目 →",
       footerNote: "由社区构建的 TapeOut 生态目录，并非 TapeOut 官方网站。",
       modalTitle: "提交你的项目",
-      modalSub: "填写表单并生成可直接粘贴的 projects.js 条目。复制后发送给 TapeEcoHub 维护者，或自行在 GitHub 上添加。",
+      modalSub: "一键提交你的项目——面向每一位开发者免费开放。",
+      banner: "面向所有开发者免费开放。在 GitHub 提交后，我们的 AI 审核员将在约 1–2 分钟内自动核验上线时间、获奖状态与分类，并自动发布到 TapeEcoHub。",
       fName: "项目名称 *", fNameZh: "项目名称（中文）", fSection: "板块", fCategory: "分类",
-      fHandle: "X 账号", fUrl: "官网 / GitHub 链接", fDesc: "介绍（英文）", fDescZh: "介绍（中文）",
+      fHandle: "X / Twitter 账号", fUrl: "官网链接（可选）", fDesc: "简短介绍（可选）",
+      submitGh: "提交自动审核 (GitHub)",
+      copyJson: "复制 JSON",
+      ghNote: "GitHub 将在新标签页打开并自动填好你的信息——点击 “Create” 即可完成提交。",
+      ghOpened: "已打开 GitHub——在那里点击 “Create” 即可完成提交。", fDescZh: "介绍（中文）",
       secBuilding: "正在建设", secCommunity: "社区建设者（未获奖）", secWinners: "获奖项目", secEco: "TapeOut 生态系统",
       generateBtn: "生成条目",
       outputLabel: "你的 projects.js 条目 — 粘贴到最后的 \"];\" 之前",
       copyBtn: "复制", copied: "已复制！", copyFail: "复制失败——请手动选中文本复制。",
       errName: "请输入项目名称。",
       errUrl: "链接必须以 https:// 开头（或留空）。",
+      errHandle: "请输入有效的 X 账号，例如 @yourhandle。",
     },
   };
 
@@ -166,6 +178,53 @@
     if (parts.length > 1) return (parts[0][0] + parts[1][0]).toUpperCase();
     return s.slice(0, 2).toUpperCase();
   }
+
+  /* Launch date / age badge. launchedAt: "YYYY-MM-DD", "YYYY-MM" or "". */
+  var MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function launchInfo(p) {
+    var s = String(p.launchedAt || "").trim();
+    var zh = state.lang === "zh";
+    var m;
+    if ((m = /^(\d{4})-(\d{2})$/.exec(s))) {
+      var mo = parseInt(m[2], 10);
+      if (mo < 1 || mo > 12) return null;
+      return { text: zh ? m[1] + "年" + mo + "月" : MONTHS_EN[mo - 1] + " " + m[1], kind: "old", title: s };
+    }
+    if (!(m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) return null;
+    var y = +m[1], mm = +m[2], dd = +m[3];
+    var launch = Date.UTC(y, mm - 1, dd);
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((today - launch) / 86400000);
+    if (days < 0) days = 0;
+    var monthText = zh ? y + "年" + mm + "月" : MONTHS_EN[mm - 1] + " " + y;
+    if (days > 60) return { text: monthText, kind: "old", title: s };
+    var ago = zh ? (days === 0 ? "今天" : days + "天前") : (days === 0 ? "today" : days + "d ago");
+    if (days <= 7) return { text: (zh ? "新上线 · " : "New · ") + ago, kind: "new", title: s };
+    return { text: ago, kind: "recent", title: s };
+  }
+  function launchBadgeHtml(p) {
+    var li = launchInfo(p);
+    if (!li) return "";
+    return '<span class="age-badge age-' + li.kind + '" title="' + esc(li.title) + '">🗓 ' + esc(li.text) + "</span>";
+  }
+  function logoHtml(p) {
+    var logo = typeof p.logo === "string" ? p.logo.trim() : "";
+    var ini = esc(initials(p.name));
+    if (!logo || !/^(assets\/|https?:\/\/)/i.test(logo)) return '<span class="avatar-initials">' + ini + "</span>";
+    return '<img class="avatar-img" src="' + esc(logo) + '" alt="' + esc(p.name) + ' logo" loading="lazy" decoding="async" ' +
+      'onerror="this.onerror=null;this.hidden=true;var f=this.nextElementSibling;if(f){f.hidden=false;}" />' +
+      '<span class="avatar-initials" hidden>' + ini + "</span>";
+  }
+  function projectWebsite(p) {
+    if (p.website !== undefined && p.website !== null) return safeUrl(p.website);
+    return safeUrl(p.url);
+  }
+  function projectTwitter(p) {
+    if (p.twitter !== undefined && p.twitter !== null) return safeUrl(p.twitter);
+    return safeUrl(p.x) || (p.handle ? "https://x.com/" + encodeURIComponent(String(p.handle).replace(/^@/, "")) : "");
+  }
+
   function bySection(sec) { return PROJECTS.filter(function (p) { return p.section === sec; }); }
 
   /* ---------------- language ---------------- */
@@ -235,7 +294,7 @@
     if (state.category !== "all" && p.category !== state.category) return false;
     var q = state.query.trim().toLowerCase();
     if (!q) return true;
-    var hay = [p.name, p.nameZh, p.handle, p.category, catName(p.category), CATEGORIES[p.category] && CATEGORIES[p.category].en, CATEGORIES[p.category] && CATEGORIES[p.category].zh, p.desc, p.descZh, p.prize, p.prizeZh]
+    var hay = [p.name, p.nameZh, p.handle, p.website, p.twitter, p.category, catName(p.category), CATEGORIES[p.category] && CATEGORIES[p.category].en, CATEGORIES[p.category] && CATEGORIES[p.category].zh, p.desc, p.descZh, p.prize, p.prizeZh]
       .concat(p.tags || []).concat(p.tagsZh || [])
       .filter(Boolean).join(" ").toLowerCase();
     return q.split(/\s+/).every(function (w) { return hay.indexOf(w.replace(/^@/, "")) >= 0 || hay.indexOf(w) >= 0; });
@@ -254,35 +313,38 @@
 
   function cardHtml(p, index) {
     var name = pName(p);
-    var url = safeUrl(p.url);
+    var url = projectWebsite(p);
     var url2 = safeUrl(p.url2);
-    var x = safeUrl(p.x) || (p.handle ? "https://x.com/" + encodeURIComponent(String(p.handle).replace(/^@/, "")) : "");
+    var x = projectTwitter(p);
     var links = [];
     if (url) {
       var isGh = /github\.com/i.test(url);
-      links.push('<a class="card-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(isGh ? t("github") : t("visit")) + " ↗</a>");
+      links.push('<a class="card-link website" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="li" aria-hidden="true">' + (isGh ? "⌥" : "🌐") + "</span>" + esc(isGh ? t("github") : t("website")) + ' <span class="arr">↗</span></a>');
     }
+    if (x) links.push('<a class="card-link x" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="li x-logo" aria-hidden="true">𝕏</span>' + esc(t("onX")) + ' <span class="arr">↗</span></a>');
     if (url2) {
       var l2 = state.lang === "zh" ? (p.url2LabelZh || p.url2Label) : p.url2Label;
-      links.push('<a class="card-link" href="' + esc(url2) + '" target="_blank" rel="noopener noreferrer">' + esc(l2 || t("visit")) + " ↗</a>");
+      links.push('<a class="card-link secondary" href="' + esc(url2) + '" target="_blank" rel="noopener noreferrer">' + esc(l2 || t("visit")) + ' <span class="arr">↗</span></a>');
     }
-    if (x) links.push('<a class="card-link x" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle || t("onX")) + " ↗</a>");
     if (!links.length) links.push('<span class="no-link">' + esc(t("noLink")) + "</span>");
 
     var tags = (state.lang === "zh" && p.tagsZh ? p.tagsZh : p.tags) || [];
     var prize = state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize;
     var cls = "card" + (p.section === "winners" && p.badge === "first" ? " w-first" : "");
     var idx = p.section === "ecosystem" ? '<span class="idx">' + String(index + 1).padStart(2, "0") + "</span>" : "";
+    var age = launchBadgeHtml(p);
 
     return (
-      '<article class="' + cls + '" data-sec="' + esc(p.section) + '">' +
+      '<article class="' + cls + '" data-sec="' + esc(p.section) + '" data-name="' + esc(p.name) + '">' +
         '<div class="card-top">' +
-          '<div class="avatar">' + esc(initials(p.name)) + idx + "</div>" +
+          '<div class="avatar' + (p.logo ? " has-logo" : "") + '">' + logoHtml(p) + idx + "</div>" +
           '<div class="card-title-wrap">' +
             '<h3 class="card-title">' + esc(name) + "</h3>" +
             (p.handle ? (x ? '<a class="card-handle" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle) + "</a>" : '<span class="card-handle">' + esc(p.handle) + "</span>") : "") +
           "</div>" +
-          '<div class="badges">' + badgeHtml(p) + "</div>" +
+          '<div class="badges">' + badgeHtml(p) + age + "</div>" +
         "</div>" +
         (p.section === "winners" && prize ? '<div class="prize">' + esc(prize) + "</div>" : "") +
         '<p class="card-desc">' + esc(pDesc(p)) + "</p>" +
@@ -368,6 +430,7 @@
 
   function fillCategorySelect() {
     var sel = $("#catSelect");
+    if (!sel) return;
     var cur = sel.value;
     sel.innerHTML = Object.keys(CATEGORIES).map(function (c) {
       return '<option value="' + c + '">' + esc(CATEGORIES[c][state.lang]) + "</option>";
@@ -392,23 +455,24 @@
 
   function generateEntry(f) {
     var name = f.name.value.trim();
-    var nameZh = f.nameZh.value.trim() || name;
-    var handle = f.handle.value.trim();
-    if (handle && handle[0] !== "@") handle = "@" + handle;
-    handle = handle.replace(/\s+/g, "");
-    var url = f.url.value.trim();
+    var nameZh = f.nameZh ? (f.nameZh.value.trim() || name) : name;
+    var handle = normalizeHandle(f.handle.value);
+    handle = handle ? "@" + handle : "";
+    var url = normalizeUrl(f.url.value);
     var lines = [
       "  {",
-      "    section: " + q(f.section.value) + ",",
+      "    section: " + q(f.section ? f.section.value : "building") + ",",
       "    name: " + q(name) + ",",
       "    nameZh: " + q(nameZh) + ",",
+      "    logo: " + q("") + ",",
       "    handle: " + q(handle) + ",",
-      "    x: " + q(handle ? "https://x.com/" + handle.slice(1) : "") + ",",
-      "    url: " + q(url) + ",",
-      "    category: " + q(f.category.value) + ",",
+      "    twitter: " + q(handle ? "https://x.com/" + handle.slice(1) : "") + ",",
+      "    website: " + q(url) + ",",
+      "    launchedAt: " + q("") + ",",
+      "    category: " + q(f.category ? f.category.value : "Tool") + ",",
       "    tags: [],",
       "    desc: " + q(f.desc.value.trim()) + ",",
-      "    descZh: " + q(f.descZh.value.trim() || f.desc.value.trim()) + ",",
+      "    descZh: " + q(f.descZh ? (f.descZh.value.trim() || f.desc.value.trim()) : f.desc.value.trim()) + ",",
       "  },",
     ];
     return lines.join("\n");
@@ -471,19 +535,81 @@
     renderSections();
   });
 
+  var GH_ISSUES_NEW = "https://github.com/mdtoukib34567/TapeEcoHub/issues/new";
+
+  function normalizeHandle(h) {
+    h = String(h || "").trim().replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, "").split(/[\/?#]/)[0].replace(/\s+/g, "");
+    return h;
+  }
+  function normalizeUrl(u) {
+    u = String(u || "").trim();
+    if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+    return u;
+  }
+  function readForm(f) {
+    var handle = normalizeHandle(f.handle.value);
+    return {
+      name: f.name.value.trim(),
+      handle: handle ? "@" + handle : "",
+      twitter: handle ? "https://x.com/" + handle : "",
+      website: normalizeUrl(f.url.value),
+      desc: f.desc.value.trim(),
+    };
+  }
+  function buildIssueUrl(d) {
+    var title = "[Submission] " + d.name;
+    var body = [
+      "### TapeEcoHub Project Submission",
+      "",
+      "- **Project Name:** " + d.name,
+      "- **X Handle:** " + (d.handle || "(none)"),
+      "- **Website URL:** " + (d.website || "(none)"),
+      "- **Description:** " + (d.desc || "(none)"),
+      "",
+      "---",
+      "_Submitted via the TapeEcoHub Submit Project form. Auto-review checks launch date, reward status and category._",
+    ].join("\n");
+    return GH_ISSUES_NEW + "?labels=submission&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  }
+  function validateForm(f) {
+    var err = $("#formError");
+    var d = readForm(f);
+    if (!d.name) { err.textContent = t("errName"); err.hidden = false; f.name.focus(); return null; }
+    if (d.handle && !/^[A-Za-z0-9_]{1,15}$/.test(d.handle.slice(1))) { err.textContent = t("errHandle"); err.hidden = false; f.handle.focus(); return null; }
+    err.hidden = true;
+    return d;
+  }
+  function submitToGitHub() {
+    var f = $("#submitForm");
+    var d = validateForm(f);
+    if (!d) return;
+    var url = buildIssueUrl(d);
+    var a = $("#ghSubmitLink");
+    if (a) a.href = url;
+    window.open(url, "_blank", "noopener");
+    toast(t("ghOpened"));
+  }
+
   $("#submitForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = e.target;
-    var err = $("#formError");
-    var name = f.name.value.trim();
-    var url = f.url.value.trim();
-    if (!name) { err.textContent = t("errName"); err.hidden = false; f.name.focus(); return; }
-    if (url && !/^https?:\/\//i.test(url)) { err.textContent = t("errUrl"); err.hidden = false; f.url.focus(); return; }
-    err.hidden = true;
-    $("#outputCode").textContent = generateEntry(f);
-    $("#output").hidden = false;
-    $("#output").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    submitToGitHub();
   });
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#jsonBtn")) {
+      var f = $("#submitForm");
+      var d = validateForm(f);
+      if (!d) return;
+      f.url.value = d.website;
+      f.handle.value = d.handle;
+      $("#outputCode").textContent = generateEntry(f);
+      $("#output").hidden = false;
+      copyText($("#outputCode").textContent).then(function () { toast(t("copied")); }, function () { toast(t("copyFail")); });
+      $("#output").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+
+  window.TapeEcoHub = { buildIssueUrl: buildIssueUrl, launchInfo: launchInfo };
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !modal.hidden) closeModal();

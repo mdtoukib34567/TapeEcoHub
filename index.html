@@ -6,7 +6,8 @@
   <meta name="description" content="TapeEcoHub — the TapeOut ecosystem and community builder directory on X Layer." />
   <meta name="theme-color" content="#080a0f" />
   <title>TapeEcoHub — TapeOut Ecosystem & Builder Directory</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0f'/%3E%3Crect x='14' y='14' width='36' height='36' rx='6' fill='none' stroke='%23f5a623' stroke-width='5'/%3E%3Cpath d='M4 24h10M4 40h10M50 24h10M50 40h10M24 4v10M40 4v10M24 50v10M40 50v10' stroke='%2338bdf8' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/jpeg" href="assets/logos/tapeoutworld.jpg" />
+  <link rel="apple-touch-icon" href="assets/logos/tapeoutworld.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -20,9 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="TapeEcoHub">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="34" height="34"><rect x="14" y="14" width="36" height="36" rx="6" fill="none" stroke="#f5a623" stroke-width="5"/><path d="M4 24h10M4 40h10M50 24h10M50 40h10M24 4v10M40 4v10M24 50v10M40 50v10" stroke="#38bdf8" stroke-width="4"/></svg>
-        </span>
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logos/tapeoutworld.jpg" alt="TapeOut" width="38" height="38" /></span>
         <span class="brand-text">Tape<span>Eco</span>Hub</span>
       </a>
 
@@ -112,28 +111,27 @@
       <h2 id="modalTitle" data-i18n="modalTitle">Submit Your Project</h2>
       <p class="modal-sub" data-i18n="modalSub">Fill in the form and generate a ready-to-paste projects.js entry. Copy it and send it to the TapeEcoHub maintainer, or add it yourself on GitHub.</p>
 
+      <div class="review-banner" role="note">
+        <span class="review-banner-icon" aria-hidden="true">🤖</span>
+        <div>
+          <p lang="en">Free for all builders. After submitting on GitHub, our AI curator automatically verifies launch date, reward status, and category within ~1–2 minutes and publishes it to TapeEcoHub.</p>
+          <p class="review-banner-alt" lang="zh-CN">面向所有开发者免费开放。在 GitHub 提交后，我们的 AI 审核员将在约 1–2 分钟内自动核验上线时间、获奖状态与分类，并自动发布到 TapeEcoHub。</p>
+        </div>
+      </div>
+
       <form id="submitForm" novalidate>
         <div class="form-grid">
-          <label><span data-i18n="fName">Project Name *</span><input name="name" required maxlength="80" /></label>
-          <label><span data-i18n="fNameZh">Project Name (Chinese)</span><input name="nameZh" maxlength="80" /></label>
-          <label><span data-i18n="fSection">Section</span>
-            <select name="section">
-              <option value="building" data-i18n="secBuilding">Currently Building</option>
-              <option value="community" data-i18n="secCommunity">Community Builders (Non-Winners)</option>
-              <option value="winners" data-i18n="secWinners">Award Winners</option>
-              <option value="ecosystem" data-i18n="secEco">TapeOut Ecosystem</option>
-            </select>
-          </label>
-          <label><span data-i18n="fCategory">Category</span><select name="category" id="catSelect"></select></label>
-          <label><span data-i18n="fHandle">X Handle</span><input name="handle" placeholder="@yourhandle" maxlength="40" /></label>
-          <label><span data-i18n="fUrl">Website / GitHub URL</span><input name="url" type="url" placeholder="https://" maxlength="300" /></label>
-          <label class="full"><span data-i18n="fDesc">Description (English)</span><textarea name="desc" rows="2" maxlength="300"></textarea></label>
-          <label class="full"><span data-i18n="fDescZh">Description (Chinese)</span><textarea name="descZh" rows="2" maxlength="300"></textarea></label>
+          <label class="full"><span data-i18n="fName">Project Name *</span><input name="name" required maxlength="80" autocomplete="off" /></label>
+          <label><span data-i18n="fHandle">X / Twitter Handle</span><input name="handle" placeholder="@yourhandle" maxlength="60" autocomplete="off" /></label>
+          <label><span data-i18n="fUrl">Website URL (optional)</span><input name="url" type="url" placeholder="https://" maxlength="300" autocomplete="off" /></label>
+          <label class="full"><span data-i18n="fDesc">Short Description (optional)</span><textarea name="desc" rows="3" maxlength="300"></textarea></label>
         </div>
         <p class="form-error" id="formError" hidden></p>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-gold" data-i18n="generateBtn">Generate Entry</button>
+          <button type="submit" class="btn btn-gold" id="ghSubmitBtn"><span aria-hidden="true">⚡</span> <span data-i18n="submitGh">Submit for Auto-Review (GitHub)</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="jsonBtn" data-i18n="copyJson">Copy JSON for manual edit</button>
         </div>
+        <p class="gh-note"><a id="ghSubmitLink" href="https://github.com/mdtoukib34567/TapeEcoHub/issues/new?labels=submission" target="_blank" rel="noopener noreferrer" data-i18n="ghNote">GitHub opens in a new tab with your details pre-filled — just click “Create” to finish.</a></p>
       </form>
 
       <div class="output" id="output" hidden>
