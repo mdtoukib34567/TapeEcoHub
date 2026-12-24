@@ -433,7 +433,8 @@ button { cursor: pointer; }
 .site-header .tabs { margin-left: 22px; margin-right: 0; }
 .site-header .search-wrap { flex: 0 0 240px; width: 240px; margin: 0; }
 .site-header #search { height: 40px; }
-.header-actions { margin-left: auto; }
+.site-header .search-wrap { margin-left: auto; }
+.header-actions { margin-left: 0; }
 
 /* category chips: one neat left-aligned row */
 .toolbar .filter-row { margin-top: 12px; }
