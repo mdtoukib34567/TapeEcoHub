@@ -70,14 +70,14 @@
       modalSub: "Submit your project in one click — it is free for every builder.",
       banner: "Free for all builders. After submitting on GitHub, our AI curator automatically verifies launch date, reward status, and category within ~1–2 minutes and publishes it to TapeEcoHub.",
       fName: "Project Name *", fNameZh: "Project Name (Chinese)", fSection: "Section", fCategory: "Category",
-      fHandle: "X / Twitter Handle", fUrl: "Website URL (optional)", fDesc: "Short Description (optional)",
+      fHandle: "X / Twitter Username", fHandleHint: "@username, username or https://x.com/username all work", fUrl: "Website Link", fGithub: "GitHub Code Link (Optional)", fDesc: "Project Details", fDescPh: "Describe your project, its features, or recent updates…",
       submitGh: "Submit for Auto-Review (GitHub)",
       copyJson: "Copy JSON for manual edit",
       ghNote: "GitHub opens in a new tab with your details pre-filled — just click “Create” to finish.",
       ghOpened: "GitHub opened — click “Create” there to finish your submission.", fDescZh: "Description (Chinese)",
       secBuilding: "Currently Building", secCommunity: "Community Builders (Non-Winners)", secWinners: "Award Winners", secEco: "TapeOut Ecosystem",
       generateBtn: "Generate Entry",
-      outputLabel: "Your projects.js entry — paste it before the final \"];\"",
+      outputLabel: "Your submission as JSON",
       copyBtn: "Copy", copied: "Copied!", copyFail: "Copy failed — select the text and copy it manually.",
       errName: "Please enter the project name.",
       errUrl: "The URL must start with https:// (or leave it empty).",
@@ -127,14 +127,14 @@
       modalSub: "一键提交你的项目——面向每一位开发者免费开放。",
       banner: "面向所有开发者免费开放。在 GitHub 提交后，我们的 AI 审核员将在约 1–2 分钟内自动核验上线时间、获奖状态与分类，并自动发布到 TapeEcoHub。",
       fName: "项目名称 *", fNameZh: "项目名称（中文）", fSection: "板块", fCategory: "分类",
-      fHandle: "X / Twitter 账号", fUrl: "官网链接（可选）", fDesc: "简短介绍（可选）",
+      fHandle: "X / Twitter 用户名", fHandleHint: "可填写 @username、username 或 https://x.com/username", fUrl: "项目网站链接", fGithub: "GitHub 代码链接（可选）", fDesc: "项目详细介绍", fDescPh: "详细介绍你的项目、功能或最新更新…",
       submitGh: "提交自动审核 (GitHub)",
       copyJson: "复制 JSON",
       ghNote: "GitHub 将在新标签页打开并自动填好你的信息——点击 “Create” 即可完成提交。",
       ghOpened: "已打开 GitHub——在那里点击 “Create” 即可完成提交。", fDescZh: "介绍（中文）",
       secBuilding: "正在建设", secCommunity: "社区建设者（未获奖）", secWinners: "获奖项目", secEco: "TapeOut 生态系统",
       generateBtn: "生成条目",
-      outputLabel: "你的 projects.js 条目 — 粘贴到最后的 \"];\" 之前",
+      outputLabel: "你的提交内容（JSON）",
       copyBtn: "复制", copied: "已复制！", copyFail: "复制失败——请手动选中文本复制。",
       errName: "请输入项目名称。",
       errUrl: "链接必须以 https:// 开头（或留空）。",
@@ -451,7 +451,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  function q(s) { return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ") + '"'; }
+  function q(s) { return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n") + '"'; }
 
   function generateEntry(f) {
     var name = f.name.value.trim();
@@ -459,6 +459,7 @@
     var handle = normalizeHandle(f.handle.value);
     handle = handle ? "@" + handle : "";
     var url = normalizeUrl(f.url.value);
+    var gh = normalizeUrl(f.github ? f.github.value : "");
     var lines = [
       "  {",
       "    section: " + q(f.section ? f.section.value : "building") + ",",
@@ -468,6 +469,7 @@
       "    handle: " + q(handle) + ",",
       "    twitter: " + q(handle ? "https://x.com/" + handle.slice(1) : "") + ",",
       "    website: " + q(url) + ",",
+      "    githubUrl: " + q(gh) + ",",
       "    launchedAt: " + q("") + ",",
       "    category: " + q(f.category ? f.category.value : "Tool") + ",",
       "    tags: [],",
@@ -538,7 +540,10 @@
   var GH_ISSUES_NEW = "https://github.com/mdtoukib34567/TapeEcoHub/issues/new";
 
   function normalizeHandle(h) {
-    h = String(h || "").trim().replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").replace(/^@/, "").split(/[\/?#]/)[0].replace(/\s+/g, "");
+    h = String(h || "").trim()
+      .replace(/^(https?:\/\/)?(www\.|mobile\.|m\.)?(x|twitter)\.com\//i, "")
+      .replace(/^@+/, "").split(/[\/?#]/)[0].replace(/\s+/g, "");
+    if (/^(intent|i|home|share|search)$/i.test(h)) h = "";
     return h;
   }
   function normalizeUrl(u) {
@@ -553,9 +558,21 @@
       handle: handle ? "@" + handle : "",
       twitter: handle ? "https://x.com/" + handle : "",
       website: normalizeUrl(f.url.value),
+      githubUrl: normalizeUrl(f.github ? f.github.value : ""),
       desc: f.desc.value.trim(),
     };
   }
+  function buildJson(d, f) {
+    return JSON.stringify({
+      name: d.name,
+      handle: d.handle,
+      twitter: d.twitter,
+      website: d.website,
+      githubUrl: d.githubUrl,
+      description: d.desc,
+    }, null, 2);
+  }
+
   function buildIssueUrl(d) {
     var title = "[Submission] " + d.name;
     var body = [
@@ -563,8 +580,12 @@
       "",
       "- **Project Name:** " + d.name,
       "- **X Handle:** " + (d.handle || "(none)"),
-      "- **Website URL:** " + (d.website || "(none)"),
-      "- **Description:** " + (d.desc || "(none)"),
+      "- **X / Twitter:** " + (d.twitter || "(none)"),
+      "- **Website Link:** " + (d.website || "(none)"),
+      "- **GitHub Code Link:** " + (d.githubUrl || "(none)"),
+      "",
+      "### Project Details",
+      d.desc || "(none)",
       "",
       "---",
       "_Submitted via the TapeEcoHub Submit Project form. Auto-review checks launch date, reward status and category._",
@@ -601,15 +622,16 @@
       var d = validateForm(f);
       if (!d) return;
       f.url.value = d.website;
+      if (f.github) f.github.value = d.githubUrl;
       f.handle.value = d.handle;
-      $("#outputCode").textContent = generateEntry(f);
+      $("#outputCode").textContent = buildJson(d, f);
       $("#output").hidden = false;
       copyText($("#outputCode").textContent).then(function () { toast(t("copied")); }, function () { toast(t("copyFail")); });
       $("#output").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   });
 
-  window.TapeEcoHub = { buildIssueUrl: buildIssueUrl, launchInfo: launchInfo };
+  window.TapeEcoHub = { buildIssueUrl: buildIssueUrl, buildJson: buildJson, launchInfo: launchInfo };
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !modal.hidden) closeModal();

@@ -122,9 +122,10 @@
       <form id="submitForm" novalidate>
         <div class="form-grid">
           <label class="full"><span data-i18n="fName">Project Name *</span><input name="name" required maxlength="80" autocomplete="off" /></label>
-          <label><span data-i18n="fHandle">X / Twitter Handle</span><input name="handle" placeholder="@yourhandle" maxlength="60" autocomplete="off" /></label>
-          <label><span data-i18n="fUrl">Website URL (optional)</span><input name="url" type="url" placeholder="https://" maxlength="300" autocomplete="off" /></label>
-          <label class="full"><span data-i18n="fDesc">Short Description (optional)</span><textarea name="desc" rows="3" maxlength="300"></textarea></label>
+          <label class="full"><span data-i18n="fHandle">X / Twitter Username</span><input name="handle" placeholder="@username" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" /><small class="field-hint" data-i18n="fHandleHint">@username, username or https://x.com/username all work</small></label>
+          <label class="full"><span data-i18n="fUrl">Website Link</span><input name="url" type="url" inputmode="url" placeholder="https://yourproject.xyz" maxlength="300" autocomplete="off" /></label>
+          <label class="full"><span data-i18n="fGithub">GitHub Code Link (Optional)</span><input name="github" type="url" inputmode="url" placeholder="https://github.com/username/repo" maxlength="300" autocomplete="off" /></label>
+          <label class="full"><span data-i18n="fDesc">Project Details</span><textarea name="desc" class="details-area" rows="6" maxlength="5000" data-i18n-placeholder="fDescPh" placeholder="Describe your project, its features, or recent updates…"></textarea></label>
         </div>
         <p class="form-error" id="formError" hidden></p>
         <div class="modal-actions">
@@ -136,7 +137,7 @@
 
       <div class="output" id="output" hidden>
         <div class="output-head">
-          <span data-i18n="outputLabel">Your projects.js entry — paste it before the final "];"</span>
+          <span data-i18n="outputLabel">Your submission as JSON</span>
           <button class="btn btn-cyan btn-sm" id="copyBtn" data-i18n="copyBtn">Copy</button>
         </div>
         <pre><code id="outputCode"></code></pre>
