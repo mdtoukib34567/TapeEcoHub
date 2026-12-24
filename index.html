@@ -19,7 +19,7 @@
 
   <!-- ============ Header ============ -->
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="#top" aria-label="TapeEcoHub">
         <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logos/tapeoutworld.jpg" alt="TapeOut" width="38" height="38" /></span>
         <span class="brand-text">Tape<span>Eco</span>Hub</span>
@@ -31,6 +31,12 @@
         <button class="tab" data-section="og" data-i18n="tabOG">OG Building</button>
         <button class="tab" data-section="community" data-i18n="tabCommunity">Community Building</button>
       </nav>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="search" autocomplete="off" data-i18n-placeholder="searchPh" placeholder="Search project name…" aria-label="Search" />
+        <button class="search-clear" id="searchClear" aria-label="Clear" hidden>✕</button>
+      </div>
 
       <div class="header-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
@@ -64,11 +70,6 @@
       <div class="mobile-tabs" id="mobileTabs" aria-label="Sections"></div>
       <div class="filter-row">
         <div class="chips" id="chips" aria-label="Categories"></div>
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input type="search" id="search" autocomplete="off" data-i18n-placeholder="searchPh" placeholder="Search project name…" aria-label="Search" />
-          <button class="search-clear" id="searchClear" aria-label="Clear" hidden>✕</button>
-        </div>
       </div>
       <p class="result-count" id="resultCount"></p>
     </section>
