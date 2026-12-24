@@ -43,7 +43,7 @@
       heroTitle2: "and every community builder.",
       heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
-      searchPh: "Search projects, @handles, tags…",
+      searchPh: "Search project name…",
       catAll: "All categories",
       results: "{n} projects shown",
       noResults: "No projects match your search.",
@@ -100,7 +100,7 @@
       heroTitle2: "以及每一位社区建设者。",
       heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
-      searchPh: "搜索项目、@账号、标签…",
+      searchPh: "搜索项目名称…",
       catAll: "全部分类",
       results: "显示 {n} 个项目",
       noResults: "没有找到匹配的项目。",
@@ -292,14 +292,44 @@
   }
 
   /* ---------------- filtering ---------------- */
+  function wordsOf(q) { return q.split(/\s+/).filter(Boolean); }
+  function hayHasAll(hay, words) {
+    hay = String(hay || "").toLowerCase();
+    return words.every(function (w) {
+      var bare = w.replace(/^@/, "");
+      return hay.indexOf(w) >= 0 || (bare && hay.indexOf(bare) >= 0);
+    });
+  }
+  /* Project-name / handle match (case-insensitive, multi-word). */
+  function nameMatches(p, words) {
+    return hayHasAll([p.name, p.nameZh, p.handle].filter(Boolean).join(" "), words);
+  }
+  /* Fallback: category, tags, descriptions. */
+  function detailMatches(p, words) {
+    var c = CATEGORIES[p.category];
+    var hay = [p.category, catName(p.category), c && c.en, c && c.zh, p.desc, p.descZh]
+      .concat(p.tags || []).concat(p.tagsZh || [])
+      .filter(Boolean).join(" ");
+    return hayHasAll(hay, words);
+  }
+  /* If any project (site-wide) matches the query by name/handle, search is name-only. */
+  var nameModeCache = { q: null, value: false };
+  function queryHasNameMatch(q) {
+    if (nameModeCache.q !== q) {
+      var words = wordsOf(q);
+      nameModeCache = { q: q, value: PROJECTS.some(function (p) { return nameMatches(p, words); }) };
+    }
+    return nameModeCache.value;
+  }
+
   function matches(p) {
     if (state.category !== "all" && p.category !== state.category) return false;
     var q = state.query.trim().toLowerCase();
     if (!q) return true;
-    var hay = [p.name, p.nameZh, p.handle, p.website, p.twitter, p.category, catName(p.category), CATEGORIES[p.category] && CATEGORIES[p.category].en, CATEGORIES[p.category] && CATEGORIES[p.category].zh, p.desc, p.descZh, p.prize, p.prizeZh]
-      .concat(p.tags || []).concat(p.tagsZh || [])
-      .filter(Boolean).join(" ").toLowerCase();
-    return q.split(/\s+/).every(function (w) { return hay.indexOf(w.replace(/^@/, "")) >= 0 || hay.indexOf(w) >= 0; });
+    var words = wordsOf(q);
+    if (!words.length) return true;
+    if (queryHasNameMatch(q)) return nameMatches(p, words);
+    return detailMatches(p, words);
   }
 
   /* ---------------- card ---------------- */
