@@ -9,6 +9,15 @@
   var PROJECTS = Array.isArray(window.TAPEECO_PROJECTS) ? window.TAPEECO_PROJECTS : [];
 
   var SECTIONS = ["ecosystem", "winners", "community", "building"];
+  /* Navigation views (tabs). Data "section" values in projects.js are unchanged. */
+  var VIEWS = ["all", "ecosystem", "og", "community"];
+  var VIEW_SECTIONS = {
+    all: ["ecosystem", "winners", "community", "building"],
+    ecosystem: ["ecosystem"],
+    og: ["winners"],
+    community: ["community", "building"],
+  };
+  function viewSections(view) { return VIEW_SECTIONS[view] || VIEW_SECTIONS.all; }
   var WINNER_GROUPS = ["first", "second", "third", "cf"];
 
   var CATEGORIES = {
@@ -28,12 +37,11 @@
   var T = {
     en: {
       title: "TapeEcoHub — TapeOut Ecosystem & Builder Directory",
-      tabAll: "All", tabEco: "Ecosystem", tabWinners: "Winners", tabCommunity: "Non-Winners", tabBuilding: "Building",
+      tabHome: "Home", tabEco: "Ecosystem", tabOG: "OG Building", tabCommunity: "Community Building",
       heroEyebrow: "Community directory · TapeOut & X Layer",
       heroTitle1: "The whole TapeOut ecosystem,",
       heroTitle2: "and every community builder.",
       heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
-      statEco: "Core Tools", statWin: "Award Winners", statCom: "Community Projects", statBld: "Currently Building",
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
       searchPh: "Search projects, @handles, tags…",
       catAll: "All categories",
@@ -41,17 +49,18 @@
       noResults: "No projects match your search.",
       resetBtn: "Reset filters",
       projects: "projects",
-      secKicker: ["Section 01", "Section 02", "Section 03", "Section 04"],
+      secKicker: ["Section 01", "Section 02", "Section 03"],
       secTitle: {
         ecosystem: "TapeOut Ecosystem",
-        winners: "Award Winners",
-        community: "Community Builders (Non-Winners)",
+        winners: "OG Building",
+        community: "Community Building",
         building: "Currently Building",
       },
+      subGroup: { community: "Community Builders", building: "Currently Building" },
       secSub: {
         ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
         winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT total prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants.",
-        community: "Notable community projects that missed the top 11 — highlighted by @Blonskr and the community.",
+        community: "Community-built projects on TapeOut — notable builders and projects actively shipping right now.",
         building: "Projects and builders actively working right now. Building something? Submit it below.",
       },
       grp: {
@@ -85,12 +94,11 @@
     },
     zh: {
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
-      tabAll: "全部", tabEco: "生态系统", tabWinners: "获奖项目", tabCommunity: "未获奖", tabBuilding: "建设中",
+      tabHome: "首页", tabEco: "生态系统", tabOG: "OG 建设", tabCommunity: "社区建设",
       heroEyebrow: "社区目录 · TapeOut 与 X Layer",
       heroTitle1: "完整的 TapeOut 生态系统，",
       heroTitle2: "以及每一位社区建设者。",
       heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
-      statEco: "核心工具", statWin: "获奖项目", statCom: "社区项目", statBld: "正在建设",
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
       searchPh: "搜索项目、@账号、标签…",
       catAll: "全部分类",
@@ -98,17 +106,18 @@
       noResults: "没有找到匹配的项目。",
       resetBtn: "重置筛选",
       projects: "个项目",
-      secKicker: ["板块 01", "板块 02", "板块 03", "板块 04"],
+      secKicker: ["板块 01", "板块 02", "板块 03"],
       secTitle: {
         ecosystem: "TapeOut 生态系统",
-        winners: "获奖项目",
-        community: "社区建设者（未获奖）",
+        winners: "OG 建设",
+        community: "社区建设",
         building: "正在建设",
       },
+      subGroup: { community: "社区建设者", building: "正在建设" },
       secSub: {
         ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
         winners: "X Layer TapeOut Accelerate（2026 年 12 月）——总奖池 100,000 USDT，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助。",
-        community: "未进入前 11 名的优秀社区项目——由 @Blonskr 与社区重点推荐。",
+        community: "TapeOut 上由社区构建的项目——优秀的社区建设者，以及正在积极开发的项目。",
         building: "目前正在积极开发的项目与建设者。你也在开发项目？在下方提交吧。",
       },
       grp: {
@@ -252,20 +261,12 @@
     applyLang();
   }
 
-  /* ---------------- stats ---------------- */
-  function renderStats() {
-    $("#statEco").textContent = bySection("ecosystem").length;
-    $("#statWin").textContent = bySection("winners").length;
-    $("#statCom").textContent = bySection("community").length;
-    $("#statBld").textContent = bySection("building").length;
-  }
-
   /* ---------------- tabs ---------------- */
   function syncTabs() {
     $$(".tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-section") === state.section); });
   }
   function renderMobileTabs() {
-    var keys = [["all", "tabAll"], ["ecosystem", "tabEco"], ["winners", "tabWinners"], ["community", "tabCommunity"], ["building", "tabBuilding"]];
+    var keys = [["all", "tabHome"], ["ecosystem", "tabEco"], ["og", "tabOG"], ["community", "tabCommunity"]];
     $("#mobileTabs").innerHTML = keys.map(function (k) {
       return '<button class="tab' + (state.section === k[0] ? " active" : "") + '" data-section="' + k[0] + '">' + esc(t(k[1])) + "</button>";
     }).join("");
@@ -273,7 +274,8 @@
 
   /* ---------------- category chips ---------------- */
   function poolForChips() {
-    return state.section === "all" ? PROJECTS : bySection(state.section);
+    var secs = viewSections(state.section);
+    return PROJECTS.filter(function (p) { return secs.indexOf(p.section) >= 0; });
   }
   function renderChips() {
     var pool = poolForChips();
@@ -365,46 +367,101 @@
   }
 
   /* ---------------- sections ---------------- */
+  function sectionHeadHtml(kickerIdx, key, count) {
+    return (
+      '<div class="section-head"><div>' +
+        '<p class="section-kicker">' + esc(t("secKicker")[kickerIdx]) + "</p>" +
+        '<h2 class="section-title">' + esc(t("secTitle")[key]) + "</h2>" +
+        '<p class="section-sub">' + esc(t("secSub")[key]) + "</p>" +
+      "</div>" +
+      '<span class="section-count">' + count + " " + esc(t("projects")) + "</span></div>"
+    );
+  }
+
+  function winnersBodyHtml(list) {
+    var body = "";
+    WINNER_GROUPS.forEach(function (g) {
+      var gl = list.filter(function (p) { return (p.badge || "cf") === g; });
+      if (!gl.length) return;
+      body += '<div class="group-label">' + esc(t("grp")[g]) + "</div>";
+      body += '<div class="grid">' + gl.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
+    });
+    var other = list.filter(function (p) { return WINNER_GROUPS.indexOf(p.badge) < 0 && p.badge; });
+    if (other.length) body += '<div class="grid">' + other.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
+    return body;
+  }
+
+  function subgroupHtml(sec, cards) {
+    return (
+      '<div class="subgroup" data-group="' + sec + '">' +
+        '<div class="subgroup-head">' +
+          '<h3 class="subgroup-title">' + esc(t("subGroup")[sec]) + "</h3>" +
+          '<span class="subgroup-line" aria-hidden="true"></span>' +
+          '<span class="subgroup-count">' + cards.count + " " + esc(t("projects")) + "</span>" +
+        "</div>" +
+        '<div class="grid">' + cards.html + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderSections() {
     var root = $("#sectionsRoot");
     var out = [];
     var total = 0;
     var filtering = state.query.trim() !== "" || state.category !== "all";
+    var secs = viewSections(state.section);
 
-    SECTIONS.forEach(function (sec, si) {
-      if (state.section !== "all" && state.section !== sec) return;
-      var all = bySection(sec);
-      var list = all.filter(matches);
-      var showCta = sec === "building" && !filtering;
-      if (!list.length && !showCta) return;
-      total += list.length;
-
-      var body = "";
-      if (sec === "winners") {
-        WINNER_GROUPS.forEach(function (g) {
-          var gl = list.filter(function (p) { return (p.badge || "cf") === g; });
-          if (!gl.length) return;
-          body += '<div class="group-label">' + esc(t("grp")[g]) + "</div>";
-          body += '<div class="grid">' + gl.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
-        });
-        var other = list.filter(function (p) { return WINNER_GROUPS.indexOf(p.badge) < 0 && p.badge; });
-        if (other.length) body += '<div class="grid">' + other.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
-      } else {
-        body += '<div class="grid">' + list.map(function (p) { return cardHtml(p, all.indexOf(p)); }).join("") + (showCta ? ctaHtml() : "") + "</div>";
+    /* Section 01 — TapeOut Ecosystem */
+    if (secs.indexOf("ecosystem") >= 0) {
+      var ecoAll = bySection("ecosystem");
+      var eco = ecoAll.filter(matches);
+      if (eco.length) {
+        total += eco.length;
+        out.push(
+          '<section class="section" id="sec-ecosystem">' +
+            sectionHeadHtml(0, "ecosystem", eco.length) +
+            '<div class="grid">' + eco.map(function (p) { return cardHtml(p, ecoAll.indexOf(p)); }).join("") + "</div>" +
+          "</section>"
+        );
       }
+    }
 
-      out.push(
-        '<section class="section" id="sec-' + sec + '">' +
-          '<div class="section-head"><div>' +
-            '<p class="section-kicker">' + esc(t("secKicker")[si]) + "</p>" +
-            '<h2 class="section-title">' + esc(t("secTitle")[sec]) + "</h2>" +
-            '<p class="section-sub">' + esc(t("secSub")[sec]) + "</p>" +
-          "</div>" +
-          '<span class="section-count">' + list.length + " " + esc(t("projects")) + "</span></div>" +
-          body +
-        "</section>"
-      );
-    });
+    /* Section 02 — OG Building (award winners, grouped by prize) */
+    if (secs.indexOf("winners") >= 0) {
+      var win = bySection("winners").filter(matches);
+      if (win.length) {
+        total += win.length;
+        out.push(
+          '<section class="section" id="sec-og">' +
+            sectionHeadHtml(1, "winners", win.length) +
+            winnersBodyHtml(win) +
+          "</section>"
+        );
+      }
+    }
+
+    /* Section 03 — Community Building (Community Builders + Currently Building) */
+    if (secs.indexOf("community") >= 0 || secs.indexOf("building") >= 0) {
+      var com = bySection("community").filter(matches);
+      var bld = bySection("building").filter(matches);
+      var showCta = !filtering;
+      if (com.length || bld.length || showCta) {
+        total += com.length + bld.length;
+        var body = "";
+        if (com.length) {
+          body += subgroupHtml("community", { count: com.length, html: com.map(function (p) { return cardHtml(p, 0); }).join("") });
+        }
+        if (bld.length || showCta) {
+          body += subgroupHtml("building", { count: bld.length, html: bld.map(function (p) { return cardHtml(p, 0); }).join("") + (showCta ? ctaHtml() : "") });
+        }
+        out.push(
+          '<section class="section" id="sec-community">' +
+            sectionHeadHtml(2, "community", com.length + bld.length) +
+            body +
+          "</section>"
+        );
+      }
+    }
 
     root.innerHTML = out.join("");
     $("#emptyState").hidden = out.length > 0;
@@ -414,7 +471,7 @@
   }
 
   function setSection(sec, scroll) {
-    state.section = SECTIONS.indexOf(sec) >= 0 ? sec : "all";
+    state.section = VIEWS.indexOf(sec) >= 0 ? sec : "all";
     renderMobileTabs();
     renderChips();
     renderSections();
@@ -503,9 +560,6 @@
   document.addEventListener("click", function (e) {
     var tab = e.target.closest(".tab");
     if (tab) { setSection(tab.getAttribute("data-section"), true); return; }
-
-    var jump = e.target.closest("[data-jump]");
-    if (jump) { setSection(jump.getAttribute("data-jump"), true); return; }
 
     var chip = e.target.closest(".chip");
     if (chip) { state.category = chip.getAttribute("data-cat"); renderChips(); renderSections(); return; }
@@ -639,6 +693,5 @@
   });
 
   /* ---------------- init ---------------- */
-  renderStats();
   applyLang();
 })();
