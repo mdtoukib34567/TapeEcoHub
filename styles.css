@@ -456,3 +456,26 @@ button { cursor: pointer; }
 @media (max-width: 640px) {
   .header-inner { padding: 9px 16px 11px; }
 }
+
+/* ===== Role pill beside a handle (e.g. @Blonskr · CEO) ===== */
+.card-handle-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px 7px; min-width: 0; }
+.card-handle-row .card-handle { white-space: nowrap; }
+.role-badge {
+  display: inline-flex; align-items: center; line-height: 1;
+  padding: 3px 7px; border-radius: 999px;
+  font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #ffd27a; background: linear-gradient(135deg, rgba(245, 166, 35, 0.22), rgba(245, 166, 35, 0.10));
+  border: 1px solid rgba(245, 166, 35, 0.55);
+  box-shadow: 0 0 10px rgba(245, 166, 35, 0.18);
+  white-space: nowrap;
+}
+
+/* ===== 5 nav tabs: keep one crisp row on narrower desktops (1280px) ===== */
+@media (min-width: 1025px) and (max-width: 1359px) {
+  .header-inner { gap: 10px; padding: 0 16px; }
+  .site-header .tabs { margin-left: 6px; }
+  .site-header .tab { padding: 7px 10px; font-size: 0.86rem; }
+  .site-header .search-wrap { flex-basis: 200px; width: 200px; }
+  .header-actions { gap: 8px; }
+  .header-actions .btn-sm { padding: 7px 12px; }
+}
