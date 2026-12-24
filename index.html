@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TapeEcoHub — the TapeOut ecosystem and community builder directory on X Layer." />
+  <meta name="theme-color" content="#080a0f" />
+  <title>TapeEcoHub — TapeOut Ecosystem & Builder Directory</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0f'/%3E%3Crect x='14' y='14' width='36' height='36' rx='6' fill='none' stroke='%23f5a623' stroke-width='5'/%3E%3Cpath d='M4 24h10M4 40h10M50 24h10M50 40h10M24 4v10M40 4v10M24 50v10M40 50v10' stroke='%2338bdf8' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TapeEcoHub">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34"><rect x="14" y="14" width="36" height="36" rx="6" fill="none" stroke="#f5a623" stroke-width="5"/><path d="M4 24h10M4 40h10M50 24h10M50 40h10M24 4v10M40 4v10M24 50v10M40 50v10" stroke="#38bdf8" stroke-width="4"/></svg>
+        </span>
+        <span class="brand-text">Tape<span>Eco</span>Hub</span>
+      </a>
+
+      <nav class="tabs" id="tabs" aria-label="Sections">
+        <button class="tab active" data-section="all" data-i18n="tabAll">All</button>
+        <button class="tab" data-section="ecosystem" data-i18n="tabEco">Ecosystem</button>
+        <button class="tab" data-section="winners" data-i18n="tabWinners">Winners</button>
+        <button class="tab" data-section="community" data-i18n="tabCommunity">Non-Winners</button>
+        <button class="tab" data-section="building" data-i18n="tabBuilding">Building</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button class="btn btn-gold btn-sm" id="headerSubmit" data-i18n="submitBtn">Submit Project</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero container">
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">Community directory · TapeOut &amp; X Layer</span></p>
+      <h1 class="hero-title">
+        <span data-i18n="heroTitle1">The whole TapeOut ecosystem,</span><br />
+        <span class="grad" data-i18n="heroTitle2">and every community builder.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="heroSub">Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.</p>
+
+      <div class="stats" id="stats">
+        <button class="stat" data-jump="ecosystem"><span class="stat-num" id="statEco">0</span><span class="stat-label" data-i18n="statEco">Core Tools</span></button>
+        <button class="stat" data-jump="winners"><span class="stat-num" id="statWin">0</span><span class="stat-label" data-i18n="statWin">Award Winners</span></button>
+        <button class="stat" data-jump="community"><span class="stat-num" id="statCom">0</span><span class="stat-label" data-i18n="statCom">Community Projects</span></button>
+        <button class="stat" data-jump="building"><span class="stat-num" id="statBld">0</span><span class="stat-label" data-i18n="statBld">Currently Building</span></button>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn btn-gold" id="heroSubmit" data-i18n="submitBtn">Submit Project</button>
+        <a class="btn btn-ghost" href="#sections" data-i18n="exploreBtn">Explore Directory ↓</a>
+      </div>
+    </section>
+
+    <!-- ============ Toolbar: search + categories ============ -->
+    <section class="toolbar container" id="sections">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="search" autocomplete="off" data-i18n-placeholder="searchPh" placeholder="Search projects, @handles, tags…" />
+        <button class="search-clear" id="searchClear" aria-label="Clear" hidden>✕</button>
+      </div>
+      <div class="mobile-tabs" id="mobileTabs" aria-label="Sections"></div>
+      <div class="chips" id="chips" aria-label="Categories"></div>
+      <p class="result-count" id="resultCount"></p>
+    </section>
+
+    <!-- ============ Sections rendered by app.js ============ -->
+    <div class="container" id="sectionsRoot"></div>
+
+    <div class="container empty" id="emptyState" hidden>
+      <p data-i18n="noResults">No projects match your search.</p>
+      <button class="btn btn-ghost btn-sm" id="resetBtn" data-i18n="resetBtn">Reset filters</button>
+    </div>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand footer-brand"><span class="brand-text">Tape<span>Eco</span>Hub</span></div>
+        <p class="footer-note" data-i18n="footerNote">A community-built directory of the TapeOut ecosystem. Not an official TapeOut website.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://tapeout.net" target="_blank" rel="noopener">tapeout.net ↗</a>
+        <a href="https://x.com/TapeOutWorld" target="_blank" rel="noopener">@TapeOutWorld ↗</a>
+        <a href="https://x.com/TapeOutCF" target="_blank" rel="noopener">@TapeOutCF ↗</a>
+        <button class="link-btn" id="footerSubmit" data-i18n="submitBtn">Submit Project</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Submit modal ============ -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <h2 id="modalTitle" data-i18n="modalTitle">Submit Your Project</h2>
+      <p class="modal-sub" data-i18n="modalSub">Fill in the form and generate a ready-to-paste projects.js entry. Copy it and send it to the TapeEcoHub maintainer, or add it yourself on GitHub.</p>
+
+      <form id="submitForm" novalidate>
+        <div class="form-grid">
+          <label><span data-i18n="fName">Project Name *</span><input name="name" required maxlength="80" /></label>
+          <label><span data-i18n="fNameZh">Project Name (Chinese)</span><input name="nameZh" maxlength="80" /></label>
+          <label><span data-i18n="fSection">Section</span>
+            <select name="section">
+              <option value="building" data-i18n="secBuilding">Currently Building</option>
+              <option value="community" data-i18n="secCommunity">Community Builders (Non-Winners)</option>
+              <option value="winners" data-i18n="secWinners">Award Winners</option>
+              <option value="ecosystem" data-i18n="secEco">TapeOut Ecosystem</option>
+            </select>
+          </label>
+          <label><span data-i18n="fCategory">Category</span><select name="category" id="catSelect"></select></label>
+          <label><span data-i18n="fHandle">X Handle</span><input name="handle" placeholder="@yourhandle" maxlength="40" /></label>
+          <label><span data-i18n="fUrl">Website / GitHub URL</span><input name="url" type="url" placeholder="https://" maxlength="300" /></label>
+          <label class="full"><span data-i18n="fDesc">Description (English)</span><textarea name="desc" rows="2" maxlength="300"></textarea></label>
+          <label class="full"><span data-i18n="fDescZh">Description (Chinese)</span><textarea name="descZh" rows="2" maxlength="300"></textarea></label>
+        </div>
+        <p class="form-error" id="formError" hidden></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-gold" data-i18n="generateBtn">Generate Entry</button>
+        </div>
+      </form>
+
+      <div class="output" id="output" hidden>
+        <div class="output-head">
+          <span data-i18n="outputLabel">Your projects.js entry — paste it before the final "];"</span>
+          <button class="btn btn-cyan btn-sm" id="copyBtn" data-i18n="copyBtn">Copy</button>
+        </div>
+        <pre><code id="outputCode"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

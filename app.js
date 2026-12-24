@@ -1,0 +1,496 @@
+/* =====================================================================
+   TapeEcoHub — app.js
+   Renders the directory from projects.js. You normally don't need to
+   edit this file — add or change projects in projects.js.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var PROJECTS = Array.isArray(window.TAPEECO_PROJECTS) ? window.TAPEECO_PROJECTS : [];
+
+  var SECTIONS = ["ecosystem", "winners", "community", "building"];
+  var WINNER_GROUPS = ["first", "second", "third", "cf"];
+
+  var CATEGORIES = {
+    Protocol:   { en: "Protocol",    zh: "协议" },
+    Storage:    { en: "Storage",     zh: "存储" },
+    DevTool:    { en: "Dev Tools",   zh: "开发工具" },
+    Social:     { en: "Social",      zh: "社交" },
+    Media:      { en: "Media",       zh: "媒体" },
+    AI:         { en: "AI",          zh: "AI" },
+    Game:       { en: "Game",        zh: "游戏" },
+    DeFi:       { en: "DeFi",        zh: "DeFi" },
+    Launchpad:  { en: "Launchpad",   zh: "发射平台" },
+    Tool:       { en: "Tools",       zh: "工具" },
+    Directory:  { en: "Directory",   zh: "目录" },
+  };
+
+  var T = {
+    en: {
+      title: "TapeEcoHub — TapeOut Ecosystem & Builder Directory",
+      tabAll: "All", tabEco: "Ecosystem", tabWinners: "Winners", tabCommunity: "Non-Winners", tabBuilding: "Building",
+      heroEyebrow: "Community directory · TapeOut & X Layer",
+      heroTitle1: "The whole TapeOut ecosystem,",
+      heroTitle2: "and every community builder.",
+      heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
+      statEco: "Core Tools", statWin: "Award Winners", statCom: "Community Projects", statBld: "Currently Building",
+      submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
+      searchPh: "Search projects, @handles, tags…",
+      catAll: "All categories",
+      results: "{n} projects shown",
+      noResults: "No projects match your search.",
+      resetBtn: "Reset filters",
+      projects: "projects",
+      secKicker: ["Section 01", "Section 02", "Section 03", "Section 04"],
+      secTitle: {
+        ecosystem: "TapeOut Ecosystem",
+        winners: "Award Winners",
+        community: "Community Builders (Non-Winners)",
+        building: "Currently Building",
+      },
+      secSub: {
+        ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
+        winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT total prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants.",
+        community: "Notable community projects that missed the top 11 — highlighted by @Blonskr and the community.",
+        building: "Projects and builders actively working right now. Building something? Submit it below.",
+      },
+      grp: {
+        first: "🥇 1st Prize — $20,000 USDT + 100 BEM",
+        second: "🥈 2nd Prize — $10,000 USDT + 100 BEM each",
+        third: "🥉 3rd Prize — $6,000 USDT + 100 BEM each",
+        cf: "⭐ TapeOut Community Foundation (@TapeOutCF) Special Grants — 100 BEM each",
+      },
+      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", community: "Community", building: "Building", eco: "Official" },
+      visit: "Visit", github: "GitHub", onX: "X", noLink: "No public link yet",
+      ctaTitle: "Building something on TapeOut?",
+      ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
+      ctaBtn: "Submit Your Project →",
+      footerNote: "A community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
+      modalTitle: "Submit Your Project",
+      modalSub: "Fill in the form and generate a ready-to-paste projects.js entry. Copy it and send it to the TapeEcoHub maintainer, or add it yourself on GitHub.",
+      fName: "Project Name *", fNameZh: "Project Name (Chinese)", fSection: "Section", fCategory: "Category",
+      fHandle: "X Handle", fUrl: "Website / GitHub URL", fDesc: "Description (English)", fDescZh: "Description (Chinese)",
+      secBuilding: "Currently Building", secCommunity: "Community Builders (Non-Winners)", secWinners: "Award Winners", secEco: "TapeOut Ecosystem",
+      generateBtn: "Generate Entry",
+      outputLabel: "Your projects.js entry — paste it before the final \"];\"",
+      copyBtn: "Copy", copied: "Copied!", copyFail: "Copy failed — select the text and copy it manually.",
+      errName: "Please enter the project name.",
+      errUrl: "The URL must start with https:// (or leave it empty).",
+    },
+    zh: {
+      title: "TapeEcoHub — TapeOut 生态与建设者目录",
+      tabAll: "全部", tabEco: "生态系统", tabWinners: "获奖项目", tabCommunity: "未获奖", tabBuilding: "建设中",
+      heroEyebrow: "社区目录 · TapeOut 与 X Layer",
+      heroTitle1: "完整的 TapeOut 生态系统，",
+      heroTitle2: "以及每一位社区建设者。",
+      heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
+      statEco: "核心工具", statWin: "获奖项目", statCom: "社区项目", statBld: "正在建设",
+      submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
+      searchPh: "搜索项目、@账号、标签…",
+      catAll: "全部分类",
+      results: "显示 {n} 个项目",
+      noResults: "没有找到匹配的项目。",
+      resetBtn: "重置筛选",
+      projects: "个项目",
+      secKicker: ["板块 01", "板块 02", "板块 03", "板块 04"],
+      secTitle: {
+        ecosystem: "TapeOut 生态系统",
+        winners: "获奖项目",
+        community: "社区建设者（未获奖）",
+        building: "正在建设",
+      },
+      secSub: {
+        ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
+        winners: "X Layer TapeOut Accelerate（2026 年 12 月）——总奖池 100,000 USDT，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助。",
+        community: "未进入前 11 名的优秀社区项目——由 @Blonskr 与社区重点推荐。",
+        building: "目前正在积极开发的项目与建设者。你也在开发项目？在下方提交吧。",
+      },
+      grp: {
+        first: "🥇 一等奖 — 20,000 USDT + 100 BEM",
+        second: "🥈 二等奖 — 每队 10,000 USDT + 100 BEM",
+        third: "🥉 三等奖 — 每队 6,000 USDT + 100 BEM",
+        cf: "⭐ TapeOut 社区基金会（@TapeOutCF）特别资助 — 每队 100 BEM",
+      },
+      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", community: "社区项目", building: "建设中", eco: "官方" },
+      visit: "访问", github: "GitHub", onX: "X", noLink: "暂无公开链接",
+      ctaTitle: "正在 TapeOut 上开发项目？",
+      ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
+      ctaBtn: "提交你的项目 →",
+      footerNote: "由社区构建的 TapeOut 生态目录，并非 TapeOut 官方网站。",
+      modalTitle: "提交你的项目",
+      modalSub: "填写表单并生成可直接粘贴的 projects.js 条目。复制后发送给 TapeEcoHub 维护者，或自行在 GitHub 上添加。",
+      fName: "项目名称 *", fNameZh: "项目名称（中文）", fSection: "板块", fCategory: "分类",
+      fHandle: "X 账号", fUrl: "官网 / GitHub 链接", fDesc: "介绍（英文）", fDescZh: "介绍（中文）",
+      secBuilding: "正在建设", secCommunity: "社区建设者（未获奖）", secWinners: "获奖项目", secEco: "TapeOut 生态系统",
+      generateBtn: "生成条目",
+      outputLabel: "你的 projects.js 条目 — 粘贴到最后的 \"];\" 之前",
+      copyBtn: "复制", copied: "已复制！", copyFail: "复制失败——请手动选中文本复制。",
+      errName: "请输入项目名称。",
+      errUrl: "链接必须以 https:// 开头（或留空）。",
+    },
+  };
+
+  /* ---------------- state ---------------- */
+  var state = { lang: "en", section: "all", category: "all", query: "" };
+
+  try {
+    var saved = localStorage.getItem("tapeecohub-lang");
+    if (saved === "zh" || saved === "en") state.lang = saved;
+  } catch (e) { /* storage blocked */ }
+
+  /* ---------------- helpers ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function t(key) { var d = T[state.lang]; return d[key] !== undefined ? d[key] : T.en[key]; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeUrl(u) {
+    if (!u || typeof u !== "string") return "";
+    u = u.trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+  function catName(c) {
+    var e = CATEGORIES[c];
+    return e ? e[state.lang] : (c || "");
+  }
+  function pName(p) { return state.lang === "zh" ? (p.nameZh || p.name) : p.name; }
+  function pDesc(p) { return state.lang === "zh" ? (p.descZh || p.desc) : p.desc; }
+  function initials(name) {
+    var s = String(name || "?").replace(/[^A-Za-z0-9\u4e00-\u9fff]/g, " ").trim();
+    if (!s) return "?";
+    if (/^[\u4e00-\u9fff]/.test(s)) return s.slice(0, 1);
+    var parts = s.split(/\s+/);
+    if (parts.length > 1) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return s.slice(0, 2).toUpperCase();
+  }
+  function bySection(sec) { return PROJECTS.filter(function (p) { return p.section === sec; }); }
+
+  /* ---------------- language ---------------- */
+  function applyLang() {
+    var lang = state.lang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t("title");
+    $$("[data-i18n]").forEach(function (el) {
+      var v = t(el.getAttribute("data-i18n"));
+      if (typeof v === "string") el.textContent = v;
+    });
+    $$("[data-i18n-placeholder]").forEach(function (el) {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    $$(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
+    fillCategorySelect();
+    renderMobileTabs();
+    renderChips();
+    renderSections();
+  }
+
+  function setLang(lang) {
+    state.lang = lang === "zh" ? "zh" : "en";
+    try { localStorage.setItem("tapeecohub-lang", state.lang); } catch (e) {}
+    applyLang();
+  }
+
+  /* ---------------- stats ---------------- */
+  function renderStats() {
+    $("#statEco").textContent = bySection("ecosystem").length;
+    $("#statWin").textContent = bySection("winners").length;
+    $("#statCom").textContent = bySection("community").length;
+    $("#statBld").textContent = bySection("building").length;
+  }
+
+  /* ---------------- tabs ---------------- */
+  function syncTabs() {
+    $$(".tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-section") === state.section); });
+  }
+  function renderMobileTabs() {
+    var keys = [["all", "tabAll"], ["ecosystem", "tabEco"], ["winners", "tabWinners"], ["community", "tabCommunity"], ["building", "tabBuilding"]];
+    $("#mobileTabs").innerHTML = keys.map(function (k) {
+      return '<button class="tab' + (state.section === k[0] ? " active" : "") + '" data-section="' + k[0] + '">' + esc(t(k[1])) + "</button>";
+    }).join("");
+  }
+
+  /* ---------------- category chips ---------------- */
+  function poolForChips() {
+    return state.section === "all" ? PROJECTS : bySection(state.section);
+  }
+  function renderChips() {
+    var pool = poolForChips();
+    var counts = {};
+    pool.forEach(function (p) { if (p.category) counts[p.category] = (counts[p.category] || 0) + 1; });
+    if (state.category !== "all" && !counts[state.category]) state.category = "all";
+    var order = Object.keys(CATEGORIES).filter(function (c) { return counts[c]; });
+    Object.keys(counts).forEach(function (c) { if (order.indexOf(c) < 0) order.push(c); });
+    var html = '<button class="chip' + (state.category === "all" ? " active" : "") + '" data-cat="all">' + esc(t("catAll")) + '<span class="n">' + pool.length + "</span></button>";
+    html += order.map(function (c) {
+      return '<button class="chip' + (state.category === c ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(catName(c)) + '<span class="n">' + counts[c] + "</span></button>";
+    }).join("");
+    $("#chips").innerHTML = html;
+  }
+
+  /* ---------------- filtering ---------------- */
+  function matches(p) {
+    if (state.category !== "all" && p.category !== state.category) return false;
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [p.name, p.nameZh, p.handle, p.category, catName(p.category), CATEGORIES[p.category] && CATEGORIES[p.category].en, CATEGORIES[p.category] && CATEGORIES[p.category].zh, p.desc, p.descZh, p.prize, p.prizeZh]
+      .concat(p.tags || []).concat(p.tagsZh || [])
+      .filter(Boolean).join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w.replace(/^@/, "")) >= 0 || hay.indexOf(w) >= 0; });
+  }
+
+  /* ---------------- card ---------------- */
+  function badgeHtml(p) {
+    if (p.section === "winners") {
+      var b = WINNER_GROUPS.indexOf(p.badge) >= 0 ? p.badge : "cf";
+      return '<span class="badge b-' + b + '">' + esc(t("badge")[b]) + "</span>";
+    }
+    if (p.section === "community") return '<span class="badge b-community">' + esc(t("badge").community) + "</span>";
+    if (p.section === "building") return '<span class="badge b-building">' + esc(t("badge").building) + "</span>";
+    return '<span class="badge b-eco">' + esc(t("badge").eco) + "</span>";
+  }
+
+  function cardHtml(p, index) {
+    var name = pName(p);
+    var url = safeUrl(p.url);
+    var url2 = safeUrl(p.url2);
+    var x = safeUrl(p.x) || (p.handle ? "https://x.com/" + encodeURIComponent(String(p.handle).replace(/^@/, "")) : "");
+    var links = [];
+    if (url) {
+      var isGh = /github\.com/i.test(url);
+      links.push('<a class="card-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(isGh ? t("github") : t("visit")) + " ↗</a>");
+    }
+    if (url2) {
+      var l2 = state.lang === "zh" ? (p.url2LabelZh || p.url2Label) : p.url2Label;
+      links.push('<a class="card-link" href="' + esc(url2) + '" target="_blank" rel="noopener noreferrer">' + esc(l2 || t("visit")) + " ↗</a>");
+    }
+    if (x) links.push('<a class="card-link x" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle || t("onX")) + " ↗</a>");
+    if (!links.length) links.push('<span class="no-link">' + esc(t("noLink")) + "</span>");
+
+    var tags = (state.lang === "zh" && p.tagsZh ? p.tagsZh : p.tags) || [];
+    var prize = state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize;
+    var cls = "card" + (p.section === "winners" && p.badge === "first" ? " w-first" : "");
+    var idx = p.section === "ecosystem" ? '<span class="idx">' + String(index + 1).padStart(2, "0") + "</span>" : "";
+
+    return (
+      '<article class="' + cls + '" data-sec="' + esc(p.section) + '">' +
+        '<div class="card-top">' +
+          '<div class="avatar">' + esc(initials(p.name)) + idx + "</div>" +
+          '<div class="card-title-wrap">' +
+            '<h3 class="card-title">' + esc(name) + "</h3>" +
+            (p.handle ? (x ? '<a class="card-handle" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle) + "</a>" : '<span class="card-handle">' + esc(p.handle) + "</span>") : "") +
+          "</div>" +
+          '<div class="badges">' + badgeHtml(p) + "</div>" +
+        "</div>" +
+        (p.section === "winners" && prize ? '<div class="prize">' + esc(prize) + "</div>" : "") +
+        '<p class="card-desc">' + esc(pDesc(p)) + "</p>" +
+        (tags.length || p.category ? '<div class="tags">' + (p.category ? '<span class="tag">' + esc(catName(p.category)) + "</span>" : "") +
+          tags.map(function (tg) { return '<span class="tag">' + esc(tg) + "</span>"; }).join("") + "</div>" : "") +
+        '<div class="card-links">' + links.join("") + "</div>" +
+      "</article>"
+    );
+  }
+
+  function ctaHtml() {
+    return (
+      '<div class="cta-card">' +
+        "<div><h3>" + esc(t("ctaTitle")) + "</h3><p>" + esc(t("ctaText")) + "</p></div>" +
+        '<button class="btn btn-gold" data-open-submit>' + esc(t("ctaBtn")) + "</button>" +
+      "</div>"
+    );
+  }
+
+  /* ---------------- sections ---------------- */
+  function renderSections() {
+    var root = $("#sectionsRoot");
+    var out = [];
+    var total = 0;
+    var filtering = state.query.trim() !== "" || state.category !== "all";
+
+    SECTIONS.forEach(function (sec, si) {
+      if (state.section !== "all" && state.section !== sec) return;
+      var all = bySection(sec);
+      var list = all.filter(matches);
+      var showCta = sec === "building" && !filtering;
+      if (!list.length && !showCta) return;
+      total += list.length;
+
+      var body = "";
+      if (sec === "winners") {
+        WINNER_GROUPS.forEach(function (g) {
+          var gl = list.filter(function (p) { return (p.badge || "cf") === g; });
+          if (!gl.length) return;
+          body += '<div class="group-label">' + esc(t("grp")[g]) + "</div>";
+          body += '<div class="grid">' + gl.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
+        });
+        var other = list.filter(function (p) { return WINNER_GROUPS.indexOf(p.badge) < 0 && p.badge; });
+        if (other.length) body += '<div class="grid">' + other.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
+      } else {
+        body += '<div class="grid">' + list.map(function (p) { return cardHtml(p, all.indexOf(p)); }).join("") + (showCta ? ctaHtml() : "") + "</div>";
+      }
+
+      out.push(
+        '<section class="section" id="sec-' + sec + '">' +
+          '<div class="section-head"><div>' +
+            '<p class="section-kicker">' + esc(t("secKicker")[si]) + "</p>" +
+            '<h2 class="section-title">' + esc(t("secTitle")[sec]) + "</h2>" +
+            '<p class="section-sub">' + esc(t("secSub")[sec]) + "</p>" +
+          "</div>" +
+          '<span class="section-count">' + list.length + " " + esc(t("projects")) + "</span></div>" +
+          body +
+        "</section>"
+      );
+    });
+
+    root.innerHTML = out.join("");
+    $("#emptyState").hidden = out.length > 0;
+    var rc = $("#resultCount");
+    rc.textContent = filtering ? t("results").replace("{n}", total) : "";
+    syncTabs();
+  }
+
+  function setSection(sec, scroll) {
+    state.section = SECTIONS.indexOf(sec) >= 0 ? sec : "all";
+    renderMobileTabs();
+    renderChips();
+    renderSections();
+    if (scroll) {
+      var target = state.section === "all" ? $("#sections") : $("#sec-" + state.section) || $("#sections");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ---------------- submit modal ---------------- */
+  var modal = $("#modal");
+  var lastFocus = null;
+
+  function fillCategorySelect() {
+    var sel = $("#catSelect");
+    var cur = sel.value;
+    sel.innerHTML = Object.keys(CATEGORIES).map(function (c) {
+      return '<option value="' + c + '">' + esc(CATEGORIES[c][state.lang]) + "</option>";
+    }).join("");
+    sel.value = cur || "Tool";
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var first = modal.querySelector("input");
+    if (first) setTimeout(function () { first.focus(); }, 30);
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function q(s) { return '"' + String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ") + '"'; }
+
+  function generateEntry(f) {
+    var name = f.name.value.trim();
+    var nameZh = f.nameZh.value.trim() || name;
+    var handle = f.handle.value.trim();
+    if (handle && handle[0] !== "@") handle = "@" + handle;
+    handle = handle.replace(/\s+/g, "");
+    var url = f.url.value.trim();
+    var lines = [
+      "  {",
+      "    section: " + q(f.section.value) + ",",
+      "    name: " + q(name) + ",",
+      "    nameZh: " + q(nameZh) + ",",
+      "    handle: " + q(handle) + ",",
+      "    x: " + q(handle ? "https://x.com/" + handle.slice(1) : "") + ",",
+      "    url: " + q(url) + ",",
+      "    category: " + q(f.category.value) + ",",
+      "    tags: [],",
+      "    desc: " + q(f.desc.value.trim()) + ",",
+      "    descZh: " + q(f.descZh.value.trim() || f.desc.value.trim()) + ",",
+      "  },",
+    ];
+    return lines.join("\n");
+  }
+
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.hidden = true; }, 1800);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest(".tab");
+    if (tab) { setSection(tab.getAttribute("data-section"), true); return; }
+
+    var jump = e.target.closest("[data-jump]");
+    if (jump) { setSection(jump.getAttribute("data-jump"), true); return; }
+
+    var chip = e.target.closest(".chip");
+    if (chip) { state.category = chip.getAttribute("data-cat"); renderChips(); renderSections(); return; }
+
+    var lb = e.target.closest(".lang-btn");
+    if (lb) { setLang(lb.getAttribute("data-lang")); return; }
+
+    if (e.target.closest("[data-open-submit], #headerSubmit, #heroSubmit, #footerSubmit")) { openModal(); return; }
+    if (e.target.closest("#modalClose") || e.target === modal) { closeModal(); return; }
+
+    if (e.target.closest("#resetBtn")) {
+      state.query = ""; state.category = "all"; state.section = "all";
+      $("#search").value = ""; $("#searchClear").hidden = true;
+      renderMobileTabs(); renderChips(); renderSections(); return;
+    }
+
+    if (e.target.closest("#searchClear")) {
+      state.query = ""; $("#search").value = ""; $("#searchClear").hidden = true; renderSections(); $("#search").focus(); return;
+    }
+
+    if (e.target.closest("#copyBtn")) {
+      copyText($("#outputCode").textContent).then(function () { toast(t("copied")); }, function () { toast(t("copyFail")); });
+    }
+  });
+
+  $("#search").addEventListener("input", function (e) {
+    state.query = e.target.value;
+    $("#searchClear").hidden = !state.query;
+    renderSections();
+  });
+
+  $("#submitForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var err = $("#formError");
+    var name = f.name.value.trim();
+    var url = f.url.value.trim();
+    if (!name) { err.textContent = t("errName"); err.hidden = false; f.name.focus(); return; }
+    if (url && !/^https?:\/\//i.test(url)) { err.textContent = t("errUrl"); err.hidden = false; f.url.focus(); return; }
+    err.hidden = true;
+    $("#outputCode").textContent = generateEntry(f);
+    $("#output").hidden = false;
+    $("#output").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+    if (e.key === "/" && modal.hidden && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
+  });
+
+  /* ---------------- init ---------------- */
+  renderStats();
+  applyLang();
+})();
