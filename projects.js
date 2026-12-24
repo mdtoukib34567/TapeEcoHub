@@ -557,7 +557,7 @@ window.TAPEECO_PROJECTS = [
     section: "community",
     name: "TapeEcoHub",
     nameZh: "TapeEcoHub",
-    logo: "assets/logos/tapeoutworld.jpg",
+    logo: "assets/logos/mdtoukib34567.jpg",
     handle: "@mdtoukib34567",
     twitter: "https://x.com/mdtoukib34567",
     website: "https://tapeecohub.pages.dev",
