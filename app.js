@@ -62,7 +62,7 @@
         ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
         winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT total prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants.",
         community: "Notable community-built projects on TapeOut — highlighted by @Blonskr and the community.",
-        building: "Projects and builders actively working right now. Building something? Submit it below.",
+        building: "Projects and builders actively working right now.",
       },
       grp: {
         first: "🥇 1st Prize — $20,000 USDT + 100 BEM",
@@ -119,7 +119,7 @@
         ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
         winners: "X Layer TapeOut Accelerate（2026 年 12 月）——总奖池 100,000 USDT，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助。",
         community: "TapeOut 上优秀的社区自建项目——由 @Blonskr 与社区重点推荐。",
-        building: "目前正在积极开发的项目与建设者。你也在开发项目？在下方提交吧。",
+        building: "目前正在积极开发的项目与建设者。",
       },
       grp: {
         first: "🥇 一等奖 — 20,000 USDT + 100 BEM",
@@ -153,7 +153,7 @@
   };
 
   /* ---------------- state ---------------- */
-  var state = { lang: "en", section: "all", category: "all", query: "" };
+  var state = { lang: "en", section: "all", query: "" };
 
   try {
     var saved = localStorage.getItem("tapeecohub-lang");
@@ -252,7 +252,6 @@
     $$(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
     fillCategorySelect();
     renderMobileTabs();
-    renderChips();
     renderSections();
   }
 
@@ -271,25 +270,6 @@
     $("#mobileTabs").innerHTML = keys.map(function (k) {
       return '<button class="tab' + (state.section === k[0] ? " active" : "") + '" data-section="' + k[0] + '">' + esc(t(k[1])) + "</button>";
     }).join("");
-  }
-
-  /* ---------------- category chips ---------------- */
-  function poolForChips() {
-    var secs = viewSections(state.section);
-    return PROJECTS.filter(function (p) { return secs.indexOf(p.section) >= 0; });
-  }
-  function renderChips() {
-    var pool = poolForChips();
-    var counts = {};
-    pool.forEach(function (p) { if (p.category) counts[p.category] = (counts[p.category] || 0) + 1; });
-    if (state.category !== "all" && !counts[state.category]) state.category = "all";
-    var order = Object.keys(CATEGORIES).filter(function (c) { return counts[c]; });
-    Object.keys(counts).forEach(function (c) { if (order.indexOf(c) < 0) order.push(c); });
-    var html = '<button class="chip' + (state.category === "all" ? " active" : "") + '" data-cat="all">' + esc(t("catAll")) + '<span class="n">' + pool.length + "</span></button>";
-    html += order.map(function (c) {
-      return '<button class="chip' + (state.category === c ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(catName(c)) + '<span class="n">' + counts[c] + "</span></button>";
-    }).join("");
-    $("#chips").innerHTML = html;
   }
 
   /* ---------------- filtering ---------------- */
@@ -324,7 +304,6 @@
   }
 
   function matches(p) {
-    if (state.category !== "all" && p.category !== state.category) return false;
     var q = state.query.trim().toLowerCase();
     if (!q) return true;
     var words = wordsOf(q);
@@ -388,6 +367,11 @@
     );
   }
 
+  function countLabel(n) {
+    if (state.lang === "zh") return n + " " + t("projects");
+    return n + (n === 1 ? " project" : " projects");
+  }
+
   /* ---------------- sections ---------------- */
   function sectionHeadHtml(kickerIdx, key, count) {
     return (
@@ -396,7 +380,7 @@
         '<h2 class="section-title">' + esc(t("secTitle")[key]) + "</h2>" +
         '<p class="section-sub">' + esc(t("secSub")[key]) + "</p>" +
       "</div>" +
-      '<span class="section-count">' + count + " " + esc(t("projects")) + "</span></div>"
+      '<span class="section-count">' + esc(countLabel(count)) + "</span></div>"
     );
   }
 
@@ -426,82 +410,88 @@
     );
   }
 
+  /* Home / search order: ecosystem → winners (prize order) → community → building */
+  var FLAT_ORDER = ["ecosystem", "winners", "community", "building"];
+  function flatList(secs) {
+    var out = [];
+    FLAT_ORDER.forEach(function (sec) {
+      if (secs.indexOf(sec) < 0) return;
+      var list = bySection(sec);
+      if (sec === "winners") {
+        WINNER_GROUPS.forEach(function (g) {
+          out = out.concat(list.filter(function (p) { return (p.badge || "cf") === g; }));
+        });
+        out = out.concat(list.filter(function (p) { return WINNER_GROUPS.indexOf(p.badge) < 0 && p.badge; }));
+        out = out.concat(list.filter(function (p) { return !p.badge; }));
+      } else {
+        out = out.concat(list);
+      }
+    });
+    return out;
+  }
+
+  function flatGridHtml(list) {
+    var eco = bySection("ecosystem");
+    return '<div class="grid flat-grid">' + list.map(function (p) {
+      return cardHtml(p, p.section === "ecosystem" ? eco.indexOf(p) : 0);
+    }).join("") + "</div>";
+  }
+
   function renderSections() {
     var root = $("#sectionsRoot");
     var out = [];
-    var total = 0;
-    var filtering = state.query.trim() !== "" || state.category !== "all";
+    var searching = state.query.trim() !== "";
     var secs = viewSections(state.section);
-    var kicker = 0; /* sequential numbering of the sections actually rendered */
+    var total = 0;
 
-    /* Section 01 — Currently Building (with the Submit CTA card) */
-    if (secs.indexOf("building") >= 0) {
+    if (state.section === "all" || searching) {
+      /* Home (or any search): one flat grid, no section headers */
+      var pool = flatList(state.section === "all" ? FLAT_ORDER : secs);
+      var list = searching ? pool.filter(matches) : pool;
+      total = list.length;
+      if (list.length) out.push('<div class="flat-view" id="flat-view">' + flatGridHtml(list) + "</div>");
+    } else if (state.section === "building") {
       var bld = bySection("building").filter(matches);
       if (bld.length) {
-        total += bld.length;
-        out.push(
-          '<section class="section" id="sec-building">' +
-            sectionHeadHtml(kicker++, "building", bld.length) +
-            '<div class="grid">' + bld.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>" +
-          "</section>"
-        );
+        total = bld.length;
+        out.push('<section class="section" id="sec-building">' + sectionHeadHtml(0, "building", bld.length) +
+          '<div class="grid">' + bld.map(function (p) { return cardHtml(p, 0); }).join("") + "</div></section>");
       }
-    }
-
-    /* Section 02 — TapeOut Ecosystem */
-    if (secs.indexOf("ecosystem") >= 0) {
+    } else if (state.section === "ecosystem") {
       var ecoAll = bySection("ecosystem");
       var eco = ecoAll.filter(matches);
       if (eco.length) {
-        total += eco.length;
-        out.push(
-          '<section class="section" id="sec-ecosystem">' +
-            sectionHeadHtml(kicker++, "ecosystem", eco.length) +
-            '<div class="grid">' + eco.map(function (p) { return cardHtml(p, ecoAll.indexOf(p)); }).join("") + "</div>" +
-          "</section>"
-        );
+        total = eco.length;
+        out.push('<section class="section" id="sec-ecosystem">' + sectionHeadHtml(1, "ecosystem", eco.length) +
+          '<div class="grid">' + eco.map(function (p) { return cardHtml(p, ecoAll.indexOf(p)); }).join("") + "</div></section>");
       }
-    }
-
-    /* Section 03 — OG Building (award winners, grouped by prize) */
-    if (secs.indexOf("winners") >= 0) {
+    } else if (state.section === "winners") {
       var win = bySection("winners").filter(matches);
       if (win.length) {
-        total += win.length;
-        out.push(
-          '<section class="section" id="sec-winners">' +
-            sectionHeadHtml(kicker++, "winners", win.length) +
-            winnersBodyHtml(win) +
-          "</section>"
-        );
+        total = win.length;
+        out.push('<section class="section" id="sec-winners">' + sectionHeadHtml(2, "winners", win.length) +
+          winnersBodyHtml(win) + "</section>");
       }
-    }
-
-    /* Section 04 — Community Building (community projects only) */
-    if (secs.indexOf("community") >= 0) {
+    } else if (state.section === "community") {
       var com = bySection("community").filter(matches);
       if (com.length) {
-        total += com.length;
-        out.push(
-          '<section class="section" id="sec-community">' +
-            sectionHeadHtml(kicker++, "community", com.length) +
-            '<div class="grid">' + com.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>" +
-          "</section>"
-        );
+        total = com.length;
+        out.push('<section class="section" id="sec-community">' + sectionHeadHtml(3, "community", com.length) +
+          '<div class="grid">' + com.map(function (p) { return cardHtml(p, 0); }).join("") + "</div></section>");
       }
     }
 
     root.innerHTML = out.join("");
     $("#emptyState").hidden = out.length > 0;
     var rc = $("#resultCount");
-    rc.textContent = filtering ? t("results").replace("{n}", total) : "";
+    rc.textContent = searching ? t("results").replace("{n}", total) : "";
     syncTabs();
   }
 
   function setSection(sec, scroll) {
     state.section = VIEWS.indexOf(sec) >= 0 ? sec : "all";
     renderMobileTabs();
-    renderChips();
+    
     renderSections();
     if (scroll) {
       var target = state.section === "all" ? $("#sections") : $("#sec-" + state.section) || $("#sections");
@@ -589,9 +579,6 @@
     var tab = e.target.closest(".tab");
     if (tab) { setSection(tab.getAttribute("data-section"), true); return; }
 
-    var chip = e.target.closest(".chip");
-    if (chip) { state.category = chip.getAttribute("data-cat"); renderChips(); renderSections(); return; }
-
     var lb = e.target.closest(".lang-btn");
     if (lb) { setLang(lb.getAttribute("data-lang")); return; }
 
@@ -599,9 +586,9 @@
     if (e.target.closest("#modalClose") || e.target === modal) { closeModal(); return; }
 
     if (e.target.closest("#resetBtn")) {
-      state.query = ""; state.category = "all"; state.section = "all";
+      state.query = ""; state.section = "all";
       $("#search").value = ""; $("#searchClear").hidden = true;
-      renderMobileTabs(); renderChips(); renderSections(); return;
+      renderMobileTabs();  renderSections(); return;
     }
 
     if (e.target.closest("#searchClear")) {

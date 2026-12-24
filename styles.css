@@ -118,8 +118,7 @@ button { cursor: pointer; }
 
 /* ---------- toolbar ---------- */
 .toolbar { padding: 14px 0 6px; text-align: left; }
-/* filter row: category chips on the left, compact search on the right */
-.filter-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 14px; }
+/* compact search (in navbar) */
 .search-wrap { position: relative; flex: 0 0 280px; width: 280px; margin-inline: 0; }
 .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: color .2s; }
 .search-wrap:focus-within .search-icon { color: var(--gold); }
@@ -145,15 +144,6 @@ button { cursor: pointer; }
 .mobile-tabs .tab { border: 1px solid var(--line); background: var(--card); flex: 0 0 auto; }
 .mobile-tabs .tab.active { background: var(--gold); border-color: var(--gold); }
 
-.chips { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; margin-top: 3px; }
-.chip {
-  border: 1px solid var(--line); background: var(--card); color: var(--muted);
-  padding: 6px 13px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
-  transition: all .2s;
-}
-.chip:hover { color: var(--text); border-color: var(--line-strong); }
-.chip.active { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56, 189, 248, 0.5); }
-.chip .n { opacity: .65; margin-left: 4px; font-weight: 500; }
 .result-count { color: var(--muted); font-size: 0.88rem; margin: 12px 0 0; min-height: 1.3em; }
 
 /* ---------- sections ---------- */
@@ -373,7 +363,7 @@ button { cursor: pointer; }
 }
 
 /* ===== Left-aligned redesign: Home / Ecosystem / OG Building / Community Building ===== */
-.hero, .hero-title, .toolbar, .chips, .section, .section-head { text-align: left; }
+.hero, .hero-title, .toolbar, .section, .section-head { text-align: left; }
 .section { padding: 34px 0 8px; }
 .section + .section { margin-top: 8px; }
 
@@ -403,12 +393,6 @@ button { cursor: pointer; }
   .mobile-tabs { -webkit-overflow-scrolling: touch; }
 }
 
-/* ===== Compact right-side search ===== */
-@media (max-width: 767px) {
-  .filter-row { flex-direction: column; align-items: stretch; gap: 12px; }
-  .search-wrap { order: -1; flex: 1 1 auto; width: 100%; }
-  .chips { margin-top: 0; }
-}
 
 /* ===== Search in the top navbar; full-width header with actions at the far right ===== */
 .header-inner {
@@ -421,9 +405,6 @@ button { cursor: pointer; }
 .site-header .search-wrap { margin-left: auto; }
 .header-actions { margin-left: 0; }
 
-/* category chips: one neat left-aligned row */
-.toolbar .filter-row { margin-top: 12px; }
-.toolbar .chips { margin-top: 0; }
 
 @media (min-width: 1025px) and (max-width: 1279px) {
   .site-header .tabs { margin-left: 8px; }
@@ -484,4 +465,16 @@ button { cursor: pointer; }
 @media (max-width: 360px) {
   #headerSubmit { padding: 6px 8px; font-size: 0.74rem; }
   .site-header .brand-text { font-size: 0.92rem; }
+}
+
+/* ===== Home = one flat grid; category pills removed ===== */
+.toolbar { padding: 0; }
+.toolbar .result-count { margin: 0; min-height: 0; }
+.toolbar .result-count:not(:empty) { margin: 14px 0 0; }
+.flat-view { padding-top: 22px; }
+@media (max-width: 1024px) {
+  .toolbar .mobile-tabs { padding-top: 12px; }
+}
+@media (max-width: 640px) {
+  .flat-view { padding-top: 16px; }
 }
