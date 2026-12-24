@@ -104,7 +104,7 @@ button { cursor: pointer; }
 .link-btn:hover { color: var(--gold); }
 
 /* ---------- hero ---------- */
-.hero { padding: 44px 0 22px; text-align: left; }
+.hero { padding: 30px 0 6px; text-align: left; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
   padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.3);
@@ -114,9 +114,7 @@ button { cursor: pointer; }
 @keyframes pulse { 50% { opacity: 0.4; } }
 .hero-title { margin: 0 0 16px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
 .grad { background: linear-gradient(90deg, var(--gold), #ffd27a 45%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-sub { max-width: 720px; margin: 0 0 22px; margin-inline: 0; color: var(--muted); font-size: 1.08rem; }
 
-.hero-cta { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; }
 
 /* ---------- toolbar ---------- */
 .toolbar { padding: 14px 0 6px; text-align: left; }
@@ -233,15 +231,6 @@ button { cursor: pointer; }
 .card-link.x:hover { border-color: var(--cyan); color: var(--cyan); }
 .no-link { font-size: 0.8rem; color: #5f6879; font-style: italic; }
 
-/* submit CTA card */
-.cta-card {
-  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  padding: 26px; border-radius: var(--radius);
-  border: 1px dashed rgba(245, 166, 35, 0.5);
-  background: linear-gradient(120deg, rgba(245, 166, 35, 0.10), rgba(56, 189, 248, 0.06));
-}
-.cta-card h3 { margin: 0 0 6px; font-size: 1.25rem; }
-.cta-card p { margin: 0; color: var(--muted); }
 
 .empty { text-align: center; padding: 60px 0; color: var(--muted); }
 .empty p { font-size: 1.1rem; }
@@ -307,15 +296,12 @@ button { cursor: pointer; }
   .header-inner { height: 60px; gap: 8px; }
   .brand { font-size: 1.05rem; }
   .brand-mark svg { width: 28px; height: 28px; }
-  #headerSubmit { display: none; }
-  .hero { padding: 28px 0 16px; }
+  .hero { padding: 20px 0 4px; }
   .hero-title { font-size: clamp(1.8rem, 8vw, 2.3rem); }
-  .hero-sub { font-size: 0.98rem; margin-bottom: 18px; }
   .grid { grid-template-columns: 1fr; }
   .section-head { flex-direction: column; align-items: flex-start; }
   .form-grid { grid-template-columns: 1fr; }
   .modal { padding: 22px 18px; }
-  .cta-card { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -387,7 +373,7 @@ button { cursor: pointer; }
 }
 
 /* ===== Left-aligned redesign: Home / Ecosystem / OG Building / Community Building ===== */
-.hero, .hero-title, .hero-sub, .toolbar, .chips, .section, .section-head { text-align: left; }
+.hero, .hero-title, .toolbar, .chips, .section, .section-head { text-align: left; }
 .section { padding: 34px 0 8px; }
 .section + .section { margin-top: 8px; }
 
@@ -412,7 +398,6 @@ button { cursor: pointer; }
 
 @media (max-width: 640px) {
   .container { --gutter: 16px; }
-  .hero-cta .btn { flex: 1 1 auto; }
   .subgroup-head { margin: 16px 0 12px; }
   .subgroup-title { font-size: 1rem; }
   .mobile-tabs { -webkit-overflow-scrolling: touch; }
@@ -478,4 +463,25 @@ button { cursor: pointer; }
   .site-header .search-wrap { flex-basis: 200px; width: 200px; }
   .header-actions { gap: 8px; }
   .header-actions .btn-sm { padding: 7px 12px; }
+}
+
+/* ===== Compact hero: short headline only; Submit Project lives only in the navbar ===== */
+.eyebrow { margin-bottom: 12px; }
+.hero-title { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.18; }
+.toolbar { padding-top: 10px; }
+.section { padding-top: 22px; }
+
+@media (max-width: 640px) {
+  .hero-title { font-size: clamp(1.55rem, 7vw, 2rem); }
+  .eyebrow { margin-bottom: 10px; font-size: 0.8rem; }
+  /* keep the single Submit Project button visible beside EN / 中文 */
+  #headerSubmit { display: inline-flex; padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; white-space: nowrap; }
+  .site-header .brand { font-size: 0.98rem; gap: 8px; }
+  .header-actions { gap: 6px; }
+  .lang-toggle { padding: 3px 5px; }
+  .lang-btn { font-size: 0.8rem; padding: 3px 4px; }
+}
+@media (max-width: 360px) {
+  #headerSubmit { padding: 6px 8px; font-size: 0.74rem; }
+  .site-header .brand-text { font-size: 0.92rem; }
 }

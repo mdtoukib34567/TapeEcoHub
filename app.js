@@ -40,8 +40,8 @@
       title: "TapeEcoHub — TapeOut Ecosystem & Builder Directory",
       tabHome: "Home", tabBuilding: "Currently Building", tabEco: "Ecosystem", tabOG: "OG Building", tabCommunity: "Community Building",
       heroEyebrow: "Community directory · TapeOut & X Layer",
-      heroTitle1: "The whole TapeOut ecosystem,",
-      heroTitle2: "and every community builder.",
+      heroTitle1: "TapeOut ecosystem,",
+      heroTitle2: "and community builder.",
       heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
       searchPh: "Search project name…",
@@ -97,8 +97,8 @@
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
       tabHome: "首页", tabBuilding: "正在建设", tabEco: "生态系统", tabOG: "OG 建设", tabCommunity: "社区建设",
       heroEyebrow: "社区目录 · TapeOut 与 X Layer",
-      heroTitle1: "完整的 TapeOut 生态系统，",
-      heroTitle2: "以及每一位社区建设者。",
+      heroTitle1: "TapeOut 生态，",
+      heroTitle2: "与社区建设者。",
       heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
       searchPh: "搜索项目名称…",
@@ -388,15 +388,6 @@
     );
   }
 
-  function ctaHtml() {
-    return (
-      '<div class="cta-card">' +
-        "<div><h3>" + esc(t("ctaTitle")) + "</h3><p>" + esc(t("ctaText")) + "</p></div>" +
-        '<button class="btn btn-gold" data-open-submit>' + esc(t("ctaBtn")) + "</button>" +
-      "</div>"
-    );
-  }
-
   /* ---------------- sections ---------------- */
   function sectionHeadHtml(kickerIdx, key, count) {
     return (
@@ -446,13 +437,12 @@
     /* Section 01 — Currently Building (with the Submit CTA card) */
     if (secs.indexOf("building") >= 0) {
       var bld = bySection("building").filter(matches);
-      var showCta = !filtering;
-      if (bld.length || showCta) {
+      if (bld.length) {
         total += bld.length;
         out.push(
           '<section class="section" id="sec-building">' +
             sectionHeadHtml(kicker++, "building", bld.length) +
-            '<div class="grid">' + bld.map(function (p) { return cardHtml(p, 0); }).join("") + (showCta ? ctaHtml() : "") + "</div>" +
+            '<div class="grid">' + bld.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>" +
           "</section>"
         );
       }
@@ -605,7 +595,7 @@
     var lb = e.target.closest(".lang-btn");
     if (lb) { setLang(lb.getAttribute("data-lang")); return; }
 
-    if (e.target.closest("[data-open-submit], #headerSubmit, #heroSubmit, #footerSubmit")) { openModal(); return; }
+    if (e.target.closest("[data-open-submit], #headerSubmit")) { openModal(); return; }
     if (e.target.closest("#modalClose") || e.target === modal) { closeModal(); return; }
 
     if (e.target.closest("#resetBtn")) {
