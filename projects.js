@@ -872,6 +872,22 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    name: "TapeScan",
+    nameZh: "TapeScan",
+    logo: "assets/logos/tapescan.jpg",
+    handle: "@abtonmoy00",
+    twitter: "https://x.com/abtonmoy00",
+    website: "https://www.tapescan.online",
+    launchedAt: "2026-12-25",
+    category: "Tool",
+    tags: ["Red Packets","NFTs","Tools"],
+    tagsZh: ["红包","NFT","工具"],
+    desc: "All-in-one TapeOut hub for gasless multi-chain red packets (X Layer, BNB Chain, Polygon, Base), TapeCode-Test1 NFT marketplace & checker, live $BEM stats, and wallet/contract tools.",
+    descZh: "一站式 TapeOut 工具平台，支持免 Gas 多链红包（X Layer、BNB Chain、Polygon、Base）、TapeCode-Test1 NFT 交易与查询、$BEM 实时行情以及钱包与合约检测工具。"
+  },
+
+  {
+    section: "community",
     name: "TapeTalk",
     nameZh: "TapeTalk",
     logo: "assets/logos/onchain_circuit.jpg",
