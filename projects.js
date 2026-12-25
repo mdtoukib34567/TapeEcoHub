@@ -872,6 +872,25 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    name: "TapeTalk",
+    nameZh: "TapeTalk",
+    logo: "assets/logos/onchain_circuit.jpg",
+    handle: "@Onchain_Circuit",
+    twitter: "https://x.com/Onchain_Circuit",
+    website: "https://1-1504.tapekit.org/talk.html",
+    url2: "https://github.com/Saif818t/tapetalk",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-12-20",
+    category: "Social",
+    tags: ["On-Chain Chat","Voice Calls","Open Source"],
+    tagsZh: ["链上聊天","语音通话","开源"],
+    desc: "Free anonymous random stranger chat hosted on-chain in a TapeCode container. Supports text chat, voice notes, live voice calls, and EN/ZH switching.",
+    descZh: "托管在 TapeCode 链上容器中的免费匿名随机聊天应用，无需注册，支持文字聊天、语音消息、实时语音通话与中英文切换。"
+  },
+
+  {
+    section: "community",
     name: "SiliconZero",
     nameZh: "SiliconZero",
     logo: "assets/logos/siliconzerolab.jpg",
