@@ -1,6 +1,6 @@
 // TapeEcoHub project data. Each entry is one card.
 //
-// section:   "leaders" | "ecosystem" | "winners" | "community"
+// section:   "leaders" | "ecosystem" | "tapegame" | "winners" | "community"
 // alsoIn:    extra tabs that also list this entry, e.g. ["winners"]
 // kind:      ecosystem only — "tool" shows the "Ecosystem Tool" badge instead of "Official"
 // badge:     winners only — "first" | "second" | "third" | "cf" | "builder1" | "builder2"
@@ -207,6 +207,143 @@ window.TAPEECO_PROJECTS = [
     tags: ["notify-bot","pointer-status","video-share"],
     desc: "Community developer hub with ready examples: notify-bot, pointer-status and video-share.",
     descZh: "社区开发者中心，提供 notify-bot、pointer-status、video-share 等现成示例。"
+  },
+
+  // TapeGame: official TapeOut Labs games from tapegame.org
+  {
+    section: "tapegame",
+    name: "SunCrown",
+    nameZh: "烈日王城",
+    logo: "assets/logos/suncrown-logo.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://suncrown.tapegame.org/",
+    launchedAt: "2026-12-05",
+    category: "Game",
+    tags: ["Online Game", "Flagship"],
+    tagsZh: ["网络游戏", "旗舰作品"],
+    desc: "Build your home in the burning desert. Lead miners, crossbowmen and swordsmen through the nights, take outposts, join an alliance, march on rival cities and claim the royal city.",
+    descZh: "在烈日下的沙漠里建起老家，带着采矿工、弩手和弯刀兵守夜、打据点；加入联盟，在大地图上攻城，和盟友一起夺下王城。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeKeep",
+    nameZh: "TapeKeep",
+    logo: "assets/logos/tapekeep.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/PK/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Siege battle", "1 vs 1"],
+    tagsZh: ["TikTok 直播", "攻城对战", "1 对 1"],
+    desc: "Two streamers share one map. Each side builds towers and sends troops to break the other crystal. Viewers back their streamer with gifts, and the match is decided in five minutes.",
+    descZh: "两位主播同一张地图，各自建塔、出兵，谁先打碎对方水晶谁赢。观众用礼物给自己的主播助阵，五分钟分出胜负。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeBlade",
+    nameZh: "TapeBlade",
+    logo: "assets/logos/tapeblade.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/blade/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Horde survival", "Solo"],
+    tagsZh: ["TikTok 直播", "割草闯关", "单人"],
+    desc: "A desert swordsman against endless waves. Weapons attack on their own, chests drop gear and every stage ends with a boss. Viewers send fighters to help, or summon a bigger boss.",
+    descZh: "沙漠刀客对抗一波波尸潮。武器自动攻击，宝箱掉装备，每关最后有 Boss。观众可以送小弟帮忙，也可以召唤更大的 Boss。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeTower",
+    nameZh: "TapeTower",
+    logo: "assets/logos/tapetower.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/tower/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Jump climb", "Solo / PK"],
+    tagsZh: ["TikTok 直播", "跳跃攀爬", "单人 / PK"],
+    desc: "Jump 398 steps around a minaret, from the desert up through the clouds and into space. One slip can drop you dozens of steps. Viewers send flying carpets and shields to help, or sandstorms and a giant falcon to knock you down. In PK, two streamers race up the same tower and the faster climb wins.",
+    descZh: "绕着宣礼塔跳上 398 级台阶，从沙漠爬过云海，一直爬进太空。一脚踩空就可能掉下几十级。观众送飞毯、护盾帮主播往上，也能送沙暴、巨鹰把主播撞下去。PK 时两个主播同时爬同一座塔，先登顶的赢。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeGrill",
+    nameZh: "TapeGrill",
+    logo: "assets/logos/tapegrill.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/grill/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Food stall", "Solo"],
+    tagsZh: ["TikTok 直播", "经营小摊", "单人"],
+    desc: "Run a shawarma stall: buy meat and bread, grill, wrap and serve orders of 1, 8 or 15 before customers lose patience. Viewers send coins and helpers, or a thief, a grill fire and a tour bus. Let the anger max out and the crowd flips your stall.",
+    descZh: "开一个沙威玛烤肉卷摊：进货、烤肉、卷饼，赶在顾客没耐心之前把 1 个、8 个、15 个的订单端上去。观众送金币、帮工帮忙，也能派小偷、让炉子着火、拉来一车旅游团。怒气一满，顾客就把摊子掀了。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeCards",
+    nameZh: "TapeCards",
+    logo: "assets/logos/tapecards.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/cards/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Card shop", "Solo"],
+    tagsZh: ["TikTok 直播", "卡牌店经营", "单人"],
+    desc: "Run a trading card shop: stock six series of packs, sell to customers at a markup, and open packs yourself when the shop is quiet. Legendary and Mythic pulls get full 3D effects. Viewers pay for packs you open live, or send a thief and cut the power.",
+    descZh: "开一家卡牌店：进六个系列的卡包，加价卖给顾客；没人的时候自己拆包抽卡，传说、神话卡有全 3D 开卡特效。观众可以出钱请主播当场开包，也能派小偷、拉闸停电。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeSky",
+    nameZh: "TapeSky",
+    logo: "assets/logos/tapesky.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/sky/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Tower stacking", "Solo / PK"],
+    tagsZh: ["TikTok 直播", "盖摩天楼", "单人 / PK"],
+    desc: "A crane swings each new floor over the tower. Drop it at the right moment: whatever overhangs is cut off, and perfect drops in a row grow the tower wider again. Aim past 828 m, the height of the tallest tower. Viewers send auto-build and slow motion, or wind, earthquakes and a giant falcon. In PK, two streamers build side by side for 3 minutes.",
+    descZh: "塔吊吊着一层楼左右摆，看准时机放下去：没对齐的部分会被切掉，连续完美楼又会变宽。目标是超过世界最高楼的 828 米。观众送礼可以自动盖楼、放慢动作，也能刮大风、地震、派巨鹰撞塔吊。PK 时两个主播同时盖 3 分钟，比谁盖得高。"
+  },
+  {
+    section: "tapegame",
+    name: "TapeDune",
+    nameZh: "TapeDune",
+    logo: "assets/logos/tapedune.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/dune/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Desert survival", "Solo"],
+    tagsZh: ["TikTok 直播", "荒漠生存", "单人"],
+    desc: "Survive in the desert. By day, chop trees, break rocks, mine gold and open chests, and find dates before hunger slows you down. By night, mummies storm your camp. Build it up through 35 levels, from a wooden fence to a sun temple, and forge 35 weapons from a club to legendary bows and staffs. Every 5 days a new map and a boss. Viewers drop food, weapons and relics, or send hordes, sandstorms and a giant mummy.",
+    descZh: "在沙漠里活下去。白天砍树、敲石头、挖金矿、开宝箱，还得找椰枣，饿了就走不动；晚上干尸成群来砸营地。营地从木栅栏一路盖到太阳神殿，共 35 级；武器从木棒升到传说级的弓和法杖，共 35 把。每 5 天换一张地图、来一个首领。观众送礼可以空投吃的、武器和圣物，也能放丧尸群、沙尘暴和巨型干尸。"
+  },
+  {
+    section: "tapegame",
+    name: "TapePop",
+    nameZh: "TapePop",
+    logo: "assets/logos/tapepop.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/pop/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Defuse the box", "Solo / PK"],
+    tagsZh: ["TikTok 直播", "拆礼炮箱", "单人 / PK"],
+    desc: "A party popper box is counting down. Open it layer by layer: unscrew the lid, cut the right wires, type the code, flip the switches, then make the last cut, red or blue. Get it wrong and it blows up in your face. One life. Viewers add time and peek at the answer, or speed up the fuse and splat cream on the screen. In PK, two streamers race on the same boxes.",
+    descZh: "一箱派对礼炮在倒计时，一层层拆：拧螺丝开盖、剪对的线、输密码、拨开关，最后红线蓝线二选一，剪错就炸你一脸。只有一条命。观众送礼可以加时间、偷看答案，也能让引线加速、往屏幕上糊奶油。PK 时两个主播拆一模一样的箱子，比谁拆得多。"
   },
 
   // Hackathon Winners

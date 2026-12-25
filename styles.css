@@ -487,3 +487,39 @@ button { cursor: pointer; }
 .b-builder2 { background: rgba(251, 191, 119, 0.12); color: #fbbf77; border-color: rgba(217, 119, 6, 0.4); }
 .b-leader { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.4); }
 [data-sec="leaders"] .avatar { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.35); }
+
+/* ===== 6 nav tabs: one row on desktop, search gives way before anything wraps ===== */
+@media (min-width: 1025px) {
+  .site-header .brand,
+  .site-header .tabs,
+  .header-actions { flex-shrink: 0; }
+  .site-header .search-wrap { flex: 0 1 240px; width: auto; min-width: 110px; overflow: hidden; }
+  .site-header #search { min-width: 0; max-width: 100%; field-sizing: fixed; }
+  .header-actions .btn-sm,
+  .lang-toggle,
+  .lang-btn { white-space: nowrap; }
+}
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .header-inner { gap: 10px; padding: 0 16px; }
+  .site-header .tabs { margin-left: 4px; gap: 2px; }
+  .site-header .tab { padding: 7px 9px; font-size: 0.85rem; }
+  .header-actions { gap: 8px; }
+  .header-actions .btn-sm { padding: 7px 12px; }
+}
+@media (min-width: 1025px) and (max-width: 1199px) {
+  .header-inner { gap: 8px; padding: 0 12px; }
+  .site-header .tabs { margin-left: 0; }
+  .site-header .tab { padding: 6px 6px; font-size: 0.8rem; }
+}
+@media (min-width: 1025px) and (max-width: 1099px) {
+  .header-inner { gap: 6px; padding: 0 8px; }
+  .site-header .brand { font-size: 1.05rem; gap: 8px; }
+  .site-header .tab { padding: 6px 5px; font-size: 0.78rem; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn-sm { padding: 7px 10px; }
+  .lang-toggle { padding: 4px 6px; }
+  .site-header .search-wrap { min-width: 88px; }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .header-inner { gap: 6px; }
+}

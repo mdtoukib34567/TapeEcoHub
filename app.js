@@ -8,10 +8,10 @@
 
   var PROJECTS = Array.isArray(window.TAPEECO_PROJECTS) ? window.TAPEECO_PROJECTS : [];
 
-  var VIEWS = ["all", "leaders", "ecosystem", "winners", "community"];
-  var TABS = [["all", "tabHome"], ["leaders", "tabLeaders"], ["ecosystem", "tabEco"], ["winners", "tabWinners"], ["community", "tabCommunity"]];
+  var VIEWS = ["all", "leaders", "ecosystem", "tapegame", "winners", "community"];
+  var TABS = [["all", "tabHome"], ["leaders", "tabLeaders"], ["ecosystem", "tabEco"], ["tapegame", "tabGame"], ["winners", "tabWinners"], ["community", "tabCommunity"]];
   var WINNER_GROUPS = ["first", "second", "third", "cf", "builder1", "builder2"];
-  var HOME_ORDER = ["ecosystem", "winners", "community"];
+  var HOME_ORDER = ["ecosystem", "tapegame", "winners", "community"];
 
   function inTab(p, tab) {
     return p.section === tab || (Array.isArray(p.alsoIn) && p.alsoIn.indexOf(tab) >= 0);
@@ -35,7 +35,7 @@
   var T = {
     en: {
       title: "TapeEcoHub — TapeOut Ecosystem & Builder Directory",
-      tabHome: "Home", tabLeaders: "Leaders", tabEco: "Ecosystem", tabWinners: "Hackathon Winners", tabCommunity: "Community Labs",
+      tabHome: "Home", tabLeaders: "Leaders", tabEco: "Ecosystem", tabGame: "TapeGame", tabWinners: "Hackathon Winners", tabCommunity: "Community Labs",
       heroEyebrow: "Community directory · TapeOut & X Layer",
       heroTitle1: "TapeOut ecosystem,",
       heroTitle2: "and community builder.",
@@ -47,10 +47,11 @@
       noResults: "No projects match your search.",
       resetBtn: "Reset filters",
       projects: "projects",
-      secKicker: ["Section 01", "Section 02", "Section 03", "Section 04"],
+      secKicker: ["Section 01", "Section 02", "Section 03", "Section 04", "Section 05"],
       secTitle: {
         leaders: "Leaders",
         ecosystem: "TapeOut Ecosystem",
+        tapegame: "TapeGame",
         winners: "Hackathon Winners",
         community: "Community Labs",
       },
@@ -58,6 +59,7 @@
       secSub: {
         ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
         leaders: "Key people behind TapeOut and its community.",
+        tapegame: "Official games by TapeOut Labs, published by UStar: the SunCrown online game and TikTok LIVE interactive games.",
         winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants and @Blonskr's 2,000 BEM TapeOut Ecosystem Builder Award.",
         community: "Community-built projects and labs on TapeOut and X Layer.",
       },
@@ -94,7 +96,7 @@
     },
     zh: {
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
-      tabHome: "首页", tabLeaders: "核心人物", tabEco: "核心生态", tabWinners: "黑客松获奖", tabCommunity: "社区实验室",
+      tabHome: "首页", tabLeaders: "核心人物", tabEco: "核心生态", tabGame: "官方游戏", tabWinners: "黑客松获奖", tabCommunity: "社区实验室",
       heroEyebrow: "社区目录 · TapeOut 与 X Layer",
       heroTitle1: "TapeOut 生态，",
       heroTitle2: "与社区建设者。",
@@ -106,10 +108,11 @@
       noResults: "没有找到匹配的项目。",
       resetBtn: "重置筛选",
       projects: "个项目",
-      secKicker: ["板块 01", "板块 02", "板块 03", "板块 04"],
+      secKicker: ["板块 01", "板块 02", "板块 03", "板块 04", "板块 05"],
       secTitle: {
         leaders: "核心人物",
         ecosystem: "TapeOut 核心生态",
+        tapegame: "TapeGame 官方游戏",
         winners: "黑客松获奖",
         community: "社区实验室",
       },
@@ -117,6 +120,7 @@
       secSub: {
         ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
         leaders: "TapeOut 及其社区背后的核心人物。",
+        tapegame: "TapeOut Labs 研发、UStar 发行的官方游戏：网络游戏《烈日王城》与 TikTok 直播互动游戏。",
         winners: "X Layer TapeOut Accelerate（2026 年 12 月）——100,000 USDT 奖池，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助和 @Blonskr 的 2,000 BEM TapeOut 生态开发建设奖。",
         community: "TapeOut 与 X Layer 上的社区自建项目与实验室。",
       },
@@ -405,7 +409,7 @@
       .map(function (x) { return x[0]; });
   }
 
-  /* Home: TapeOut, the two leaders, then the rest of ecosystem, winners and community. Each card once. */
+  /* Home: TapeOut, the two leaders, then the rest of ecosystem, games, winners and community. Each card once. */
   function homeList() {
     var eco = byTab("ecosystem");
     var out = eco.filter(function (p) { return p.name === "TapeOut"; }).slice(0, 1);
