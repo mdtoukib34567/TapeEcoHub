@@ -79,7 +79,7 @@
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the Community and judges can find it.",
       ctaBtn: "Submit Your Project →",
-      more: "More", detailsClose: "Close",
+      more: "More", detailsClose: "Close", copyLink: "Copy Link", linkCopied: "Copied",
       footerNote: "A Community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
       modalTitle: "Submit Your Project",
       modalSub: "Submit your project in one click — free for every builder, no login needed.",
@@ -143,7 +143,7 @@
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
       ctaBtn: "提交你的项目 →",
-      more: "更多", detailsClose: "关闭",
+      more: "更多", detailsClose: "关闭", copyLink: "复制链接", linkCopied: "已复制",
       footerNote: "由社区构建的 TapeOut 生态目录，并非 TapeOut 官方网站。",
       modalTitle: "提交你的项目",
       modalSub: "一键提交你的项目——面向每一位开发者免费开放，无需登录。",
@@ -612,6 +612,91 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /* ---------------- project slugs & deep links ---------------- */
+  function slugify(v) {
+    return String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  var slugOf = new Map();
+  var bySlug = {};
+  PROJECTS.forEach(function (p) {
+    var base = slugify(p.id) || slugify(p.name) || slugify(String(p.handle || "").replace(/^@/, "")) || "project";
+    var slug = base;
+    for (var n = 2; bySlug[slug]; n++) slug = base + "-" + n;
+    bySlug[slug] = p;
+    slugOf.set(p, slug);
+  });
+
+  function requestedSlug() {
+    var m = /^#project=([^&]+)/.exec(location.hash);
+    var raw = m ? m[1] : new URLSearchParams(location.search).get("project");
+    if (!raw) return "";
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    return raw.trim().toLowerCase();
+  }
+
+  function setProjectHash(slug) {
+    var hash = "#project=" + encodeURIComponent(slug);
+    var params = new URLSearchParams(location.search);
+    params.delete("project");
+    var search = params.toString();
+    var next = location.pathname + (search ? "?" + search : "") + hash;
+    if (location.pathname + location.search + location.hash !== next) history.replaceState(history.state, "", next);
+  }
+
+  function clearProjectHash() {
+    var params = new URLSearchParams(location.search);
+    var hadQuery = params.has("project");
+    params.delete("project");
+    var search = params.toString();
+    var hash = /^#project=/.test(location.hash) ? "" : location.hash;
+    if (hadQuery || hash !== location.hash) {
+      history.replaceState(history.state, "", location.pathname + (search ? "?" + search : "") + hash);
+    }
+  }
+
+  function projectUrl(p) {
+    return location.origin + location.pathname + "#project=" + encodeURIComponent(slugOf.get(p));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+
+  var copyTimer = null;
+  function copyProjectLink(btn) {
+    if (!detailsProject) return;
+    copyText(projectUrl(detailsProject)).then(function () {
+      btn.textContent = t("linkCopied");
+      btn.classList.add("copied");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        btn.textContent = t("copyLink");
+        btn.classList.remove("copied");
+      }, 1600);
+    }).catch(function () {
+      btn.textContent = t("copyFail");
+    });
+  }
+
   /* ---------------- project details ---------------- */
   var detailsModal = $("#detailsModal");
   var detailsProject = null;
@@ -636,7 +721,8 @@
       '<div class="details-meta">' + badgeHtml(p, detailsView) + launchBadgeHtml(p) + "</div>" +
       (prize ? '<div class="prize details-prize">' + esc(prize) + "</div>" : "") +
       '<p class="details-desc">' + esc(pDesc(p)) + "</p>" +
-      '<div class="card-links details-links">' + cardLinksHtml(p) + "</div>";
+      '<div class="card-links details-links">' + cardLinksHtml(p) +
+        '<button type="button" class="card-link copy-link" data-copy-link><span class="li" aria-hidden="true">🔗</span>' + esc(t("copyLink")) + "</button></div>";
     $("#detailsClose").setAttribute("aria-label", t("detailsClose"));
   }
 
@@ -649,7 +735,21 @@
     renderDetails();
     detailsModal.hidden = false;
     document.body.style.overflow = "hidden";
+    setProjectHash(slugOf.get(p));
     $("#detailsClose").focus();
+  }
+
+  function openDetailsFromUrl() {
+    var slug = requestedSlug();
+    var p = slug && bySlug[slug];
+    if (!p) {
+      if (!detailsModal.hidden) closeDetails();
+      else if (slug) clearProjectHash();
+      return;
+    }
+    if (detailsProject === p) return;
+    if (!modal.hidden) closeModal();
+    openDetails(p.name, "all");
   }
 
   function closeDetails() {
@@ -657,6 +757,7 @@
     detailsModal.hidden = true;
     detailsProject = null;
     document.body.style.overflow = "";
+    clearProjectHash();
     if (detailsFocus && detailsFocus.focus) detailsFocus.focus();
   }
 
@@ -682,6 +783,8 @@
 
     if (e.target.closest("[data-open-submit], #headerSubmit")) { openModal(); return; }
     if (e.target.closest("#detailsClose") || e.target === detailsModal) { closeDetails(); return; }
+    var copyBtn = e.target.closest("[data-copy-link]");
+    if (copyBtn) { copyProjectLink(copyBtn); return; }
     var detailsTrigger = e.target.closest("[data-details]");
     if (detailsTrigger && !e.target.closest("a")) {
       openDetails(detailsTrigger.getAttribute("data-details"), detailsTrigger.getAttribute("data-view"));
@@ -813,7 +916,16 @@
     if (e.relatedTarget && !$("#themeSwitch").contains(e.relatedTarget)) closeThemeMenu(false);
   });
 
+  window.addEventListener("hashchange", openDetailsFromUrl);
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
   /* ---------------- init ---------------- */
   applyTheme();
   applyLang();
+  openDetailsFromUrl();
 })();

@@ -287,6 +287,21 @@ window.TAPEECO_PROJECTS = [
     desc: "A party popper box is counting down. Open it layer by layer: unscrew the lid, cut the right wires, type the code, flip the switches, then make the last cut, red or blue. Get it wrong and it blows up in your face. One life. Viewers add time and peek at the answer, or speed up the fuse and splat cream on the screen. In PK, two streamers race on the same boxes.",
     descZh: "一箱派对礼炮在倒计时，一层层拆：拧螺丝开盖、剪对的线、输密码、拨开关，最后红线蓝线二选一，剪错就炸你一脸。只有一条命。观众送礼可以加时间、偷看答案，也能让引线加速、往屏幕上糊奶油。PK 时两个主播拆一模一样的箱子，比谁拆得多。"
   },
+  {
+    section: "tapegame",
+    name: "TapeGuard",
+    nameZh: "TapeGuard",
+    logo: "assets/logos/tapeguard.webp",
+    handle: "@TapeOutWorld",
+    twitter: "https://x.com/TapeOutWorld",
+    website: "https://tapegame.org/guard/",
+    launchedAt: "2026-12-04",
+    category: "Game",
+    tags: ["TikTok LIVE", "Tower defense", "Solo"],
+    tagsZh: ["TikTok 直播", "塔防", "单人"],
+    desc: "Build towers along the road and keep the crystal standing. Viewers send gifts to call in heroes, shields and lightning, or send a horde to make the streamer sweat.",
+    descZh: "沿路建塔，守住水晶。观众送礼可以召来英雄、护盾和天雷，也能派来尸潮给主播添乱。"
+  },
   // Hackathon Winners
 
   {

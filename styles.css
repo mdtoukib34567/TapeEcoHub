@@ -772,3 +772,8 @@ html:not([data-theme-pref]) .theme-btn-ico[data-theme-icon="dark"] { display: bl
 :root[data-theme="light"] .offer-live { color: #047857; background: rgba(5, 150, 105, 0.09); border-color: rgba(5, 150, 105, 0.32); }
 :root[data-theme="light"] .offer-live-dot { background: #059669; }
 :root[data-theme="light"] .offer-cta { color: #fff; background: linear-gradient(135deg, #c47d0c, #a8650a); }
+
+.details-links .copy-link { cursor: pointer; font-family: inherit; }
+.details-links .copy-link:hover { border-color: var(--cyan); color: var(--cyan); }
+.details-links .copy-link.copied { border-color: #34d399; color: #34d399; }
+:root[data-theme="light"] .details-links .copy-link.copied { border-color: #059669; color: #047857; }
