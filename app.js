@@ -38,10 +38,11 @@
       tabHome: "Home", tabLeaders: "Leaders", tabEco: "Ecosystem", tabGame: "TapeGame", tabWinners: "Hackathon Winners", tabCommunity: "Community Labs",
       heroEyebrow: "Community directory · TapeOut & X Layer",
       heroTitle1: "TapeOut ecosystem,",
-      heroTitle2: "and community builder.",
+      heroTitle2: "and Community builder.",
       heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
       searchPh: "Search project name…",
+      themeLabel: "Theme", themeDark: "Dark", themeLight: "Light", themeBlack: "Black", themeAuto: "Auto",
       catAll: "All categories",
       results: "{n} projects shown",
       noResults: "No projects match your search.",
@@ -58,7 +59,7 @@
       subGroup: { community: "Community Builders", building: "Currently Building" },
       secSub: {
         ecosystem: "The official core products of the TapeOut ecosystem.",
-        leaders: "Key people behind TapeOut and its community.",
+        leaders: "Key people behind TapeOut and its Community.",
         tapegame: "Games by TapeOut Labs, published by UStar: the SunCrown online game and TikTok LIVE interactive games.",
         winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants and @Blonskr's 2,000 BEM TapeOut Ecosystem Builder Award.",
         community: "Community-built projects and labs on TapeOut and X Layer.",
@@ -74,9 +75,9 @@
       badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", tool: "Ecosystem Tool", game: "TapeGame" },
       visit: "Website", website: "Website", github: "GitHub", onX: "X / Twitter", noLink: "No public link yet",
       ctaTitle: "Building something on TapeOut?",
-      ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
+      ctaText: "Add your project to the “Currently Building” list so the Community and judges can find it.",
       ctaBtn: "Submit Your Project →",
-      footerNote: "A community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
+      footerNote: "A Community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
       modalTitle: "Submit Your Project",
       modalSub: "Submit your project in one click — free for every builder, no login needed.",
       banner: "Free for all builders. No login needed — after you submit, our auto-review automatically verifies launch date, reward status, and category within 1–3 minutes and publishes it to TapeEcoHub.",
@@ -103,6 +104,7 @@
       heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
       searchPh: "搜索项目名称…",
+      themeLabel: "主题", themeDark: "深色", themeLight: "浅色", themeBlack: "纯黑", themeAuto: "自动",
       catAll: "全部分类",
       results: "显示 {n} 个项目",
       noResults: "没有找到匹配的项目。",
@@ -224,6 +226,59 @@
   }
 
 
+  /* ---------------- theme ---------------- */
+  var THEMES = ["dark", "light", "black", "auto"];
+  var THEME_COLORS = { dark: "#080a0f", light: "#f6f7fb", black: "#000000" };
+  var lightQuery = window.matchMedia("(prefers-color-scheme: light)");
+  var themePref = THEMES.indexOf(document.documentElement.getAttribute("data-theme-pref")) >= 0
+    ? document.documentElement.getAttribute("data-theme-pref") : "dark";
+
+  function applyTheme() {
+    var root = document.documentElement;
+    var theme = themePref === "black" ? "black"
+      : themePref === "light" || (themePref === "auto" && lightQuery.matches) ? "light" : "dark";
+    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-theme-pref", themePref);
+    var meta = $("meta[name=theme-color]");
+    if (meta) meta.setAttribute("content", THEME_COLORS[theme]);
+    $$(".theme-option").forEach(function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-theme-choice") === themePref ? "true" : "false");
+    });
+  }
+
+  function setThemePref(pref) {
+    themePref = THEMES.indexOf(pref) >= 0 ? pref : "dark";
+    try { localStorage.setItem("tapeecohub-theme", themePref); } catch (e) {}
+    applyTheme();
+  }
+
+  function themeMenuOpen() { return !$("#themeMenu").hidden; }
+
+  function openThemeMenu(focusChoice) {
+    $("#themeMenu").hidden = false;
+    $("#themeBtn").setAttribute("aria-expanded", "true");
+    if (focusChoice) {
+      var current = $(".theme-option[data-theme-choice=\"" + themePref + "\"]");
+      if (current) current.focus();
+    }
+  }
+
+  function closeThemeMenu(refocus) {
+    if (!themeMenuOpen()) return;
+    $("#themeMenu").hidden = true;
+    $("#themeBtn").setAttribute("aria-expanded", "false");
+    if (refocus) $("#themeBtn").focus();
+  }
+
+  function moveThemeFocus(step) {
+    var options = $$(".theme-option");
+    var i = options.indexOf(document.activeElement);
+    var next = i < 0 ? 0 : (i + step + options.length) % options.length;
+    options[next].focus();
+  }
+
+  lightQuery.addEventListener("change", function () { if (themePref === "auto") applyTheme(); });
+
   /* ---------------- language ---------------- */
   function applyLang() {
     var lang = state.lang;
@@ -235,6 +290,9 @@
     });
     $$("[data-i18n-placeholder]").forEach(function (el) {
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    $$("[data-i18n-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
     });
     $$(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
     if (submitting) $("#submitBtn").textContent = t("submitting");
@@ -498,6 +556,18 @@
     var tab = e.target.closest(".tab");
     if (tab) { setSection(tab.getAttribute("data-section"), true); return; }
 
+    var choice = e.target.closest(".theme-option");
+    if (choice) {
+      setThemePref(choice.getAttribute("data-theme-choice"));
+      closeThemeMenu(true);
+      return;
+    }
+    if (e.target.closest("#themeBtn")) {
+      if (themeMenuOpen()) closeThemeMenu(false); else openThemeMenu(false);
+      return;
+    }
+    closeThemeMenu(false);
+
     var lb = e.target.closest(".lang-btn");
     if (lb) { setLang(lb.getAttribute("data-lang")); return; }
 
@@ -607,10 +677,27 @@
 
 
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && themeMenuOpen()) { closeThemeMenu(true); return; }
+    if (themeMenuOpen() && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      moveThemeFocus(e.key === "ArrowDown" ? 1 : -1);
+      return;
+    }
     if (e.key === "Escape" && !modal.hidden) closeModal();
     if (e.key === "/" && modal.hidden && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
   });
 
+  $("#themeBtn").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      openThemeMenu(true);
+    }
+  });
+  $("#themeMenu").addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !$("#themeSwitch").contains(e.relatedTarget)) closeThemeMenu(false);
+  });
+
   /* ---------------- init ---------------- */
+  applyTheme();
   applyLang();
 })();

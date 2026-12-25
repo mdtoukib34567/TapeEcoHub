@@ -41,7 +41,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-10-12",
     tags: ["Early Backer","Community Advocate"],
     tagsZh: ["早期支持者","社区倡导者"],
-    desc: "Early backer and community advocate of TapeOut. “Built by @Blonskr. Believed in by @bitcoin2themars.” @Blonskr gifted him the #1 genesis TapeCode-Test1 NFT.",
+    desc: "Early backer and Community advocate of TapeOut. “Built by @Blonskr. Believed in by @bitcoin2themars.” @Blonskr gifted him the #1 genesis TapeCode-Test1 NFT.",
     descZh: "TapeOut 的早期支持者与社区倡导者。“Built by @Blonskr. Believed in by @bitcoin2themars.” @Blonskr 将 TapeCode-Test1 创世 1 号 NFT 赠予了他。"
   },
   // Ecosystem
@@ -724,7 +724,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-24",
     category: "Directory",
     tags: ["This Site","Directory","X Layer"],
-    desc: "This community ecosystem and builder directory, tracking official tools, winners, non-winners and active builders on TapeOut and X Layer.",
+    desc: "This Community ecosystem and builder directory, tracking official tools, winners, non-winners and active builders on TapeOut and X Layer.",
     descZh: "本站：社区生态与建设者目录，追踪 TapeOut 与 X Layer 上的官方工具、获奖项目、未获奖项目与活跃建设者。"
   },
 
@@ -742,7 +742,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-24",
     category: "DeFi",
     tags: ["NFT Marketplace","TapeCode-Test1","X Layer"],
-    desc: "Unofficial community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
+    desc: "Unofficial Community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
     descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。"
   },
 
@@ -833,7 +833,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-07",
     category: "Tool",
     tags: ["Test1","Netlist","Community Vote #3"],
-    desc: "Brings Test1 real netlists on-chain for verification and pre-registration. 3rd in the community vote.",
+    desc: "Brings Test1 real netlists on-chain for verification and pre-registration. 3rd in the Community vote.",
     descZh: "将 Test1 真实网表上链，用于验证与预注册。社区投票第 3 名。"
   },
 
