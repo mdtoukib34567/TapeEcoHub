@@ -59,7 +59,7 @@
       secSub: {
         ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
         leaders: "Key people behind TapeOut and its community.",
-        tapegame: "Official games by TapeOut Labs, published by UStar: the SunCrown online game and TikTok LIVE interactive games.",
+        tapegame: "Games by TapeOut Labs, published by UStar: the SunCrown online game and TikTok LIVE interactive games.",
         winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants and @Blonskr's 2,000 BEM TapeOut Ecosystem Builder Award.",
         community: "Community-built projects and labs on TapeOut and X Layer.",
       },
@@ -71,7 +71,7 @@
         builder1: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 1st Prize, 350 BEM each",
         builder2: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 2nd Prize, 100 BEM each",
       },
-      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", tool: "Ecosystem Tool" },
+      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", tool: "Ecosystem Tool", game: "TapeGame" },
       visit: "Website", website: "Website", github: "GitHub", onX: "X / Twitter", noLink: "No public link yet",
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
@@ -96,7 +96,7 @@
     },
     zh: {
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
-      tabHome: "首页", tabLeaders: "核心人物", tabEco: "核心生态", tabGame: "官方游戏", tabWinners: "黑客松获奖", tabCommunity: "社区实验室",
+      tabHome: "首页", tabLeaders: "核心人物", tabEco: "核心生态", tabGame: "TapeGame", tabWinners: "黑客松获奖", tabCommunity: "社区实验室",
       heroEyebrow: "社区目录 · TapeOut 与 X Layer",
       heroTitle1: "TapeOut 生态，",
       heroTitle2: "与社区建设者。",
@@ -112,7 +112,7 @@
       secTitle: {
         leaders: "核心人物",
         ecosystem: "TapeOut 核心生态",
-        tapegame: "TapeGame 官方游戏",
+        tapegame: "TapeGame",
         winners: "黑客松获奖",
         community: "社区实验室",
       },
@@ -120,7 +120,7 @@
       secSub: {
         ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
         leaders: "TapeOut 及其社区背后的核心人物。",
-        tapegame: "TapeOut Labs 研发、UStar 发行的官方游戏：网络游戏《烈日王城》与 TikTok 直播互动游戏。",
+        tapegame: "TapeOut Labs 研发、UStar 发行的游戏：网络游戏《烈日王城》与 TikTok 直播互动游戏。",
         winners: "X Layer TapeOut Accelerate（2026 年 12 月）——100,000 USDT 奖池，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助和 @Blonskr 的 2,000 BEM TapeOut 生态开发建设奖。",
         community: "TapeOut 与 X Layer 上的社区自建项目与实验室。",
       },
@@ -132,7 +132,7 @@
         builder1: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 一等奖，每人 350 BEM",
         builder2: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 二等奖，每人 100 BEM",
       },
-      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", tool: "生态工具" },
+      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", tool: "生态工具", game: "TapeGame" },
       visit: "官网", website: "官网", github: "GitHub", onX: "X / Twitter", noLink: "暂无公开链接",
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
@@ -308,6 +308,7 @@
     }
     if (p.section === "leaders") return '<span class="badge b-leader">' + esc(b.leader) + "</span>";
     if (p.section === "community") return '<span class="badge b-community">' + esc(b.community) + "</span>";
+    if (p.section === "tapegame") return '<span class="badge b-game">' + esc(b.game) + "</span>";
     if (p.kind === "tool") return '<span class="badge b-tool">' + esc(b.tool) + "</span>";
     return '<span class="badge b-eco">' + esc(b.eco) + "</span>";
   }

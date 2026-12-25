@@ -523,3 +523,4 @@ button { cursor: pointer; }
 @media (min-width: 1100px) and (max-width: 1199px) {
   .header-inner { gap: 6px; }
 }
+.b-game { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.38); }
