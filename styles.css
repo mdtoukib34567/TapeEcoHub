@@ -230,6 +230,7 @@ button { cursor: pointer; }
 .site-footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 34px 0; }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
 .footer-brand { font-size: 1.1rem; }
+.footer-logo { display: block; width: 28px; height: 28px; border-radius: 8px; }
 .footer-note { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; max-width: 480px; }
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; }
 .footer-links a:hover { color: var(--gold); }
