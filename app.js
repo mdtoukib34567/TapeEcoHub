@@ -405,9 +405,11 @@
       .map(function (x) { return x[0]; });
   }
 
-  /* Home: ecosystem, then winners, then community, each project once. Leaders only appear in search. */
+  /* Home: TapeOut, the two leaders, then the rest of ecosystem, winners and community. Each card once. */
   function homeList() {
-    var out = [];
+    var eco = byTab("ecosystem");
+    var out = eco.filter(function (p) { return p.name === "TapeOut"; }).slice(0, 1);
+    byTab("leaders").forEach(function (p) { if (out.indexOf(p) < 0) out.push(p); });
     HOME_ORDER.forEach(function (tab) {
       var list = byTab(tab).filter(function (p) { return out.indexOf(p) < 0; });
       out = out.concat(tab === "winners" ? winnersSorted(list) : list);
@@ -427,7 +429,7 @@
     var total = 0;
 
     if (state.section === "all" || searching) {
-      var pool = searching ? homeList().concat(byTab("leaders")) : homeList();
+      var pool = homeList();
       var list = searching ? pool.filter(matches) : pool;
       total = list.length;
       if (list.length) out.push('<div class="flat-view" id="flat-view">' + gridHtml(list, "all") + "</div>");
