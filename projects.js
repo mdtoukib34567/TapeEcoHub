@@ -2,6 +2,7 @@
 //
 // section:   "leaders" | "ecosystem" | "tapegame" | "winners" | "community"
 // alsoIn:    extra tabs that also list this entry, e.g. ["winners"]
+// kind:      "tool" shows the "Ecosystem Tool" badge
 // badge:     winners only — "first" | "second" | "third" | "cf" | "builder1" | "builder2"
 // logo:      path under assets/logos/
 // launchedAt: UTC date, "YYYY-MM-DD"
@@ -707,8 +708,8 @@ window.TAPEECO_PROJECTS = [
     desc: "A neural processor taped out on-chain: neurons compiled into NAND gates on X Layer via TapeOut, runnable and replayable with eval().",
     descZh: "链上流片的神经处理器：通过 TapeOut 将神经元编译为 X Layer 上的 NAND 门电路，可用 eval() 运行与重放。"
   },
-
   // Community Labs
+
   {
     section: "community",
     name: "TapeEcoHub",
@@ -729,9 +730,28 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    name: "TapeOut NFT Marketplace",
+    nameZh: "TapeOut NFT 市场",
+    logo: "assets/logos/naimulislam.jpg",
+    handle: "@naimulislam",
+    twitter: "https://x.com/naimulislam",
+    website: "https://darkhouse.online",
+    url2: "https://github.com/yosocode/tapeout-nft-marketplace",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-12-24",
+    category: "DeFi",
+    tags: ["NFT Marketplace","TapeCode-Test1","X Layer"],
+    desc: "Unofficial community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
+    descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。"
+  },
+
+  {
+    section: "community",
+    kind: "tool",
     name: "TapeAPI",
     nameZh: "TapeAPI",
-    logo: "assets/logos/tapeoutworld.jpg",
+    logo: "assets/logos/bruceblue.jpg",
     handle: "@BruceBlue",
     twitter: "https://x.com/BruceBlue",
     website: "https://tapeapi.fun",
@@ -747,6 +767,7 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    kind: "tool",
     name: "OpenYouTape",
     nameZh: "OpenYouTape",
     logo: "assets/logos/xiaozhanyangx.jpg",
@@ -765,6 +786,7 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    kind: "tool",
     alsoIn: ["winners"],
     badge: "builder1",
     prize: "350 BEM · @Blonskr Builder 1st Prize",
@@ -787,6 +809,7 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    kind: "tool",
     name: "Awesome TapeOut",
     nameZh: "Awesome TapeOut",
     logo: "assets/logos/spongemochi.jpg",
@@ -799,6 +822,7 @@ window.TAPEECO_PROJECTS = [
     desc: "Community developer hub with ready examples: notify-bot, pointer-status and video-share.",
     descZh: "社区开发者中心，提供 notify-bot、pointer-status、video-share 等现成示例。"
   },
+
   {
     section: "community",
     name: "SiliconZero",
@@ -860,23 +884,5 @@ window.TAPEECO_PROJECTS = [
     tags: ["Optimizer","54 → 9 gates"],
     desc: "One-click circuit optimizer that reduces a full-adder from 54 gates to 9 gates.",
     descZh: "一键电路优化器，将全加器从 54 个门减少到 9 个门。"
-  },
-
-  {
-    section: "community",
-    name: "TapeOut NFT Marketplace",
-    nameZh: "TapeOut NFT 市场",
-    logo: "assets/logos/naimulislam.jpg",
-    handle: "@naimulislam",
-    twitter: "https://x.com/naimulislam",
-    website: "https://darkhouse.online",
-    url2: "https://github.com/yosocode/tapeout-nft-marketplace",
-    url2Label: "GitHub",
-    url2LabelZh: "GitHub",
-    launchedAt: "2026-12-24",
-    category: "DeFi",
-    tags: ["NFT Marketplace","TapeCode-Test1","X Layer"],
-    desc: "Unofficial community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
-    descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。"
   }
 ];

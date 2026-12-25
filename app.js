@@ -71,7 +71,7 @@
         builder1: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 1st Prize, 350 BEM each",
         builder2: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 2nd Prize, 100 BEM each",
       },
-      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", game: "TapeGame" },
+      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", tool: "Ecosystem Tool", game: "TapeGame" },
       visit: "Website", website: "Website", github: "GitHub", onX: "X / Twitter", noLink: "No public link yet",
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
@@ -132,7 +132,7 @@
         builder1: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 一等奖，每人 350 BEM",
         builder2: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 二等奖，每人 100 BEM",
       },
-      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", game: "TapeGame" },
+      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", tool: "生态工具", game: "TapeGame" },
       visit: "官网", website: "官网", github: "GitHub", onX: "X / Twitter", noLink: "暂无公开链接",
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
@@ -307,6 +307,7 @@
       return '<span class="badge b-' + g + '">' + esc(b[g]) + "</span>";
     }
     if (p.section === "leaders") return '<span class="badge b-leader">' + esc(b.leader) + "</span>";
+    if (p.section === "community" && p.kind === "tool") return '<span class="badge b-tool">' + esc(b.tool) + "</span>";
     if (p.section === "community") return '<span class="badge b-community">' + esc(b.community) + "</span>";
     if (p.section === "tapegame") return '<span class="badge b-game">' + esc(b.game) + "</span>";
     return '<span class="badge b-eco">' + esc(b.eco) + "</span>";
