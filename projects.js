@@ -786,7 +786,6 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
-    kind: "tool",
     alsoIn: ["winners"],
     badge: "builder1",
     prize: "350 BEM · @Blonskr Builder 1st Prize",
