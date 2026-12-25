@@ -57,7 +57,7 @@
       },
       subGroup: { community: "Community Builders", building: "Currently Building" },
       secSub: {
-        ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
+        ecosystem: "The official core products of the TapeOut ecosystem.",
         leaders: "Key people behind TapeOut and its community.",
         tapegame: "Games by TapeOut Labs, published by UStar: the SunCrown online game and TikTok LIVE interactive games.",
         winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants and @Blonskr's 2,000 BEM TapeOut Ecosystem Builder Award.",
@@ -71,7 +71,7 @@
         builder1: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 1st Prize, 350 BEM each",
         builder2: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 2nd Prize, 100 BEM each",
       },
-      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", tool: "Ecosystem Tool", game: "TapeGame" },
+      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", game: "TapeGame" },
       visit: "Website", website: "Website", github: "GitHub", onX: "X / Twitter", noLink: "No public link yet",
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
@@ -118,7 +118,7 @@
       },
       subGroup: { community: "社区建设者", building: "正在建设" },
       secSub: {
-        ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
+        ecosystem: "TapeOut 生态的官方核心产品。",
         leaders: "TapeOut 及其社区背后的核心人物。",
         tapegame: "TapeOut Labs 研发、UStar 发行的游戏：网络游戏《烈日王城》与 TikTok 直播互动游戏。",
         winners: "X Layer TapeOut Accelerate（2026 年 12 月）——100,000 USDT 奖池，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助和 @Blonskr 的 2,000 BEM TapeOut 生态开发建设奖。",
@@ -132,7 +132,7 @@
         builder1: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 一等奖，每人 350 BEM",
         builder2: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 二等奖，每人 100 BEM",
       },
-      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", tool: "生态工具", game: "TapeGame" },
+      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", game: "TapeGame" },
       visit: "官网", website: "官网", github: "GitHub", onX: "X / Twitter", noLink: "暂无公开链接",
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
@@ -309,7 +309,6 @@
     if (p.section === "leaders") return '<span class="badge b-leader">' + esc(b.leader) + "</span>";
     if (p.section === "community") return '<span class="badge b-community">' + esc(b.community) + "</span>";
     if (p.section === "tapegame") return '<span class="badge b-game">' + esc(b.game) + "</span>";
-    if (p.kind === "tool") return '<span class="badge b-tool">' + esc(b.tool) + "</span>";
     return '<span class="badge b-eco">' + esc(b.eco) + "</span>";
   }
 
