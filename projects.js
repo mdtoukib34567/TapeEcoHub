@@ -1,69 +1,49 @@
-/* =====================================================================
-   TapeEcoHub — projects.js   (项目数据文件 / Project data file)
-   =====================================================================
-
-   ✏️  HOW TO ADD A NEW PROJECT (30 seconds)  /  如何添加新项目（30 秒）
-   ---------------------------------------------------------------------
-   1. Open this file on GitHub and click the ✏️ pencil (Edit).
-   2. Copy the TEMPLATE block below.
-   3. Paste it at the END of the list, just BEFORE the closing line "];"
-   4. Change the text inside the "quotes".  Keep every comma and quote!
-   5. Click "Commit changes". The website updates in about 1 minute.
-
-   TEMPLATE — copy from the next line to the dashed line:
-   ---------------------------------------------------------------------
-  {
-    section: "building",
-    name: "My New Project",
-    nameZh: "我的新项目",
-    logo: "",
-    handle: "@myhandle",
-    twitter: "https://x.com/myhandle",
-    website: "",
-    launchedAt: "",
-    category: "Tool",
-    tags: ["Tool", "X Layer"],
-    desc: "One short sentence about the project in English.",
-    descZh: "用一句中文简单介绍这个项目。",
-  },
-   ---------------------------------------------------------------------
-
-   FIELD GUIDE / 字段说明
-   ---------------------------------------------------------------------
-   section    Where it appears / 显示在哪个板块:
-                "ecosystem" = TapeOut Ecosystem   生态核心
-                "winners"   = Award Winners       获奖项目
-                "community" = Community Builders  社区项目（未获奖）
-                "building"  = Currently Building  正在建设
-   name       Project name in English / 英文名称
-   nameZh     Project name in Chinese (same as name if none) / 中文名称
-   logo       Project logo image, e.g. "assets/logos/emberworldx.jpg"
-              (put the image in assets/logos/). "" = show initials. / 项目 Logo
-   handle     X handle with @ , or "" / X 账号，没有就写 ""
-   twitter    X profile link, e.g. "https://x.com/myhandle", or "" / X 主页链接
-   website    Website / GitHub link, or "" / 官网或 GitHub 链接
-   url        (old name for website — still supported) / 旧字段，仍然兼容
-   x          (old name for twitter — still supported) / 旧字段，仍然兼容
-   url2       Optional second link / 可选的第二个链接
-   launchedAt Launch date "YYYY-MM-DD" (or "YYYY-MM" if only the month is
-              known, or "" if unknown). Shown as an age badge on the card.
-              上线日期，卡片上会显示"多少天前"。
-   category   One of / 只能填其中一个:
-                "Protocol" "Storage" "DevTool" "Social" "Media"
-                "AI" "Game" "DeFi" "Launchpad" "Tool" "Directory"
-   badge      (winners only) "first" | "second" | "third" | "cf"
-   prize      (winners only) prize text EN / 奖金（英文）
-   prizeZh    (winners only) prize text ZH / 奖金（中文）
-   tags       Small labels, e.g. ["AI", "X Layer"]
-   desc       English description / 英文介绍
-   descZh     Chinese description / 中文介绍
-
-   ⚠️  Do not invent links or dates. If unknown, leave "".
-   ===================================================================== */
+// TapeEcoHub project data. Each entry is one card.
+//
+// section:   "leaders" | "ecosystem" | "winners" | "community"
+// alsoIn:    extra tabs that also list this entry, e.g. ["winners"]
+// kind:      ecosystem only — "tool" shows the "Ecosystem Tool" badge instead of "Official"
+// badge:     winners only — "first" | "second" | "third" | "cf" | "builder1" | "builder2"
+// logo:      path under assets/logos/
+// launchedAt: UTC date, "YYYY-MM-DD"
+// Leave website empty when a project has no public site; the card links its X profile.
 
 window.TAPEECO_PROJECTS = [
 
-  /* ===================== 1. TapeOut Ecosystem ===================== */
+  // Leaders
+  {
+    section: "leaders",
+    name: "Blonskr",
+    nameZh: "Blonskr",
+    logo: "assets/logos/blonskr.jpg",
+    handle: "@Blonskr",
+    role: "CEO",
+    twitter: "https://x.com/Blonskr",
+    website: "https://tapeout.net",
+    launchedAt: "2026-08-14",
+    tags: ["Founder","CEO","TapeOut"],
+    tagsZh: ["创始人","CEO","TapeOut"],
+    desc: "Founder and CEO of TapeOut, the on-chain circuit protocol behind BEM, TapeCode, TapeRelay and TapeGit.",
+    descZh: "TapeOut 创始人兼 CEO。TapeOut 是 BEM、TapeCode、TapeRelay 与 TapeGit 背后的链上电路协议。"
+  },
+  {
+    section: "leaders",
+    name: "火星人Ryan",
+    nameZh: "火星人Ryan",
+    logo: "assets/logos/bitcoin2themars.jpg",
+    handle: "@bitcoin2themars",
+    role: "Early Backer",
+    roleZh: "早期支持者",
+    twitter: "https://x.com/bitcoin2themars",
+    website: "",
+    launchedAt: "2026-10-12",
+    tags: ["Early Backer","Community Advocate"],
+    tagsZh: ["早期支持者","社区倡导者"],
+    desc: "Early backer and community advocate of TapeOut. “Built by @Blonskr. Believed in by @bitcoin2themars.” @Blonskr gifted him the #1 genesis TapeCode-Test1 NFT.",
+    descZh: "TapeOut 的早期支持者与社区倡导者。“Built by @Blonskr. Believed in by @bitcoin2themars.” @Blonskr 将 TapeCode-Test1 创世 1 号 NFT 赠予了他。"
+  },
+
+  // Ecosystem
   {
     section: "ecosystem",
     name: "TapeOut",
@@ -72,11 +52,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@TapeOutWorld",
     twitter: "https://x.com/TapeOutWorld",
     website: "https://tapeout.net",
-    launchedAt: "",
+    launchedAt: "2026-08-14",
     category: "Protocol",
-    tags: ["Circuit Design", "BEM Mining"],
+    tags: ["Circuit Design","BEM Mining"],
     desc: "Circuit design canvas, simulation, tape-out and BEM mining.",
-    descZh: "电路设计画布、仿真、流片（tape-out）与 BEM 挖矿。",
+    descZh: "电路设计画布、仿真、流片（tape-out）与 BEM 挖矿。"
   },
   {
     section: "ecosystem",
@@ -86,11 +66,11 @@ window.TAPEECO_PROJECTS = [
     handle: "",
     twitter: "",
     website: "https://tapecode.ai",
-    launchedAt: "",
+    launchedAt: "2026-10-10",
     category: "Protocol",
-    tags: ["NFT", "Official"],
+    tags: ["NFT","Official"],
     desc: "Official TapeCode portal and NFTs.",
-    descZh: "TapeCode 官方门户与 NFT。",
+    descZh: "TapeCode 官方门户与 NFT。"
   },
   {
     section: "ecosystem",
@@ -100,11 +80,11 @@ window.TAPEECO_PROJECTS = [
     handle: "",
     twitter: "",
     website: "https://www.taperelay.com",
-    launchedAt: "",
+    launchedAt: "2026-11-05",
     category: "Storage",
-    tags: ["Storage", "Encrypted Messaging"],
+    tags: ["Encrypted Messaging","File Storage"],
     desc: "Decentralized encrypted file storage and end-to-end encrypted messaging.",
-    descZh: "去中心化加密文件存储与端到端加密消息。",
+    descZh: "去中心化加密文件存储与端到端加密消息。"
   },
   {
     section: "ecosystem",
@@ -117,9 +97,9 @@ window.TAPEECO_PROJECTS = [
     website: "https://tapegit.com",
     launchedAt: "2026-12-24",
     category: "DevTool",
-    tags: ["Open Source", "X Layer", "Fork Donation"],
+    tags: ["Open Source","X Layer","Fork Donation"],
     desc: "On-chain open-source Git repository system on X Layer with circuit NFT ownership and a 20% automatic fork donation share.",
-    descZh: "X Layer 上的链上开源 Git 仓库系统，支持电路 NFT 所有权，以及 20% 自动分叉捐赠分成。",
+    descZh: "X Layer 上的链上开源 Git 仓库系统，支持电路 NFT 所有权，以及 20% 自动分叉捐赠分成。"
   },
   {
     section: "ecosystem",
@@ -132,14 +112,15 @@ window.TAPEECO_PROJECTS = [
     url2: "https://github.com/TapeOutProtocol/TapeKit",
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
-    launchedAt: "",
+    launchedAt: "2026-09-13",
     category: "DevTool",
-    tags: ["tape://", "On-chain Websites"],
+    tags: ["tape://","On-chain Websites"],
     desc: "On-chain websites (tape://) and developer toolkit.",
-    descZh: "链上网站（tape://）与开发者工具包。",
+    descZh: "链上网站（tape://）与开发者工具包。"
   },
   {
     section: "ecosystem",
+    kind: "tool",
     name: "TapeAPI",
     nameZh: "TapeAPI",
     logo: "assets/logos/tapeoutworld.jpg",
@@ -149,11 +130,11 @@ window.TAPEECO_PROJECTS = [
     url2: "https://github.com/BruceLanLan/tapeapi",
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
-    launchedAt: "",
+    launchedAt: "2026-09-29",
     category: "DevTool",
-    tags: [".tape", "API", "MCP"],
+    tags: [".tape","API","MCP"],
     desc: "Signed .tape API and MCP services.",
-    descZh: "带签名的 .tape API 与 MCP 服务。",
+    descZh: "带签名的 .tape API 与 MCP 服务。"
   },
   {
     section: "ecosystem",
@@ -166,14 +147,15 @@ window.TAPEECO_PROJECTS = [
     url2: "https://tapeai.store",
     url2Label: "Bot Listing",
     url2LabelZh: "机器人列表",
-    launchedAt: "",
+    launchedAt: "2026-10-11",
     category: "Social",
-    tags: ["Messenger", "Bots"],
+    tags: ["Messenger","Bots"],
     desc: "Encrypted messenger and bot platform. Bots are listed on tapeai.store.",
-    descZh: "加密通讯工具与机器人平台，机器人列表见 tapeai.store。",
+    descZh: "加密通讯工具与机器人平台，机器人列表见 tapeai.store。"
   },
   {
     section: "ecosystem",
+    kind: "tool",
     name: "OpenYouTape",
     nameZh: "OpenYouTape",
     logo: "assets/logos/xiaozhanyangx.jpg",
@@ -183,14 +165,19 @@ window.TAPEECO_PROJECTS = [
     url2: "https://github.com/xiaozhanyangx/OpenYouTape",
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
-    launchedAt: "",
+    launchedAt: "2026-11-22",
     category: "Media",
-    tags: ["Video", "Film Library"],
+    tags: ["Video","Film Library"],
     desc: "Decentralized video site and film library.",
-    descZh: "去中心化视频网站与影片库。",
+    descZh: "去中心化视频网站与影片库。"
   },
   {
     section: "ecosystem",
+    alsoIn: ["winners"],
+    kind: "tool",
+    badge: "builder1",
+    prize: "350 BEM · @Blonskr Builder 1st Prize",
+    prizeZh: "350 BEM · @Blonskr 建设奖一等奖",
     name: "Spool",
     nameZh: "Spool",
     logo: "assets/logos/thepythonboy352.jpg",
@@ -200,28 +187,29 @@ window.TAPEECO_PROJECTS = [
     url2: "https://github.com/miracle352/spool",
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
-    launchedAt: "2026-12",
+    launchedAt: "2026-12-04",
     category: "Storage",
-    tags: ["S3", "Backup", "Sync"],
+    tags: ["S3","Backup","Sync"],
     desc: "S3-compatible decentralized backup and sync gateway.",
-    descZh: "兼容 S3 的去中心化备份与同步网关。",
+    descZh: "兼容 S3 的去中心化备份与同步网关。"
   },
   {
     section: "ecosystem",
+    kind: "tool",
     name: "Awesome TapeOut",
     nameZh: "Awesome TapeOut",
     logo: "assets/logos/spongemochi.jpg",
     handle: "@spongemochi",
     twitter: "https://x.com/spongemochi",
     website: "https://github.com/spongemochi/awesome-tapeout",
-    launchedAt: "",
+    launchedAt: "2026-12-05",
     category: "Directory",
-    tags: ["notify-bot", "pointer-status", "video-share"],
+    tags: ["notify-bot","pointer-status","video-share"],
     desc: "Community developer hub with ready examples: notify-bot, pointer-status and video-share.",
-    descZh: "社区开发者中心，提供 notify-bot、pointer-status、video-share 等现成示例。",
+    descZh: "社区开发者中心，提供 notify-bot、pointer-status、video-share 等现成示例。"
   },
 
-  /* ===================== 2. Award Winners ===================== */
+  // Hackathon Winners
   {
     section: "winners",
     badge: "first",
@@ -233,11 +221,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@EmberWorldX",
     twitter: "https://x.com/EmberWorldX",
     website: "https://emberworld.net",
-    launchedAt: "",
+    launchedAt: "2026-11-03",
     category: "Game",
-    tags: ["1st Prize", "X Layer Accelerate"],
+    tags: ["1st Prize","X Layer Accelerate"],
     desc: "1st Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）一等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）一等奖获得者。"
   },
   {
     section: "winners",
@@ -250,11 +238,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@LingxiPet",
     twitter: "https://x.com/LingxiPet",
     website: "http://lingxi.knole.me",
-    launchedAt: "",
+    launchedAt: "2026-11-16",
     category: "Tool",
-    tags: ["2nd Prize", "X Layer Accelerate"],
+    tags: ["2nd Prize","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
   {
     section: "winners",
@@ -267,11 +255,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@TapeAIAgent",
     twitter: "https://x.com/TapeAIAgent",
     website: "https://tapeai.net",
-    launchedAt: "",
+    launchedAt: "2026-12-14",
     category: "AI",
-    tags: ["2nd Prize", "X Layer Accelerate"],
+    tags: ["2nd Prize","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
   {
     section: "winners",
@@ -284,11 +272,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@TAPELIQUID",
     twitter: "https://x.com/TAPELIQUID",
     website: "https://tapeliquid.net",
-    launchedAt: "",
+    launchedAt: "2026-12-23",
     category: "DeFi",
-    tags: ["2nd Prize", "X Layer Accelerate"],
+    tags: ["2nd Prize","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
   {
     section: "winners",
@@ -301,11 +289,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@tapexo_app",
     twitter: "https://x.com/tapexo_app",
     website: "http://tapexo.app",
-    launchedAt: "",
+    launchedAt: "2026-11-02",
     category: "Tool",
-    tags: ["2nd Prize", "X Layer Accelerate"],
+    tags: ["2nd Prize","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
   {
     section: "winners",
@@ -318,11 +306,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@spongemochi",
     twitter: "https://x.com/spongemochi",
     website: "",
-    launchedAt: "",
+    launchedAt: "2026-12-03",
     category: "Tool",
-    tags: ["2nd Prize", "X Layer Accelerate"],
+    tags: ["2nd Prize","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
   {
     section: "winners",
@@ -335,11 +323,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@blocksboy",
     twitter: "https://x.com/blocksboy",
     website: "",
-    launchedAt: "",
+    launchedAt: "2026-11-16",
     category: "Tool",
-    tags: ["3rd Prize", "X Layer Accelerate"],
+    tags: ["3rd Prize","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
   {
     section: "winners",
@@ -352,11 +340,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@fuseboxhq",
     twitter: "https://x.com/fuseboxhq",
     website: "https://usefusebox.com",
-    launchedAt: "",
+    launchedAt: "2026-11-22",
     category: "AI",
-    tags: ["3rd Prize", "X Layer Accelerate"],
+    tags: ["3rd Prize","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
   {
     section: "winners",
@@ -369,11 +357,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@TapeLaunch",
     twitter: "https://x.com/TapeLaunch",
     website: "https://tapelaunch.ai",
-    launchedAt: "",
+    launchedAt: "2026-11-25",
     category: "Launchpad",
-    tags: ["3rd Prize", "X Layer Accelerate"],
+    tags: ["3rd Prize","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
   {
     section: "winners",
@@ -386,11 +374,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@tapeupio",
     twitter: "https://x.com/tapeupio",
     website: "https://tapeup.io",
-    launchedAt: "",
+    launchedAt: "2026-12-05",
     category: "Tool",
-    tags: ["3rd Prize", "X Layer Accelerate"],
+    tags: ["3rd Prize","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
   {
     section: "winners",
@@ -403,11 +391,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@fruitfly_world",
     twitter: "https://x.com/fruitfly_world",
     website: "https://tapefly.xyz",
-    launchedAt: "",
+    launchedAt: "2026-12-10",
     category: "Tool",
-    tags: ["3rd Prize", "X Layer Accelerate"],
+    tags: ["3rd Prize","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
-    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。",
+    descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
   {
     section: "winners",
@@ -420,11 +408,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@Cedar_0x",
     twitter: "https://x.com/Cedar_0x",
     website: "",
-    launchedAt: "",
+    launchedAt: "2026-11-05",
     category: "Tool",
-    tags: ["CF Grant", "No-Code"],
+    tags: ["CF Grant","No-Code"],
     desc: "Visual circuit and component builder for non-coders.",
-    descZh: "面向非程序员的可视化电路与组件构建工具。",
+    descZh: "面向非程序员的可视化电路与组件构建工具。"
   },
   {
     section: "winners",
@@ -437,11 +425,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@tryGris",
     twitter: "https://x.com/tryGris",
     website: "https://trygris.vercel.app",
-    launchedAt: "",
+    launchedAt: "2026-11-28",
     category: "Tool",
-    tags: ["CF Grant", "Monitoring", "DeWEB"],
+    tags: ["CF Grant","Monitoring","DeWEB"],
     desc: "Replica monitoring, anomaly alerts and verifiable node ratings for TapeRelay / DeWEB.",
-    descZh: "为 TapeRelay / DeWEB 提供副本监控、异常告警与可验证的节点评级。",
+    descZh: "为 TapeRelay / DeWEB 提供副本监控、异常告警与可验证的节点评级。"
   },
   {
     section: "winners",
@@ -454,31 +442,173 @@ window.TAPEECO_PROJECTS = [
     handle: "@swiftbotlab",
     twitter: "https://x.com/swiftbotlab",
     website: "",
-    launchedAt: "",
+    launchedAt: "2026-12-25",
     category: "AI",
-    tags: ["CF Grant", "Billing", "AI Agents"],
+    tags: ["CF Grant","Billing","AI Agents"],
     desc: "Compiles API pricing rules into TapeOut circuits for verifiable AI Agent billing.",
-    descZh: "将 API 定价规则编译为 TapeOut 电路，实现可验证的 AI Agent 计费。",
+    descZh: "将 API 定价规则编译为 TapeOut 电路，实现可验证的 AI Agent 计费。"
   },
   {
     section: "winners",
     badge: "cf",
-    prize: "100 BEM · @TapeOutCF Grant",
-    prizeZh: "100 BEM · @TapeOutCF 资助",
+    prize: "100 BEM · @TapeOutCF Grant + 350 BEM · @Blonskr Builder 1st Prize",
+    prizeZh: "100 BEM · @TapeOutCF 资助 + 350 BEM · @Blonskr 建设奖一等奖",
     name: "AlephTape Darwin",
     nameZh: "AlephTape Darwin",
     logo: "assets/logos/alephtape.png",
     handle: "@alephtape",
     twitter: "https://x.com/alephtape",
     website: "https://alephtape.xyz",
-    launchedAt: "",
+    launchedAt: "2026-12-03",
     category: "AI",
-    tags: ["CF Grant", "Proof of Evolution"],
+    tags: ["CF Grant","Builder 1st Prize","Proof of Evolution"],
     desc: "Proof of Evolution for autonomous circuit optimization and verifiable upgrades.",
-    descZh: "进化证明（Proof of Evolution），用于自主电路优化与可验证升级。",
+    descZh: "进化证明（Proof of Evolution），用于自主电路优化与可验证升级。"
+  },
+  {
+    section: "winners",
+    badge: "builder1",
+    prize: "350 BEM · @Blonskr Builder 1st Prize",
+    prizeZh: "350 BEM · @Blonskr 建设奖一等奖",
+    name: "TapeSentinel",
+    nameZh: "TapeSentinel",
+    logo: "assets/logos/qgg1688.jpg",
+    handle: "@Qgg1688",
+    twitter: "https://x.com/Qgg1688",
+    website: "https://qinjiasu.github.io/tape-sentinel/docs/",
+    url2: "https://github.com/Qinjiasu/tape-sentinel",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-12-06",
+    category: "Tool",
+    tags: ["Builder 1st Prize","Wallet Security","TapeRelay"],
+    desc: "Open-source X Layer wallet security sentinel that watches ERC-20 approvals and large asset moves, with Approval Guard sending encrypted alerts over TapeRelay.",
+    descZh: "开源的 X Layer 钱包安全哨兵，监控 ERC-20 授权与大额资产异动，并通过 Approval Guard 经 TapeRelay 发送加密告警。"
+  },
+  {
+    section: "winners",
+    badge: "builder1",
+    prize: "350 BEM · @Blonskr Builder 1st Prize",
+    prizeZh: "350 BEM · @Blonskr 建设奖一等奖",
+    name: "TapeCircle",
+    nameZh: "TapeCircle",
+    logo: "assets/logos/tapecircle.png",
+    handle: "@RaccooonForge",
+    twitter: "https://x.com/RaccooonForge",
+    website: "https://tapecircle.space",
+    url2: "https://github.com/RaccooonForge/tapecircle-tapeout-accelerate",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-11-26",
+    category: "Social",
+    tags: ["Group Chat","DeWEB","Identity"],
+    desc: "Group chat with direct DeWEB and circuit identity verification.",
+    descZh: "群聊工具，直接支持 DeWEB 与电路身份验证。"
+  },
+  {
+    section: "winners",
+    badge: "builder2",
+    prize: "100 BEM · @Blonskr Builder 2nd Prize",
+    prizeZh: "100 BEM · @Blonskr 建设奖二等奖",
+    name: "xbtonchaine",
+    nameZh: "xbtonchaine",
+    logo: "assets/logos/xbtonchaine.jpg",
+    handle: "@xbtonchaine",
+    twitter: "https://x.com/xbtonchaine",
+    website: "",
+    launchedAt: "2026-12-25",
+    category: "Tool",
+    tags: ["Builder 2nd Prize","X Layer Accelerate"],
+    desc: "Builder recognized with the @Blonskr TapeOut Ecosystem Builder Award (2nd Prize) for work built on TapeOut and X Layer.",
+    descZh: "因在 TapeOut 与 X Layer 上的建设，获得 @Blonskr 颁发的 TapeOut 生态开发建设奖二等奖。"
+  },
+  {
+    section: "winners",
+    badge: "builder2",
+    prize: "100 BEM · @Blonskr Builder 2nd Prize",
+    prizeZh: "100 BEM · @Blonskr 建设奖二等奖",
+    name: "Pinout",
+    nameZh: "Pinout",
+    logo: "assets/logos/android_user00.jpg",
+    handle: "@Android_user00",
+    twitter: "https://x.com/Android_user00",
+    website: "https://pinout-one.vercel.app",
+    launchedAt: "2026-12-04",
+    category: "DevTool",
+    tags: ["Builder 2nd Prize","Solidity","Circuits"],
+    desc: "Call any TapeOut circuit from Solidity by name instead of raw bytes, generating a typed library and a Foundry test.",
+    descZh: "在 Solidity 中按名称而非原始字节调用任意 TapeOut 电路，并生成类型化库与 Foundry 测试。"
+  },
+  {
+    section: "winners",
+    badge: "builder2",
+    prize: "100 BEM · @Blonskr Builder 2nd Prize",
+    prizeZh: "100 BEM · @Blonskr 建设奖二等奖",
+    name: "NULL_STATE",
+    nameZh: "NULL_STATE",
+    logo: "assets/logos/nullstate_id.jpg",
+    handle: "@nullstate_id",
+    twitter: "https://x.com/nullstate_id",
+    website: "",
+    launchedAt: "2026-12-25",
+    category: "Tool",
+    tags: ["Builder 2nd Prize","X Layer Accelerate"],
+    desc: "Builder recognized with the @Blonskr TapeOut Ecosystem Builder Award (2nd Prize).",
+    descZh: "获得 @Blonskr 颁发的 TapeOut 生态开发建设奖二等奖的建设者。"
+  },
+  {
+    section: "winners",
+    badge: "builder2",
+    prize: "100 BEM · @Blonskr Builder 2nd Prize",
+    prizeZh: "100 BEM · @Blonskr 建设奖二等奖",
+    name: "DeSpell",
+    nameZh: "DeSpell",
+    logo: "assets/logos/despellapp.jpg",
+    handle: "@DeSpellApp",
+    twitter: "https://x.com/DeSpellApp",
+    website: "https://app.despell.io",
+    launchedAt: "2026-12-25",
+    category: "AI",
+    tags: ["Builder 2nd Prize","AI App Layer"],
+    desc: "Human-authorized AI app layer, recognized with the @Blonskr TapeOut Ecosystem Builder Award (2nd Prize).",
+    descZh: "需人工授权的 AI 应用层，获得 @Blonskr 颁发的 TapeOut 生态开发建设奖二等奖。"
+  },
+  {
+    section: "winners",
+    badge: "builder2",
+    prize: "100 BEM · @Blonskr Builder 2nd Prize",
+    prizeZh: "100 BEM · @Blonskr 建设奖二等奖",
+    name: "TapePool",
+    nameZh: "TapePool",
+    logo: "assets/logos/tape_pool.png",
+    handle: "@Tape_Pool",
+    twitter: "https://x.com/Tape_Pool",
+    website: "https://1-2-382.tapekit.org/",
+    launchedAt: "2026-11-26",
+    category: "DeFi",
+    tags: ["Builder 2nd Prize","Lending","Miners"],
+    desc: "Lending pool for TapeOut miners on X Layer: borrow BEM against a rig's future mining output, repaid automatically by harvests, with no liquidations.",
+    descZh: "X Layer 上面向 TapeOut 矿工的借贷池：以矿机未来的挖矿产出借入 BEM，由挖矿收益自动还款，无清算。"
+  },
+  {
+    section: "winners",
+    badge: "builder2",
+    prize: "100 BEM · @Blonskr Builder 2nd Prize",
+    prizeZh: "100 BEM · @Blonskr 建设奖二等奖",
+    name: "Cerebr",
+    nameZh: "Cerebr",
+    logo: "assets/logos/trycerebr.jpg",
+    handle: "@tryCerebr",
+    twitter: "https://x.com/tryCerebr",
+    website: "https://cerebr.xyz",
+    launchedAt: "2026-10-31",
+    category: "AI",
+    tags: ["Builder 2nd Prize","Neural Circuits","NAND"],
+    desc: "A neural processor taped out on-chain: neurons compiled into NAND gates on X Layer via TapeOut, runnable and replayable with eval().",
+    descZh: "链上流片的神经处理器：通过 TapeOut 将神经元编译为 X Layer 上的 NAND 门电路，可用 eval() 运行与重放。"
   },
 
-  /* ===================== 3. Community Builders ===================== */
+  // Community Labs
   {
     section: "community",
     name: "SiliconZero",
@@ -487,25 +617,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@SiliconZeroLab",
     twitter: "https://x.com/SiliconZeroLab",
     website: "https://siliconzero.xyz",
-    launchedAt: "",
+    launchedAt: "2026-12-07",
     category: "Tool",
-    tags: ["Test1", "Netlist", "Community Vote #3"],
+    tags: ["Test1","Netlist","Community Vote #3"],
     desc: "Brings Test1 real netlists on-chain for verification and pre-registration. 3rd in the community vote.",
-    descZh: "将 Test1 真实网表上链，用于验证与预注册。社区投票第 3 名。",
-  },
-  {
-    section: "community",
-    name: "TapeCircle",
-    nameZh: "TapeCircle",
-    logo: "assets/logos/tapecircle.png",
-    handle: "@RaccooonForge",
-    twitter: "https://x.com/RaccooonForge",
-    website: "https://tapecircle.space",
-    launchedAt: "",
-    category: "Social",
-    tags: ["Group Chat", "DeWEB", "Identity"],
-    desc: "Group chat with direct DeWEB and circuit identity verification.",
-    descZh: "群聊工具，直接支持 DeWEB 与电路身份验证。",
+    descZh: "将 Test1 真实网表上链，用于验证与预注册。社区投票第 3 名。"
   },
   {
     section: "community",
@@ -515,11 +631,11 @@ window.TAPEECO_PROJECTS = [
     handle: "",
     twitter: "",
     website: "https://tapeflow.world",
-    launchedAt: "",
+    launchedAt: "2026-09-26",
     category: "DeFi",
-    tags: ["Payments", "AI Agents", "Merchants"],
+    tags: ["Payments","AI Agents","Merchants"],
     desc: "Uses TapeOut circuits to guard payment boundaries for merchants and AI Agents.",
-    descZh: "利用 TapeOut 电路为商户与 AI Agent 守护支付边界。",
+    descZh: "利用 TapeOut 电路为商户与 AI Agent 守护支付边界。"
   },
   {
     section: "community",
@@ -529,11 +645,11 @@ window.TAPEECO_PROJECTS = [
     handle: "@berlandId",
     twitter: "https://x.com/berlandId",
     website: "",
-    launchedAt: "",
+    launchedAt: "2026-12-12",
     category: "Tool",
-    tags: ["Desktop", "9 Apps", "Explorer"],
+    tags: ["Desktop","9 Apps","Explorer"],
     desc: "All-in-one desktop combining 9 TapeOut apps (BEM Price Tracker, Test1 Explorer, Mining Calculator, and more).",
-    descZh: "集成 9 个 TapeOut 应用的一体化桌面（BEM 价格追踪、Test1 浏览器、挖矿计算器等）。",
+    descZh: "集成 9 个 TapeOut 应用的一体化桌面（BEM 价格追踪、Test1 浏览器、挖矿计算器等）。"
   },
   {
     section: "community",
@@ -546,13 +662,12 @@ window.TAPEECO_PROJECTS = [
     url2: "https://github.com/mdmosfikur6630-spec/tapesynth",
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
-    launchedAt: "2026-12",
+    launchedAt: "2026-12-10",
     category: "DevTool",
-    tags: ["Optimizer", "54 → 9 gates"],
+    tags: ["Optimizer","54 → 9 gates"],
     desc: "One-click circuit optimizer that reduces a full-adder from 54 gates to 9 gates.",
-    descZh: "一键电路优化器，将全加器从 54 个门减少到 9 个门。",
+    descZh: "一键电路优化器，将全加器从 54 个门减少到 9 个门。"
   },
-
   {
     section: "community",
     name: "TapeEcoHub",
@@ -566,11 +681,10 @@ window.TAPEECO_PROJECTS = [
     url2LabelZh: "GitHub",
     launchedAt: "2026-12-24",
     category: "Directory",
-    tags: ["This Site", "Directory", "X Layer"],
+    tags: ["This Site","Directory","X Layer"],
     desc: "This community ecosystem and builder directory, tracking official tools, winners, non-winners and active builders on TapeOut and X Layer.",
-    descZh: "本站：社区生态与建设者目录，追踪 TapeOut 与 X Layer 上的官方工具、获奖项目、未获奖项目与活跃建设者。",
+    descZh: "本站：社区生态与建设者目录，追踪 TapeOut 与 X Layer 上的官方工具、获奖项目、未获奖项目与活跃建设者。"
   },
-
   {
     section: "community",
     name: "TapeOut NFT Marketplace",
@@ -584,14 +698,12 @@ window.TAPEECO_PROJECTS = [
     url2LabelZh: "GitHub",
     launchedAt: "2026-12-24",
     category: "DeFi",
-    tags: ["NFT Marketplace", "TapeCode-Test1", "X Layer"],
+    tags: ["NFT Marketplace","TapeCode-Test1","X Layer"],
     desc: "Unofficial community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
-    descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。",
+    descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。"
   },
-
-  /* ===================== 4. Currently Building ===================== */
   {
-    section: "building",
+    section: "community",
     name: "TapeGit Open-Source Builders",
     nameZh: "TapeGit 开源建设者",
     logo: "assets/logos/blonskr.jpg",
@@ -599,11 +711,10 @@ window.TAPEECO_PROJECTS = [
     role: "CEO",
     twitter: "https://x.com/Blonskr",
     website: "https://tapegit.com",
-    launchedAt: "",
+    launchedAt: "2026-12-24",
     category: "DevTool",
-    tags: ["TapeGit", "Open Source", "BEM"],
+    tags: ["TapeGit","Open Source","BEM"],
     desc: "Community developers migrating and launching open-source repositories on TapeGit for daily BEM donations.",
-    descZh: "正在将开源仓库迁移并发布到 TapeGit 的社区开发者，以获得每日 BEM 捐赠。",
-  },
-
+    descZh: "正在将开源仓库迁移并发布到 TapeGit 的社区开发者，以获得每日 BEM 捐赠。"
+  }
 ];

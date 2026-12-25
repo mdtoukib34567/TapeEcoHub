@@ -8,18 +8,15 @@
 
   var PROJECTS = Array.isArray(window.TAPEECO_PROJECTS) ? window.TAPEECO_PROJECTS : [];
 
-  var SECTIONS = ["building", "ecosystem", "winners", "community"];
-  /* Navigation views (tabs). Data "section" values in projects.js are unchanged. */
-  var VIEWS = ["all", "building", "ecosystem", "winners", "community"];
-  var VIEW_SECTIONS = {
-    all: ["building", "ecosystem", "winners", "community"],
-    building: ["building"],
-    ecosystem: ["ecosystem"],
-    winners: ["winners"],
-    community: ["community"],
-  };
-  function viewSections(view) { return VIEW_SECTIONS[view] || VIEW_SECTIONS.all; }
-  var WINNER_GROUPS = ["first", "second", "third", "cf"];
+  var VIEWS = ["all", "leaders", "ecosystem", "winners", "community"];
+  var TABS = [["all", "tabHome"], ["leaders", "tabLeaders"], ["ecosystem", "tabEco"], ["winners", "tabWinners"], ["community", "tabCommunity"]];
+  var WINNER_GROUPS = ["first", "second", "third", "cf", "builder1", "builder2"];
+  var HOME_ORDER = ["ecosystem", "winners", "community"];
+
+  function inTab(p, tab) {
+    return p.section === tab || (Array.isArray(p.alsoIn) && p.alsoIn.indexOf(tab) >= 0);
+  }
+  function byTab(tab) { return PROJECTS.filter(function (p) { return inTab(p, tab); }); }
 
   var CATEGORIES = {
     Protocol:   { en: "Protocol",    zh: "协议" },
@@ -38,7 +35,7 @@
   var T = {
     en: {
       title: "TapeEcoHub — TapeOut Ecosystem & Builder Directory",
-      tabHome: "Home", tabBuilding: "Currently Building", tabEco: "Ecosystem", tabOG: "OG Building", tabCommunity: "Community Building",
+      tabHome: "Home", tabLeaders: "Leaders", tabEco: "Ecosystem", tabWinners: "Hackathon Winners", tabCommunity: "Community Labs",
       heroEyebrow: "Community directory · TapeOut & X Layer",
       heroTitle1: "TapeOut ecosystem,",
       heroTitle2: "and community builder.",
@@ -52,25 +49,27 @@
       projects: "projects",
       secKicker: ["Section 01", "Section 02", "Section 03", "Section 04"],
       secTitle: {
+        leaders: "Leaders",
         ecosystem: "TapeOut Ecosystem",
-        winners: "OG Building",
-        community: "Community Building",
-        building: "Currently Building",
+        winners: "Hackathon Winners",
+        community: "Community Labs",
       },
       subGroup: { community: "Community Builders", building: "Currently Building" },
       secSub: {
         ecosystem: "Core official protocols and tools of the TapeOut ecosystem, in order.",
-        winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT total prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants.",
-        community: "Notable community-built projects on TapeOut — highlighted by @Blonskr and the community.",
-        building: "Projects and builders actively working right now.",
+        leaders: "Key people behind TapeOut and its community.",
+        winners: "X Layer TapeOut Accelerate (December 2026) — 100,000 USDT prize pool + 100 BEM each from @TapeOutCF, plus @TapeOutCF Special Grants and @Blonskr's 2,000 BEM TapeOut Ecosystem Builder Award.",
+        community: "Community-built projects and labs on TapeOut and X Layer.",
       },
       grp: {
         first: "🥇 1st Prize — $20,000 USDT + 100 BEM",
         second: "🥈 2nd Prize — $10,000 USDT + 100 BEM each",
         third: "🥉 3rd Prize — $6,000 USDT + 100 BEM each",
         cf: "⭐ TapeOut Community Foundation (@TapeOutCF) Special Grants — 100 BEM each",
+        builder1: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 1st Prize, 350 BEM each",
+        builder2: "🏗️ @Blonskr TapeOut Ecosystem Builder Award — 2nd Prize, 100 BEM each",
       },
-      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", community: "Community", building: "Building", eco: "Official" },
+      badge: { first: "1st Prize", second: "2nd Prize", third: "3rd Prize", cf: "CF Grant", builder1: "Builder 1st Prize", builder2: "Builder 2nd Prize", community: "Community", leader: "Leader", eco: "Official", tool: "Ecosystem Tool" },
       visit: "Website", website: "Website", github: "GitHub", onX: "X / Twitter", noLink: "No public link yet",
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the community and judges can find it.",
@@ -78,7 +77,7 @@
       footerNote: "A community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
       modalTitle: "Submit Your Project",
       modalSub: "Submit your project in one click — free for every builder, no login needed.",
-      banner: "Free for all builders. No login needed — after you submit, our AI curator automatically verifies launch date, reward status, and category within 1–3 minutes and publishes it to TapeEcoHub.",
+      banner: "Free for all builders. No login needed — after you submit, our auto-review automatically verifies launch date, reward status, and category within 1–3 minutes and publishes it to TapeEcoHub.",
       fName: "Project Name *", fNameZh: "Project Name (Chinese)", fSection: "Section", fCategory: "Category",
       fHandle: "X / Twitter Username *", fHandleHint: "@username, username or https://x.com/username all work", fUrl: "Website Link", fGithub: "GitHub Code Link (Optional)", fDesc: "Project Details", fDescPh: "Describe your project, its features, or recent updates…",
       submitProject: "Submit Project", submitting: "Submitting...",
@@ -95,7 +94,7 @@
     },
     zh: {
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
-      tabHome: "首页", tabBuilding: "正在建设", tabEco: "生态系统", tabOG: "OG 建设", tabCommunity: "社区建设",
+      tabHome: "首页", tabLeaders: "核心人物", tabEco: "核心生态", tabWinners: "黑客松获奖", tabCommunity: "社区实验室",
       heroEyebrow: "社区目录 · TapeOut 与 X Layer",
       heroTitle1: "TapeOut 生态，",
       heroTitle2: "与社区建设者。",
@@ -109,25 +108,27 @@
       projects: "个项目",
       secKicker: ["板块 01", "板块 02", "板块 03", "板块 04"],
       secTitle: {
-        ecosystem: "TapeOut 生态系统",
-        winners: "OG 建设",
-        community: "社区建设",
-        building: "正在建设",
+        leaders: "核心人物",
+        ecosystem: "TapeOut 核心生态",
+        winners: "黑客松获奖",
+        community: "社区实验室",
       },
       subGroup: { community: "社区建设者", building: "正在建设" },
       secSub: {
         ecosystem: "TapeOut 生态的核心官方协议与工具，按顺序排列。",
-        winners: "X Layer TapeOut Accelerate（2026 年 12 月）——总奖池 100,000 USDT，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助。",
-        community: "TapeOut 上优秀的社区自建项目——由 @Blonskr 与社区重点推荐。",
-        building: "目前正在积极开发的项目与建设者。",
+        leaders: "TapeOut 及其社区背后的核心人物。",
+        winners: "X Layer TapeOut Accelerate（2026 年 12 月）——100,000 USDT 奖池，另由 @TapeOutCF 向每位获奖者发放 100 BEM，以及 @TapeOutCF 特别资助和 @Blonskr 的 2,000 BEM TapeOut 生态开发建设奖。",
+        community: "TapeOut 与 X Layer 上的社区自建项目与实验室。",
       },
       grp: {
         first: "🥇 一等奖 — 20,000 USDT + 100 BEM",
         second: "🥈 二等奖 — 每队 10,000 USDT + 100 BEM",
         third: "🥉 三等奖 — 每队 6,000 USDT + 100 BEM",
         cf: "⭐ TapeOut 社区基金会（@TapeOutCF）特别资助 — 每队 100 BEM",
+        builder1: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 一等奖，每人 350 BEM",
+        builder2: "🏗️ @Blonskr TapeOut 生态开发建设奖 — 二等奖，每人 100 BEM",
       },
-      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", community: "社区项目", building: "建设中", eco: "官方" },
+      badge: { first: "一等奖", second: "二等奖", third: "三等奖", cf: "基金会资助", builder1: "建设奖一等奖", builder2: "建设奖二等奖", community: "社区项目", leader: "核心人物", eco: "官方", tool: "生态工具" },
       visit: "官网", website: "官网", github: "GitHub", onX: "X / Twitter", noLink: "暂无公开链接",
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
@@ -135,7 +136,7 @@
       footerNote: "由社区构建的 TapeOut 生态目录，并非 TapeOut 官方网站。",
       modalTitle: "提交你的项目",
       modalSub: "一键提交你的项目——面向每一位开发者免费开放，无需登录。",
-      banner: "面向所有开发者免费开放，无需登录。提交后，我们的 AI 审核员将在 1–3 分钟内自动核验上线时间、获奖状态与分类，并发布到 TapeEcoHub。",
+      banner: "面向所有开发者免费开放，无需登录。提交后，自动审核将在 1–3 分钟内核验上线时间、获奖状态与分类，并发布到 TapeEcoHub。",
       fName: "项目名称 *", fNameZh: "项目名称（中文）", fSection: "板块", fCategory: "分类",
       fHandle: "X / Twitter 用户名 *", fHandleHint: "可填写 @username、username 或 https://x.com/username", fUrl: "项目网站链接", fGithub: "GitHub 代码链接（可选）", fDesc: "项目详细介绍", fDescPh: "详细介绍你的项目、功能或最新更新…",
       submitProject: "提交项目", submitting: "提交中...",
@@ -189,35 +190,18 @@
     return s.slice(0, 2).toUpperCase();
   }
 
-  /* Launch date / age badge. launchedAt: "YYYY-MM-DD", "YYYY-MM" or "". */
   var MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function launchInfo(p) {
-    var s = String(p.launchedAt || "").trim();
-    var zh = state.lang === "zh";
-    var m;
-    if ((m = /^(\d{4})-(\d{2})$/.exec(s))) {
-      var mo = parseInt(m[2], 10);
-      if (mo < 1 || mo > 12) return null;
-      return { text: zh ? m[1] + "年" + mo + "月" : MONTHS_EN[mo - 1] + " " + m[1], kind: "old", title: s };
-    }
-    if (!(m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) return null;
-    var y = +m[1], mm = +m[2], dd = +m[3];
-    var launch = Date.UTC(y, mm - 1, dd);
-    var now = new Date();
-    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    var days = Math.round((today - launch) / 86400000);
-    if (days < 0) days = 0;
-    var monthText = zh ? y + "年" + mm + "月" : MONTHS_EN[mm - 1] + " " + y;
-    if (days > 60) return { text: monthText, kind: "old", title: s };
-    var ago = zh ? (days === 0 ? "今天" : days + "天前") : (days === 0 ? "today" : days + "d ago");
-    if (days <= 7) return { text: (zh ? "新上线 · " : "New · ") + ago, kind: "new", title: s };
-    return { text: ago, kind: "recent", title: s };
-  }
   function launchBadgeHtml(p) {
-    var li = launchInfo(p);
-    if (!li) return "";
-    return '<span class="age-badge age-' + li.kind + '" title="' + esc(li.title) + '">🗓 ' + esc(li.text) + "</span>";
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(p.launchedAt || "").trim());
+    if (!m) return "";
+    var y = m[1], mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    if (mo < 1 || mo > 12) return "";
+    var text = state.lang === "zh"
+      ? y + "年" + mo + "月" + d + "日 UTC"
+      : d + " " + MONTHS_EN[mo - 1] + " " + y + " UTC";
+    return '<span class="age-badge" title="' + esc(m[0]) + ' UTC">🗓 ' + esc(text) + "</span>";
   }
+
   function logoHtml(p) {
     var logo = typeof p.logo === "string" ? p.logo.trim() : "";
     var ini = esc(initials(p.name));
@@ -235,7 +219,6 @@
     return safeUrl(p.x) || (p.handle ? "https://x.com/" + encodeURIComponent(String(p.handle).replace(/^@/, "")) : "");
   }
 
-  function bySection(sec) { return PROJECTS.filter(function (p) { return p.section === sec; }); }
 
   /* ---------------- language ---------------- */
   function applyLang() {
@@ -267,8 +250,7 @@
     $$(".tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-section") === state.section); });
   }
   function renderMobileTabs() {
-    var keys = [["all", "tabHome"], ["building", "tabBuilding"], ["ecosystem", "tabEco"], ["winners", "tabOG"], ["community", "tabCommunity"]];
-    $("#mobileTabs").innerHTML = keys.map(function (k) {
+    $("#mobileTabs").innerHTML = TABS.map(function (k) {
       return '<button class="tab' + (state.section === k[0] ? " active" : "") + '" data-section="' + k[0] + '">' + esc(t(k[1])) + "</button>";
     }).join("");
   }
@@ -314,17 +296,19 @@
   }
 
   /* ---------------- card ---------------- */
-  function badgeHtml(p) {
-    if (p.section === "winners") {
-      var b = WINNER_GROUPS.indexOf(p.badge) >= 0 ? p.badge : "cf";
-      return '<span class="badge b-' + b + '">' + esc(t("badge")[b]) + "</span>";
+  function badgeHtml(p, view) {
+    var b = t("badge");
+    if (view === "winners" || (view !== "ecosystem" && p.section === "winners")) {
+      var g = WINNER_GROUPS.indexOf(p.badge) >= 0 ? p.badge : "cf";
+      return '<span class="badge b-' + g + '">' + esc(b[g]) + "</span>";
     }
-    if (p.section === "community") return '<span class="badge b-community">' + esc(t("badge").community) + "</span>";
-    if (p.section === "building") return '<span class="badge b-building">' + esc(t("badge").building) + "</span>";
-    return '<span class="badge b-eco">' + esc(t("badge").eco) + "</span>";
+    if (p.section === "leaders") return '<span class="badge b-leader">' + esc(b.leader) + "</span>";
+    if (p.section === "community") return '<span class="badge b-community">' + esc(b.community) + "</span>";
+    if (p.kind === "tool") return '<span class="badge b-tool">' + esc(b.tool) + "</span>";
+    return '<span class="badge b-eco">' + esc(b.eco) + "</span>";
   }
 
-  function cardHtml(p, index) {
+  function cardHtml(p, view) {
     var name = pName(p);
     var url = projectWebsite(p);
     var url2 = safeUrl(p.url2);
@@ -344,22 +328,22 @@
     if (!links.length) links.push('<span class="no-link">' + esc(t("noLink")) + "</span>");
 
     var tags = (state.lang === "zh" && p.tagsZh ? p.tagsZh : p.tags) || [];
-    var prize = state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize;
-    var cls = "card" + (p.section === "winners" && p.badge === "first" ? " w-first" : "");
-    var idx = p.section === "ecosystem" ? '<span class="idx">' + String(index + 1).padStart(2, "0") + "</span>" : "";
-    var age = launchBadgeHtml(p);
+    var asWinner = view === "winners" || (view !== "ecosystem" && p.section === "winners");
+    var prize = asWinner ? (state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize) : "";
+    var cls = "card" + (asWinner && p.badge === "first" ? " w-first" : "");
+    var sec = view && view !== "all" ? view : p.section;
 
     return (
-      '<article class="' + cls + '" data-sec="' + esc(p.section) + '" data-name="' + esc(p.name) + '">' +
+      '<article class="' + cls + '" data-sec="' + esc(sec) + '" data-name="' + esc(p.name) + '">' +
         '<div class="card-top">' +
-          '<div class="avatar' + (p.logo ? " has-logo" : "") + '">' + logoHtml(p) + idx + "</div>" +
+          '<div class="avatar' + (p.logo ? " has-logo" : "") + '">' + logoHtml(p) + "</div>" +
           '<div class="card-title-wrap">' +
             '<h3 class="card-title">' + esc(name) + "</h3>" +
             (p.handle ? '<span class="card-handle-row">' + (x ? '<a class="card-handle" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle) + "</a>" : '<span class="card-handle">' + esc(p.handle) + "</span>") + (p.role ? '<span class="role-badge">' + esc(state.lang === "zh" && p.roleZh ? p.roleZh : p.role) + "</span>" : "") + "</span>" : "") +
           "</div>" +
-          '<div class="badges">' + badgeHtml(p) + age + "</div>" +
+          '<div class="badges">' + badgeHtml(p, view) + launchBadgeHtml(p) + "</div>" +
         "</div>" +
-        (p.section === "winners" && prize ? '<div class="prize">' + esc(prize) + "</div>" : "") +
+        (prize ? '<div class="prize">' + esc(prize) + "</div>" : "") +
         '<p class="card-desc">' + esc(pDesc(p)) + "</p>" +
         (tags.length || p.category ? '<div class="tags">' + (p.category ? '<span class="tag">' + esc(catName(p.category)) + "</span>" : "") +
           tags.map(function (tg) { return '<span class="tag">' + esc(tg) + "</span>"; }).join("") + "</div>" : "") +
@@ -391,10 +375,10 @@
       var gl = list.filter(function (p) { return (p.badge || "cf") === g; });
       if (!gl.length) return;
       body += '<div class="group-label">' + esc(t("grp")[g]) + "</div>";
-      body += '<div class="grid">' + gl.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
+      body += '<div class="grid">' + gl.map(function (p) { return cardHtml(p, "winners"); }).join("") + "</div>";
     });
     var other = list.filter(function (p) { return WINNER_GROUPS.indexOf(p.badge) < 0 && p.badge; });
-    if (other.length) body += '<div class="grid">' + other.map(function (p) { return cardHtml(p, 0); }).join("") + "</div>";
+    if (other.length) body += '<div class="grid">' + other.map(function (p) { return cardHtml(p, "winners"); }).join("") + "</div>";
     return body;
   }
 
@@ -411,74 +395,49 @@
     );
   }
 
-  /* Home / search order: ecosystem → winners (prize order) → community → building */
-  var FLAT_ORDER = ["ecosystem", "winners", "community", "building"];
-  function flatList(secs) {
+  function winnerRank(p) {
+    var i = WINNER_GROUPS.indexOf(p.badge);
+    return i < 0 ? WINNER_GROUPS.length : i;
+  }
+  function winnersSorted(list) {
+    return list.map(function (p, i) { return [p, i]; })
+      .sort(function (a, b) { return winnerRank(a[0]) - winnerRank(b[0]) || a[1] - b[1]; })
+      .map(function (x) { return x[0]; });
+  }
+
+  /* Home: ecosystem, then winners, then community, each project once. Leaders only appear in search. */
+  function homeList() {
     var out = [];
-    FLAT_ORDER.forEach(function (sec) {
-      if (secs.indexOf(sec) < 0) return;
-      var list = bySection(sec);
-      if (sec === "winners") {
-        WINNER_GROUPS.forEach(function (g) {
-          out = out.concat(list.filter(function (p) { return (p.badge || "cf") === g; }));
-        });
-        out = out.concat(list.filter(function (p) { return WINNER_GROUPS.indexOf(p.badge) < 0 && p.badge; }));
-        out = out.concat(list.filter(function (p) { return !p.badge; }));
-      } else {
-        out = out.concat(list);
-      }
+    HOME_ORDER.forEach(function (tab) {
+      var list = byTab(tab).filter(function (p) { return out.indexOf(p) < 0; });
+      out = out.concat(tab === "winners" ? winnersSorted(list) : list);
     });
     return out;
   }
 
-  function flatGridHtml(list) {
-    var eco = bySection("ecosystem");
-    return '<div class="grid flat-grid">' + list.map(function (p) {
-      return cardHtml(p, p.section === "ecosystem" ? eco.indexOf(p) : 0);
-    }).join("") + "</div>";
+  function gridHtml(list, view) {
+    return '<div class="grid' + (view === "all" ? " flat-grid" : "") + '">' +
+      list.map(function (p) { return cardHtml(p, view); }).join("") + "</div>";
   }
 
   function renderSections() {
     var root = $("#sectionsRoot");
     var out = [];
     var searching = state.query.trim() !== "";
-    var secs = viewSections(state.section);
     var total = 0;
 
     if (state.section === "all" || searching) {
-      /* Home (or any search): one flat grid, no section headers */
-      var pool = flatList(state.section === "all" ? FLAT_ORDER : secs);
+      var pool = searching ? homeList().concat(byTab("leaders")) : homeList();
       var list = searching ? pool.filter(matches) : pool;
       total = list.length;
-      if (list.length) out.push('<div class="flat-view" id="flat-view">' + flatGridHtml(list) + "</div>");
-    } else if (state.section === "building") {
-      var bld = bySection("building").filter(matches);
-      if (bld.length) {
-        total = bld.length;
-        out.push('<section class="section" id="sec-building">' + sectionHeadHtml(0, "building", bld.length) +
-          '<div class="grid">' + bld.map(function (p) { return cardHtml(p, 0); }).join("") + "</div></section>");
-      }
-    } else if (state.section === "ecosystem") {
-      var ecoAll = bySection("ecosystem");
-      var eco = ecoAll.filter(matches);
-      if (eco.length) {
-        total = eco.length;
-        out.push('<section class="section" id="sec-ecosystem">' + sectionHeadHtml(1, "ecosystem", eco.length) +
-          '<div class="grid">' + eco.map(function (p) { return cardHtml(p, ecoAll.indexOf(p)); }).join("") + "</div></section>");
-      }
-    } else if (state.section === "winners") {
-      var win = bySection("winners").filter(matches);
-      if (win.length) {
-        total = win.length;
-        out.push('<section class="section" id="sec-winners">' + sectionHeadHtml(2, "winners", win.length) +
-          winnersBodyHtml(win) + "</section>");
-      }
-    } else if (state.section === "community") {
-      var com = bySection("community").filter(matches);
-      if (com.length) {
-        total = com.length;
-        out.push('<section class="section" id="sec-community">' + sectionHeadHtml(3, "community", com.length) +
-          '<div class="grid">' + com.map(function (p) { return cardHtml(p, 0); }).join("") + "</div></section>");
+      if (list.length) out.push('<div class="flat-view" id="flat-view">' + gridHtml(list, "all") + "</div>");
+    } else {
+      var tab = state.section;
+      var items = byTab(tab).filter(matches);
+      if (items.length) {
+        total = items.length;
+        var body = tab === "winners" ? winnersBodyHtml(items) : gridHtml(items, tab);
+        out.push('<section class="section" id="sec-' + tab + '">' + sectionHeadHtml(VIEWS.indexOf(tab) - 1, tab, items.length) + body + "</section>");
       }
     }
 
