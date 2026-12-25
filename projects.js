@@ -57,6 +57,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-08-14",
     category: "Protocol",
     tags: ["Circuit Design","BEM Mining"],
+    tagsZh: ["电路设计","BEM 挖矿"],
     desc: "Circuit design canvas, simulation, tape-out and BEM mining.",
     descZh: "电路设计画布、仿真、流片（tape-out）与 BEM 挖矿。"
   },
@@ -72,6 +73,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-10-10",
     category: "Protocol",
     tags: ["NFT","Official"],
+    tagsZh: ["NFT","官方"],
     desc: "Official TapeCode portal and NFTs.",
     descZh: "TapeCode 官方门户与 NFT。"
   },
@@ -87,6 +89,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-05",
     category: "Storage",
     tags: ["Encrypted Messaging","File Storage"],
+    tagsZh: ["加密消息","文件存储"],
     desc: "Decentralized encrypted file storage and end-to-end encrypted messaging.",
     descZh: "去中心化加密文件存储与端到端加密消息。"
   },
@@ -103,6 +106,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-24",
     category: "DevTool",
     tags: ["Open Source","X Layer","Fork Donation"],
+    tagsZh: ["开源","X Layer","分叉捐赠"],
     desc: "On-chain open-source Git repository system on X Layer with circuit NFT ownership and a 20% automatic fork donation share.",
     descZh: "X Layer 上的链上开源 Git 仓库系统，支持电路 NFT 所有权，以及 20% 自动分叉捐赠分成。"
   },
@@ -121,6 +125,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-09-13",
     category: "DevTool",
     tags: ["tape://","On-chain Websites"],
+    tagsZh: ["tape://","链上网站"],
     desc: "On-chain websites (tape://) and developer toolkit.",
     descZh: "链上网站（tape://）与开发者工具包。"
   },
@@ -139,6 +144,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-10-11",
     category: "Social",
     tags: ["Messenger","Bots"],
+    tagsZh: ["通讯工具","机器人"],
     desc: "Encrypted messenger and bot platform. Bots are listed on tapeai.store.",
     descZh: "加密通讯工具与机器人平台，机器人列表见 tapeai.store。"
   },
@@ -318,6 +324,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-03",
     category: "Game",
     tags: ["1st Prize","X Layer Accelerate"],
+    tagsZh: ["一等奖","X Layer Accelerate"],
     desc: "1st Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）一等奖获得者。"
   },
@@ -336,6 +343,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-16",
     category: "Tool",
     tags: ["2nd Prize","X Layer Accelerate"],
+    tagsZh: ["二等奖","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
@@ -354,6 +362,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-14",
     category: "AI",
     tags: ["2nd Prize","X Layer Accelerate"],
+    tagsZh: ["二等奖","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
@@ -372,6 +381,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-23",
     category: "DeFi",
     tags: ["2nd Prize","X Layer Accelerate"],
+    tagsZh: ["二等奖","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
@@ -390,6 +400,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-02",
     category: "Tool",
     tags: ["2nd Prize","X Layer Accelerate"],
+    tagsZh: ["二等奖","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
@@ -408,6 +419,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-03",
     category: "Tool",
     tags: ["2nd Prize","X Layer Accelerate"],
+    tagsZh: ["二等奖","X Layer Accelerate"],
     desc: "2nd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）二等奖获得者。"
   },
@@ -426,6 +438,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-16",
     category: "Tool",
     tags: ["3rd Prize","X Layer Accelerate"],
+    tagsZh: ["三等奖","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
@@ -444,6 +457,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-22",
     category: "AI",
     tags: ["3rd Prize","X Layer Accelerate"],
+    tagsZh: ["三等奖","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
@@ -462,6 +476,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-25",
     category: "Launchpad",
     tags: ["3rd Prize","X Layer Accelerate"],
+    tagsZh: ["三等奖","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
@@ -480,6 +495,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-05",
     category: "Tool",
     tags: ["3rd Prize","X Layer Accelerate"],
+    tagsZh: ["三等奖","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
@@ -498,6 +514,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-10",
     category: "Tool",
     tags: ["3rd Prize","X Layer Accelerate"],
+    tagsZh: ["三等奖","X Layer Accelerate"],
     desc: "3rd Prize winner of X Layer TapeOut Accelerate (December 2026).",
     descZh: "X Layer TapeOut Accelerate（2026 年 12 月）三等奖获得者。"
   },
@@ -516,6 +533,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-05",
     category: "Tool",
     tags: ["CF Grant","No-Code"],
+    tagsZh: ["基金会资助","无代码"],
     desc: "Visual circuit and component builder for non-coders.",
     descZh: "面向非程序员的可视化电路与组件构建工具。"
   },
@@ -534,6 +552,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-28",
     category: "Tool",
     tags: ["CF Grant","Monitoring","DeWEB"],
+    tagsZh: ["基金会资助","监控","DeWEB"],
     desc: "Replica monitoring, anomaly alerts and verifiable node ratings for TapeRelay / DeWEB.",
     descZh: "为 TapeRelay / DeWEB 提供副本监控、异常告警与可验证的节点评级。"
   },
@@ -552,6 +571,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-25",
     category: "AI",
     tags: ["CF Grant","Billing","AI Agents"],
+    tagsZh: ["基金会资助","计费","AI Agent"],
     desc: "Compiles API pricing rules into TapeOut circuits for verifiable AI Agent billing.",
     descZh: "将 API 定价规则编译为 TapeOut 电路，实现可验证的 AI Agent 计费。"
   },
@@ -570,6 +590,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-03",
     category: "AI",
     tags: ["CF Grant","Builder 1st Prize","Proof of Evolution"],
+    tagsZh: ["基金会资助","建设奖一等奖","进化证明"],
     desc: "Proof of Evolution for autonomous circuit optimization and verifiable upgrades.",
     descZh: "进化证明（Proof of Evolution），用于自主电路优化与可验证升级。"
   },
@@ -591,6 +612,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-06",
     category: "Tool",
     tags: ["Builder 1st Prize","Wallet Security","TapeRelay"],
+    tagsZh: ["建设奖一等奖","钱包安全","TapeRelay"],
     desc: "Open-source X Layer wallet security sentinel that watches ERC-20 approvals and large asset moves, with Approval Guard sending encrypted alerts over TapeRelay.",
     descZh: "开源的 X Layer 钱包安全哨兵，监控 ERC-20 授权与大额资产异动，并通过 Approval Guard 经 TapeRelay 发送加密告警。"
   },
@@ -612,6 +634,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-26",
     category: "Social",
     tags: ["Group Chat","DeWEB","Identity"],
+    tagsZh: ["群聊","DeWEB","身份认证"],
     desc: "Group chat with direct DeWEB and circuit identity verification.",
     descZh: "群聊工具，直接支持 DeWEB 与电路身份验证。"
   },
@@ -630,6 +653,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-25",
     category: "Tool",
     tags: ["Builder 2nd Prize","X Layer Accelerate"],
+    tagsZh: ["建设奖二等奖","X Layer Accelerate"],
     desc: "Builder recognized with the @Blonskr TapeOut Ecosystem Builder Award (2nd Prize) for work built on TapeOut and X Layer.",
     descZh: "因在 TapeOut 与 X Layer 上的建设，获得 @Blonskr 颁发的 TapeOut 生态开发建设奖二等奖。"
   },
@@ -648,6 +672,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-04",
     category: "DevTool",
     tags: ["Builder 2nd Prize","Solidity","Circuits"],
+    tagsZh: ["建设奖二等奖","Solidity","电路"],
     desc: "Call any TapeOut circuit from Solidity by name instead of raw bytes, generating a typed library and a Foundry test.",
     descZh: "在 Solidity 中按名称而非原始字节调用任意 TapeOut 电路，并生成类型化库与 Foundry 测试。"
   },
@@ -666,6 +691,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-25",
     category: "Tool",
     tags: ["Builder 2nd Prize","X Layer Accelerate"],
+    tagsZh: ["建设奖二等奖","X Layer Accelerate"],
     desc: "Builder recognized with the @Blonskr TapeOut Ecosystem Builder Award (2nd Prize).",
     descZh: "获得 @Blonskr 颁发的 TapeOut 生态开发建设奖二等奖的建设者。"
   },
@@ -684,6 +710,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-25",
     category: "AI",
     tags: ["Builder 2nd Prize","AI App Layer"],
+    tagsZh: ["建设奖二等奖","AI 应用层"],
     desc: "Human-authorized AI app layer, recognized with the @Blonskr TapeOut Ecosystem Builder Award (2nd Prize).",
     descZh: "需人工授权的 AI 应用层，获得 @Blonskr 颁发的 TapeOut 生态开发建设奖二等奖。"
   },
@@ -702,6 +729,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-26",
     category: "DeFi",
     tags: ["Builder 2nd Prize","Lending","Miners"],
+    tagsZh: ["建设奖二等奖","借贷","矿工"],
     desc: "Lending pool for TapeOut miners on X Layer: borrow BEM against a rig's future mining output, repaid automatically by harvests, with no liquidations.",
     descZh: "X Layer 上面向 TapeOut 矿工的借贷池：以矿机未来的挖矿产出借入 BEM，由挖矿收益自动还款，无清算。"
   },
@@ -720,6 +748,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-10-31",
     category: "AI",
     tags: ["Builder 2nd Prize","Neural Circuits","NAND"],
+    tagsZh: ["建设奖二等奖","神经电路","NAND"],
     desc: "A neural processor taped out on-chain: neurons compiled into NAND gates on X Layer via TapeOut, runnable and replayable with eval().",
     descZh: "链上流片的神经处理器：通过 TapeOut 将神经元编译为 X Layer 上的 NAND 门电路，可用 eval() 运行与重放。"
   },
@@ -739,6 +768,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-24",
     category: "Directory",
     tags: ["This Site","Directory","X Layer"],
+    tagsZh: ["本站","目录","X Layer"],
     desc: "This Community ecosystem and builder directory, tracking official tools, winners, non-winners and active builders on TapeOut and X Layer.",
     descZh: "本站：社区生态与建设者目录，追踪 TapeOut 与 X Layer 上的官方工具、获奖项目、未获奖项目与活跃建设者。"
   },
@@ -757,6 +787,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-24",
     category: "DeFi",
     tags: ["NFT Marketplace","TapeCode-Test1","X Layer"],
+    tagsZh: ["NFT 市场","TapeCode-Test1","X Layer"],
     desc: "Unofficial Community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
     descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。"
   },
@@ -795,6 +826,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-11-22",
     category: "Media",
     tags: ["Video","Film Library"],
+    tagsZh: ["视频","影片库"],
     desc: "Decentralized video site and film library.",
     descZh: "去中心化视频网站与影片库。"
   },
@@ -817,6 +849,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-04",
     category: "Storage",
     tags: ["S3","Backup","Sync"],
+    tagsZh: ["S3","备份","同步"],
     desc: "S3-compatible decentralized backup and sync gateway.",
     descZh: "兼容 S3 的去中心化备份与同步网关。"
   },
@@ -848,6 +881,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-07",
     category: "Tool",
     tags: ["Test1","Netlist","Community Vote #3"],
+    tagsZh: ["Test1","网表","社区投票第 3 名"],
     desc: "Brings Test1 real netlists on-chain for verification and pre-registration. 3rd in the Community vote.",
     descZh: "将 Test1 真实网表上链，用于验证与预注册。社区投票第 3 名。"
   },
@@ -863,6 +897,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-09-26",
     category: "DeFi",
     tags: ["Payments","AI Agents","Merchants"],
+    tagsZh: ["支付","AI Agent","商户"],
     desc: "Uses TapeOut circuits to guard payment boundaries for merchants and AI Agents.",
     descZh: "利用 TapeOut 电路为商户与 AI Agent 守护支付边界。"
   },
@@ -878,6 +913,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-12",
     category: "Tool",
     tags: ["Desktop","9 Apps","Explorer"],
+    tagsZh: ["桌面端","9 个应用","浏览器"],
     desc: "All-in-one desktop combining 9 TapeOut apps (BEM Price Tracker, Test1 Explorer, Mining Calculator, and more).",
     descZh: "集成 9 个 TapeOut 应用的一体化桌面（BEM 价格追踪、Test1 浏览器、挖矿计算器等）。"
   },
@@ -896,6 +932,7 @@ window.TAPEECO_PROJECTS = [
     launchedAt: "2026-12-10",
     category: "DevTool",
     tags: ["Optimizer","54 → 9 gates"],
+    tagsZh: ["优化器","54 → 9 个门"],
     desc: "One-click circuit optimizer that reduces a full-adder from 54 gates to 9 gates.",
     descZh: "一键电路优化器，将全加器从 54 个门减少到 9 个门。"
   }

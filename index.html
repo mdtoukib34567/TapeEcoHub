@@ -55,7 +55,7 @@
         <span class="brand-text">Tape<span>Eco</span>Hub</span>
       </a>
 
-      <nav class="tabs" id="tabs" aria-label="Sections">
+      <nav class="tabs" id="tabs" data-i18n-aria="navSections" aria-label="Sections">
         <button class="tab active" data-section="all" data-i18n="tabHome">Home</button>
         <button class="tab" data-section="leaders" data-i18n="tabLeaders">Leaders</button>
         <button class="tab" data-section="ecosystem" data-i18n="tabEco">Ecosystem</button>
@@ -66,12 +66,12 @@
 
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="search" id="search" autocomplete="off" data-i18n-placeholder="searchPh" placeholder="Search project name…" aria-label="Search" />
-        <button class="search-clear" id="searchClear" aria-label="Clear" hidden>✕</button>
+        <input type="search" id="search" autocomplete="off" data-i18n-placeholder="searchPh" placeholder="Search project name…" data-i18n-aria="searchLabel" aria-label="Search" />
+        <button class="search-clear" id="searchClear" data-i18n-aria="clearLabel" aria-label="Clear" hidden>✕</button>
       </div>
 
       <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language">
+        <div class="lang-toggle" role="group" data-i18n-aria="langLabel" aria-label="Language">
           <button class="lang-btn" data-lang="en">EN</button>
           <span class="lang-sep">/</span>
           <button class="lang-btn" data-lang="zh">中文</button>
@@ -104,7 +104,7 @@
 
     <!-- ============ Toolbar: mobile tabs + search result count (category pills removed) ============ -->
     <section class="toolbar container" id="sections">
-      <div class="mobile-tabs" id="mobileTabs" aria-label="Sections"></div>
+      <div class="mobile-tabs" id="mobileTabs" data-i18n-aria="navSections" aria-label="Sections"></div>
       <p class="result-count" id="resultCount"></p>
     </section>
 
@@ -135,7 +135,7 @@
   <!-- ============ Submit modal ============ -->
   <div class="modal-backdrop" id="modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <button class="modal-close" id="modalClose" data-i18n-aria="detailsClose" aria-label="Close">✕</button>
       <h2 id="modalTitle" data-i18n="modalTitle">Submit Your Project</h2>
       <p class="modal-sub" data-i18n="modalSub">Submit your project in one click — free for every builder, no login needed.</p>
 

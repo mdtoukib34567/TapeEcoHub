@@ -44,9 +44,9 @@
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
       searchPh: "Search project name…",
       offersLabel: "Live offers", offerLive: "Live Offer", offerView: "View on X ↗",
-      themeLabel: "Theme", themeDark: "Dark", themeLight: "Light", themeBlack: "Black", themeAuto: "Auto",
+      themeLabel: "Theme", navSections: "Sections", searchLabel: "Search", clearLabel: "Clear search", langLabel: "Language", themeDark: "Dark", themeLight: "Light", themeBlack: "Black", themeAuto: "Auto",
       catAll: "All categories",
-      results: "{n} projects shown",
+      results: "{n} projects shown", resultsOne: "1 project shown",
       noResults: "No projects match your search.",
       resetBtn: "Reset filters",
       projects: "projects",
@@ -108,7 +108,7 @@
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
       searchPh: "搜索项目名称…",
       offersLabel: "进行中的活动", offerLive: "进行中", offerView: "查看推文 ↗",
-      themeLabel: "主题", themeDark: "深色", themeLight: "浅色", themeBlack: "纯黑", themeAuto: "自动",
+      themeLabel: "主题", navSections: "板块", searchLabel: "搜索", clearLabel: "清除搜索", langLabel: "语言", themeDark: "深色", themeLight: "浅色", themeBlack: "纯黑", themeAuto: "自动",
       catAll: "全部分类",
       results: "显示 {n} 个项目",
       noResults: "没有找到匹配的项目。",
@@ -570,7 +570,7 @@
     renderOffers();
     $("#emptyState").hidden = out.length > 0;
     var rc = $("#resultCount");
-    rc.textContent = searching ? t("results").replace("{n}", total) : "";
+    rc.textContent = !searching ? "" : total === 1 && state.lang !== "zh" ? t("resultsOne") : t("results").replace("{n}", total);
     syncTabs();
   }
 
@@ -806,7 +806,7 @@
 
   $("#search").addEventListener("input", function (e) {
     state.query = e.target.value;
-    $("#searchClear").hidden = !state.query;
+    $("#searchClear").hidden = !state.query.trim();
     renderSections();
   });
 
@@ -822,13 +822,16 @@
   }
   function normalizeUrl(u) {
     u = String(u || "").trim();
-    if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+    if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
     return u;
   }
   function validUrl(u) {
     if (!u) return true;
-    if (u.length > 300) return false;
-    try { var x = new URL(u); return x.protocol === "http:" || x.protocol === "https:"; } catch (e) { return false; }
+    if (u.length > 300 || /\s/.test(u)) return false;
+    try {
+      var x = new URL(u);
+      return (x.protocol === "http:" || x.protocol === "https:") && !!x.hostname;
+    } catch (e) { return false; }
   }
   function showError(key, field) {
     var err = $("#formError");
@@ -894,7 +897,19 @@
   });
 
 
+  function trapFocus(e, backdrop) {
+    var items = $$("a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", backdrop)
+      .filter(function (el) { return el.offsetParent !== null; });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    var inside = backdrop.contains(document.activeElement);
+    if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+  }
+
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Tab" && !modal.hidden) { trapFocus(e, modal); return; }
+    if (e.key === "Tab" && !detailsModal.hidden) { trapFocus(e, detailsModal); return; }
     if (e.key === "Escape" && themeMenuOpen()) { closeThemeMenu(true); return; }
     if (themeMenuOpen() && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
       e.preventDefault();
