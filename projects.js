@@ -701,20 +701,5 @@ window.TAPEECO_PROJECTS = [
     tags: ["NFT Marketplace","TapeCode-Test1","X Layer"],
     desc: "Unofficial community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
     descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。"
-  },
-  {
-    section: "community",
-    name: "TapeGit Open-Source Builders",
-    nameZh: "TapeGit 开源建设者",
-    logo: "assets/logos/blonskr.jpg",
-    handle: "@Blonskr",
-    role: "CEO",
-    twitter: "https://x.com/Blonskr",
-    website: "https://tapegit.com",
-    launchedAt: "2026-12-24",
-    category: "DevTool",
-    tags: ["TapeGit","Open Source","BEM"],
-    desc: "Community developers migrating and launching open-source repositories on TapeGit for daily BEM donations.",
-    descZh: "正在将开源仓库迁移并发布到 TapeGit 的社区开发者，以获得每日 BEM 捐赠。"
   }
 ];
