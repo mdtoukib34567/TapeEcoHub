@@ -571,6 +571,24 @@ window.TAPEECO_PROJECTS = [
     descZh: "本站：社区生态与建设者目录，追踪 TapeOut 与 X Layer 上的官方工具、获奖项目、未获奖项目与活跃建设者。",
   },
 
+  {
+    section: "community",
+    name: "TapeOut NFT Marketplace",
+    nameZh: "TapeOut NFT 市场",
+    logo: "assets/logos/naimulislam.jpg",
+    handle: "@naimulislam",
+    twitter: "https://x.com/naimulislam",
+    website: "https://darkhouse.online",
+    url2: "https://github.com/yosocode/tapeout-nft-marketplace",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-12-24",
+    category: "DeFi",
+    tags: ["NFT Marketplace", "TapeCode-Test1", "X Layer"],
+    desc: "Unofficial community NFT marketplace for TapeCode-Test1 on X Layer with 0% fee OKB trading, on-site OKX listing purchases, live collection stats with USDT equivalents, bilingual EN/ZH UI, and custom NFT collection deployment.",
+    descZh: "X Layer 上面向 TapeCode-Test1 的非官方社区 NFT 市场，支持 0 手续费 OKB 链上交易、站内直购 OKX 挂单、含 USDT 换算的实时合集数据、中英双语界面及自定义 NFT 合集部署。",
+  },
+
   /* ===================== 4. Currently Building ===================== */
   {
     section: "building",
