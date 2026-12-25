@@ -9,14 +9,14 @@
   <meta property="og:url" content="https://tapeecohub.pages.dev/">
   <meta property="og:title" content="TapeEcoHub — TapeOut Ecosystem & Community Directory">
   <meta property="og:description" content="Explore TapeOut official products, TapeGame, Hackathon Winners, and Community Labs in English and 中文.">
-  <meta property="og:image" content="https://tapeecohub.pages.dev/assets/og-card.png?v=2">
+  <meta property="og:image" content="https://tapeecohub.pages.dev/assets/og-card.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="TapeEcoHub — TapeOut ecosystem and Community builder directory">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TapeEcoHub — TapeOut Ecosystem & Community Directory">
   <meta name="twitter:description" content="Explore TapeOut official products, TapeGame, Hackathon Winners, and Community Labs in English and 中文.">
-  <meta name="twitter:image" content="https://tapeecohub.pages.dev/assets/og-card.png?v=2">
+  <meta name="twitter:image" content="https://tapeecohub.pages.dev/assets/og-card.png?v=3">
   <meta name="twitter:image:alt" content="TapeEcoHub — TapeOut ecosystem and Community builder directory">
   <meta name="theme-color" content="#080a0f" />
   <script>
@@ -31,7 +31,6 @@
     })();
   </script>
   <title>TapeEcoHub — TapeOut Ecosystem & Builder Directory</title>
-  <link rel="icon" type="image/svg+xml" href="assets/tapeecohub-logo.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/tapeecohub-logo-32.png" />
   <link rel="apple-touch-icon" href="assets/tapeecohub-logo-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +46,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="TapeEcoHub">
-        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/tapeecohub-logo.svg" alt="" width="38" height="38" /></span>
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/tapeecohub-logo.png" alt="" width="38" height="38" /></span>
         <span class="brand-text">Tape<span>Eco</span>Hub</span>
       </a>
 
@@ -114,7 +113,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="brand footer-brand"><img class="footer-logo" src="assets/tapeecohub-logo.svg" alt="" width="28" height="28" /><span class="brand-text">Tape<span>Eco</span>Hub</span></div>
+        <div class="brand footer-brand"><img class="footer-logo" src="assets/tapeecohub-logo.png" alt="" width="28" height="28" /><span class="brand-text">Tape<span>Eco</span>Hub</span></div>
         <p class="footer-note" data-i18n="footerNote">A Community-built directory of the TapeOut ecosystem. Not an official TapeOut website.</p>
       </div>
       <div class="footer-links">
@@ -155,6 +154,14 @@
           <button type="submit" class="btn btn-gold" id="submitBtn" data-i18n="submitProject">Submit Project</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ============ Project details modal ============ -->
+  <div class="modal-backdrop" id="detailsModal" hidden>
+    <div class="modal details-modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+      <button class="modal-close" id="detailsClose" aria-label="Close">✕</button>
+      <div id="detailsBody"></div>
     </div>
   </div>
 

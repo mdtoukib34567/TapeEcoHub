@@ -77,6 +77,7 @@
       ctaTitle: "Building something on TapeOut?",
       ctaText: "Add your project to the “Currently Building” list so the Community and judges can find it.",
       ctaBtn: "Submit Your Project →",
+      more: "More", detailsClose: "Close",
       footerNote: "A Community-built directory of the TapeOut ecosystem. Not an official TapeOut website.",
       modalTitle: "Submit Your Project",
       modalSub: "Submit your project in one click — free for every builder, no login needed.",
@@ -139,6 +140,7 @@
       ctaTitle: "正在 TapeOut 上开发项目？",
       ctaText: "把你的项目加入「正在建设」列表，让社区与评审都能找到它。",
       ctaBtn: "提交你的项目 →",
+      more: "更多", detailsClose: "关闭",
       footerNote: "由社区构建的 TapeOut 生态目录，并非 TapeOut 官方网站。",
       modalTitle: "提交你的项目",
       modalSub: "一键提交你的项目——面向每一位开发者免费开放，无需登录。",
@@ -299,6 +301,7 @@
     fillCategorySelect();
     renderMobileTabs();
     renderSections();
+    if (detailsProject) renderDetails();
   }
 
   function setLang(lang) {
@@ -371,8 +374,7 @@
     return '<span class="badge b-eco">' + esc(b.eco) + "</span>";
   }
 
-  function cardHtml(p, view) {
-    var name = pName(p);
+  function cardLinksHtml(p) {
     var url = projectWebsite(p);
     var url2 = safeUrl(p.url2);
     var x = projectTwitter(p);
@@ -389,12 +391,19 @@
       links.push('<a class="card-link secondary" href="' + esc(url2) + '" target="_blank" rel="noopener noreferrer">' + esc(l2 || t("visit")) + ' <span class="arr">↗</span></a>');
     }
     if (!links.length) links.push('<span class="no-link">' + esc(t("noLink")) + "</span>");
+    return links.join("");
+  }
+
+  function cardHtml(p, view) {
+    var name = pName(p);
+    var x = projectTwitter(p);
 
     var tags = (state.lang === "zh" && p.tagsZh ? p.tagsZh : p.tags) || [];
     var asWinner = view === "winners" || (view !== "ecosystem" && p.section === "winners");
     var prize = asWinner ? (state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize) : "";
     var cls = "card" + (asWinner && p.badge === "first" ? " w-first" : "");
     var sec = view && view !== "all" ? view : p.section;
+    var details = ' data-details="' + esc(p.name) + '" data-view="' + esc(view || "all") + '"';
 
     return (
       '<article class="' + cls + '" data-sec="' + esc(sec) + '" data-name="' + esc(p.name) + '">' +
@@ -406,11 +415,14 @@
           "</div>" +
           '<div class="badges">' + badgeHtml(p, view) + launchBadgeHtml(p) + "</div>" +
         "</div>" +
-        (prize ? '<div class="prize">' + esc(prize) + "</div>" : "") +
-        '<p class="card-desc">' + esc(pDesc(p)) + "</p>" +
-        (tags.length || p.category ? '<div class="tags">' + (p.category ? '<span class="tag">' + esc(catName(p.category)) + "</span>" : "") +
-          tags.map(function (tg) { return '<span class="tag">' + esc(tg) + "</span>"; }).join("") + "</div>" : "") +
-        '<div class="card-links">' + links.join("") + "</div>" +
+        '<div class="prize"' + (prize ? ' title="' + esc(prize) + '"' : "") + ">" + (prize ? esc(prize) : "") + "</div>" +
+        '<div class="card-desc-block">' +
+          '<p class="card-desc"' + details + ">" + esc(pDesc(p)) + "</p>" +
+          '<button type="button" class="card-more"' + details + ' aria-haspopup="dialog">' + esc(t("more")) + "</button>" +
+        "</div>" +
+        '<div class="tags">' + (p.category ? '<span class="tag">' + esc(catName(p.category)) + "</span>" : "") +
+          tags.map(function (tg) { return '<span class="tag">' + esc(tg) + "</span>"; }).join("") + "</div>" +
+        '<div class="card-links">' + cardLinksHtml(p) + "</div>" +
       "</article>"
     );
   }
@@ -551,6 +563,54 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /* ---------------- project details ---------------- */
+  var detailsModal = $("#detailsModal");
+  var detailsProject = null;
+  var detailsView = "all";
+  var detailsFocus = null;
+
+  function renderDetails() {
+    var p = detailsProject;
+    if (!p) return;
+    var x = projectTwitter(p);
+    var asWinner = detailsView === "winners" || (detailsView !== "ecosystem" && p.section === "winners");
+    var prize = asWinner ? (state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize) : "";
+    var role = p.role ? '<span class="role-badge">' + esc(state.lang === "zh" && p.roleZh ? p.roleZh : p.role) + "</span>" : "";
+    $("#detailsBody").innerHTML =
+      '<div class="details-head">' +
+        '<div class="avatar' + (p.logo ? " has-logo" : "") + '">' + logoHtml(p) + "</div>" +
+        '<div class="details-title-wrap">' +
+          '<h2 id="detailsTitle">' + esc(pName(p)) + "</h2>" +
+          (p.handle ? '<span class="card-handle-row">' + (x ? '<a class="card-handle" href="' + esc(x) + '" target="_blank" rel="noopener noreferrer">' + esc(p.handle) + "</a>" : '<span class="card-handle">' + esc(p.handle) + "</span>") + role + "</span>" : "") +
+        "</div>" +
+      "</div>" +
+      '<div class="details-meta">' + badgeHtml(p, detailsView) + launchBadgeHtml(p) + "</div>" +
+      (prize ? '<div class="prize details-prize">' + esc(prize) + "</div>" : "") +
+      '<p class="details-desc">' + esc(pDesc(p)) + "</p>" +
+      '<div class="card-links details-links">' + cardLinksHtml(p) + "</div>";
+    $("#detailsClose").setAttribute("aria-label", t("detailsClose"));
+  }
+
+  function openDetails(name, view) {
+    var p = PROJECTS.filter(function (x) { return x.name === name; })[0];
+    if (!p) return;
+    detailsProject = p;
+    detailsView = view || "all";
+    detailsFocus = document.activeElement;
+    renderDetails();
+    detailsModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#detailsClose").focus();
+  }
+
+  function closeDetails() {
+    if (detailsModal.hidden) return;
+    detailsModal.hidden = true;
+    detailsProject = null;
+    document.body.style.overflow = "";
+    if (detailsFocus && detailsFocus.focus) detailsFocus.focus();
+  }
+
   /* ---------------- events ---------------- */
   document.addEventListener("click", function (e) {
     var tab = e.target.closest(".tab");
@@ -572,6 +632,12 @@
     if (lb) { setLang(lb.getAttribute("data-lang")); return; }
 
     if (e.target.closest("[data-open-submit], #headerSubmit")) { openModal(); return; }
+    if (e.target.closest("#detailsClose") || e.target === detailsModal) { closeDetails(); return; }
+    var detailsTrigger = e.target.closest("[data-details]");
+    if (detailsTrigger && !e.target.closest("a")) {
+      openDetails(detailsTrigger.getAttribute("data-details"), detailsTrigger.getAttribute("data-view"));
+      return;
+    }
     if (e.target.closest("#modalClose") || e.target === modal) { closeModal(); return; }
 
     if (e.target.closest("#resetBtn")) {
@@ -684,6 +750,7 @@
       return;
     }
     if (e.key === "Escape" && !modal.hidden) closeModal();
+    if (e.key === "Escape" && !detailsModal.hidden) closeDetails();
     if (e.key === "/" && modal.hidden && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
   });
 

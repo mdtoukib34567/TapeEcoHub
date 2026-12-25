@@ -646,3 +646,50 @@ html:not([data-theme-pref]) .theme-btn-ico[data-theme-icon="dark"] { display: bl
 }
 :root[data-theme="black"] .avatar.has-logo { background: #050506; }
 :root[data-theme="black"] .modal-backdrop { background: rgba(0, 0, 0, 0.78); }
+
+/* ===== Chip brand logo ===== */
+.brand-logo, .footer-logo { object-fit: cover; border: 1px solid rgba(245, 166, 35, 0.35); }
+.brand-logo { border-radius: 10px; }
+.footer-logo { border-radius: 8px; }
+
+/* ===== Uniform cards ===== */
+.card-top { height: 58px; }
+.card-title, .card-handle-row .card-handle {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.card-title-wrap { overflow: hidden; }
+.badges { flex-wrap: nowrap; flex-direction: column; align-items: flex-end; gap: 4px; }
+.prize {
+  height: 1.4em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-desc-block { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.card-desc {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; width: 100%; height: 3.1em; min-height: 3.1em; line-height: 1.55; cursor: pointer;
+}
+.card-desc:hover { color: var(--text); }
+.card-more {
+  border: 0; padding: 0; background: none; color: var(--gold);
+  font-size: 0.84rem; font-weight: 700; line-height: 1.4;
+}
+.card-more:hover { text-decoration: underline; }
+.card-more:focus-visible, .card-desc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.card .tags { flex-wrap: nowrap; overflow: hidden; height: 24px; }
+.card .tags .tag { flex: 0 0 auto; }
+/* Two rows of link buttons are reserved so wrapped links never change the card height. */
+.card-links { margin-top: auto; align-content: flex-start; min-height: 80px; }
+@media (max-width: 640px) {
+  .card-links { min-height: 88px; }
+}
+
+/* ===== Project details modal ===== */
+.details-modal { width: min(600px, 100%); }
+.details-head { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+.details-head .avatar { width: 56px; height: 56px; }
+.details-title-wrap { min-width: 0; }
+.details-title-wrap h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; word-break: break-word; }
+.details-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.details-prize { height: auto; white-space: normal; margin-top: 12px; }
+.details-desc { margin: 16px 0 0; color: #c3cad8; font-size: 0.98rem; line-height: 1.7; white-space: pre-line; }
+.details-links { margin-top: 20px; }
+:root[data-theme="light"] .details-desc { color: #2f3a4f; }
