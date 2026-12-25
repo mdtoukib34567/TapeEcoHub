@@ -885,3 +885,25 @@ window.TAPEECO_PROJECTS = [
     descZh: "一键电路优化器，将全加器从 54 个门减少到 9 个门。"
   }
 ];
+
+// Live offers shown under the hero on Home. Each card links to the X post.
+// image / url can be a string, or { en, zh } when the post has separate language versions.
+// endsAt: last day of the event, "YYYY-MM-DD" (UTC+8); the card hides itself after that day.
+window.TAPEECO_OFFERS = [
+  {
+    id: "tapegit-holiday-giveaway",
+    image: { en: "assets/offers/tapegit-giveaway-en.png", zh: "assets/offers/tapegit-giveaway-zh.png" },
+    url: {
+      en: "https://x.com/TapeOutCF/status/2136266731098407026",
+      zh: "https://x.com/TapeOutCF/status/2136266727482962398"
+    },
+    title: "TapeGit Holiday Giveaway · 50 Projects × 2 BEM",
+    titleZh: "TapeGit 圣诞跨年礼 · 50 个项目 × 2 BEM",
+    desc: "Publish your GitHub open-source project on TapeGit and reply to the post with both repo links. 100 BEM pool, shared by the first 50 eligible projects.",
+    descZh: "把完整的 GitHub 开源项目发布到 TapeGit，并在推文下回复两个仓库链接。奖励总额 100 BEM，前 50 个合格项目各得 2 BEM。",
+    dates: "Dec 25, 2026 – Jan 24, 2027 (UTC+8)",
+    datesZh: "2026.12.25 – 2027.01.24（UTC+8）",
+    endsAt: "2027-01-24",
+    by: "@TapeOutCF"
+  }
+];
