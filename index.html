@@ -170,6 +170,20 @@
     </div>
   </div>
 
+  <!-- ============ Submit prompt ============ -->
+  <aside class="submit-prompt" id="submitPrompt" role="status" aria-labelledby="submitPromptTitle" hidden>
+    <button type="button" class="submit-prompt-close" id="submitPromptClose" data-i18n-aria="detailsClose" aria-label="Close">✕</button>
+    <div class="submit-prompt-body">
+      <span class="submit-prompt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <div class="submit-prompt-text">
+        <p class="submit-prompt-title" id="submitPromptTitle" data-i18n="promptTitle">Building on TapeOut?</p>
+        <p class="submit-prompt-sub" data-i18n="promptSub">Submit your project to get listed on TapeEcoHub — no login needed.</p>
+        <button type="button" class="btn btn-gold btn-sm submit-prompt-cta" id="submitPromptCta" data-i18n="submitBtn">Submit Project</button>
+      </div>
+    </div>
+    <div class="submit-prompt-progress" aria-hidden="true"><span></span></div>
+  </aside>
+
   <div class="toast" id="toast" hidden></div>
 
   <script src="projects.js"></script>

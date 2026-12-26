@@ -40,6 +40,8 @@
       heroTitle1: "TapeOut ecosystem,",
       heroTitle2: "and Community builder.",
       heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
+      promptTitle: "Building on TapeOut?",
+      promptSub: "Submit your project to get listed on TapeEcoHub — no login needed.",
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
       searchPh: "Search project name…",
       themeLabel: "Theme", navSections: "Sections", searchLabel: "Search", clearLabel: "Clear search", langLabel: "Language", themeDark: "Dark", themeLight: "Light", themeBlack: "Black", themeAuto: "Auto",
@@ -103,6 +105,8 @@
       heroTitle1: "TapeOut 生态，",
       heroTitle2: "与社区建设者。",
       heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
+      promptTitle: "在 TapeOut 上构建项目？",
+      promptSub: "提交你的项目加入 TapeEcoHub，无需登录。",
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
       searchPh: "搜索项目名称…",
       themeLabel: "主题", navSections: "板块", searchLabel: "搜索", clearLabel: "清除搜索", langLabel: "语言", themeDark: "深色", themeLight: "浅色", themeBlack: "纯黑", themeAuto: "自动",
@@ -551,6 +555,7 @@
   }
 
   function openModal() {
+    dismissSubmitPrompt();
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -890,8 +895,58 @@
     });
   }
 
+  /* ---------------- submit prompt ---------------- */
+  var submitPrompt = $("#submitPrompt");
+  var promptTimer = null;
+  var promptHideTimer = null;
+
+  function placeSubmitPrompt() {
+    var header = $(".site-header");
+    var top = header ? Math.round(header.getBoundingClientRect().bottom + 12) : 80;
+    var tabs = $("#mobileTabs");
+    if (tabs && tabs.offsetParent !== null) {
+      var tabsBottom = Math.round(tabs.getBoundingClientRect().bottom + 12);
+      if (tabsBottom > top) top = tabsBottom;
+    }
+    submitPrompt.style.top = top + "px";
+  }
+
+  function dismissSubmitPrompt() {
+    if (!submitPrompt || submitPrompt.hidden || submitPrompt.classList.contains("is-leaving")) return;
+    clearTimeout(promptTimer);
+    submitPrompt.classList.remove("is-visible");
+    submitPrompt.classList.add("is-leaving");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    promptHideTimer = setTimeout(function () {
+      submitPrompt.hidden = true;
+      submitPrompt.classList.remove("is-leaving");
+    }, reduce ? 0 : 300);
+  }
+
+  function showSubmitPrompt() {
+    var slug = requestedSlug();
+    if (slug && bySlug[slug]) return;
+    if (!modal.hidden || !detailsModal.hidden) return;
+    placeSubmitPrompt();
+    submitPrompt.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { submitPrompt.classList.add("is-visible"); });
+    });
+    promptTimer = setTimeout(dismissSubmitPrompt, 5000);
+  }
+
+  $("#submitPromptClose").addEventListener("click", dismissSubmitPrompt);
+  $("#submitPromptCta").addEventListener("click", function () {
+    dismissSubmitPrompt();
+    openModal();
+  });
+  window.addEventListener("resize", function () {
+    if (!submitPrompt.hidden) placeSubmitPrompt();
+  });
+
   /* ---------------- init ---------------- */
   applyTheme();
   applyLang();
   openDetailsFromUrl();
+  showSubmitPrompt();
 })();

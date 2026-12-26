@@ -277,6 +277,52 @@ button { cursor: pointer; }
   box-shadow: var(--shadow);
 }
 
+/* ---------- submit prompt ---------- */
+.submit-prompt {
+  position: fixed; top: 80px; left: 50%; z-index: 90;
+  width: min(440px, calc(100vw - 24px));
+  transform: translate(-50%, -14px); opacity: 0; pointer-events: none;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--gold); border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 0 4px var(--gold-soft), 0 0 28px rgba(245, 166, 35, 0.18);
+  overflow: hidden;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.submit-prompt.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.submit-prompt[hidden] { display: none; }
+.submit-prompt-body { display: flex; gap: 14px; padding: 18px 46px 16px 18px; }
+.submit-prompt-icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: #1a1205; background: linear-gradient(135deg, #ffc04d, var(--gold));
+  box-shadow: 0 6px 18px rgba(245, 166, 35, 0.3);
+}
+.submit-prompt-text { min-width: 0; }
+.submit-prompt-title { margin: 0 0 4px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+.submit-prompt-sub { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+.submit-prompt-cta { min-height: 36px; }
+.submit-prompt-close {
+  position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--card-2); color: var(--muted); line-height: 1;
+  transition: color .2s, border-color .2s;
+}
+.submit-prompt-close:hover { color: var(--text); border-color: var(--gold); }
+.submit-prompt-progress { height: 3px; background: var(--line); }
+.submit-prompt-progress span {
+  display: block; height: 100%; transform-origin: left center;
+  background: linear-gradient(90deg, #ffc04d, var(--gold));
+  animation: prompt-countdown 5s linear forwards;
+}
+@keyframes prompt-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+:root[data-theme="light"] .submit-prompt { box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18), 0 0 0 4px var(--gold-soft); }
+:root[data-theme="light"] .submit-prompt-icon { color: #fff; }
+:root[data-theme="black"] .submit-prompt { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9), 0 0 0 4px var(--gold-soft), 0 0 28px rgba(245, 166, 35, 0.16); }
+@media (max-width: 640px) {
+  .submit-prompt-body { gap: 12px; padding: 16px 44px 14px 14px; }
+  .submit-prompt-icon { width: 36px; height: 36px; border-radius: 10px; }
+  .submit-prompt-title { font-size: 1rem; }
+  .submit-prompt-sub { font-size: 0.86rem; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
