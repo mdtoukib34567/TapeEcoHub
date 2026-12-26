@@ -872,6 +872,25 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    name: "TAPProof",
+    nameZh: "TAPProof",
+    logo: "assets/logos/im_comatose.jpg",
+    handle: "@im_comatose",
+    twitter: "https://x.com/im_comatose",
+    website: "https://tapproof.netlify.app/",
+    url2: "https://github.com/minhajsharif/TapProof",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-12-24",
+    category: "DevTool",
+    tags: ["TAP-13","Signature Verification","Open Source"],
+    tagsZh: ["TAP-13","签名验证","开源"],
+    desc: "Open-source developer playground for inspecting and locally verifying TapeOut TAP-13 signed API responses, exploring cryptographic signatures, and testing response integrity.",
+    descZh: "开源开发者试验场，用于检查并在本地验证 TapeOut TAP-13 签名 API 响应、探索加密签名，并测试响应完整性。"
+  },
+
+  {
+    section: "community",
     name: "TapeScan",
     nameZh: "TapeScan",
     logo: "assets/logos/tapescan.jpg",
