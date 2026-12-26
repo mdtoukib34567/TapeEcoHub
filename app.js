@@ -547,7 +547,7 @@
     return featureRecentOnHome(out);
   }
 
-  var HOME_FEATURE_WINDOW = 12 * 60 * 60 * 1000;
+  var HOME_FEATURE_WINDOW = 24 * 60 * 60 * 1000;
   var HOME_PINNED = 3;
 
   function addedTime(p) { return Date.parse(p && p.addedAt); }
