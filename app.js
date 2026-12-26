@@ -97,6 +97,15 @@
       errName: "Please enter the project name.",
       errHandleRequired: "Please enter your X / Twitter username.",
       errHandle: "Please enter a valid X handle, e.g. @yourhandle.",
+      newLabel: "NEW", newLeft: "left", newTitle: "Added recently — the NEW badge stays for 24 hours",
+      submitDoneText: "Submission received! Auto-review usually takes 1–2 minutes. Once approved, your project will appear near the top of Community Labs (#3) with a NEW badge.",
+      goCommunity: "Go to Community Labs",
+      submitAnother: "Submit another project",
+      trackPending: "Reviewing {name}… checking live status",
+      trackLive: "🎉 {name} is now live!",
+      trackCommunity: "Community Labs",
+      viewMine: "View My Project",
+      trackClose: "Dismiss",
     },
     zh: {
       title: "TapeEcoHub — TapeOut 生态与建设者目录",
@@ -162,6 +171,15 @@
       errName: "请输入项目名称。",
       errHandleRequired: "请输入你的 X / Twitter 用户名。",
       errHandle: "请输入有效的 X 账号，例如 @yourhandle。",
+      newLabel: "新上线", newLeft: "剩余", newTitle: "最近添加——新上线标签会保留 24 小时",
+      submitDoneText: "已收到提交！自动审核通常需要 1–2 分钟，审核通过后你的项目会显示在 Community Labs 顶部（第 3 位）并带有新上线标签。",
+      goCommunity: "前往 Community Labs",
+      submitAnother: "再提交一个项目",
+      trackPending: "正在审核 {name}… 自动检测上线状态",
+      trackLive: "🎉 {name} 已上线！",
+      trackCommunity: "Community Labs",
+      viewMine: "查看我的项目",
+      trackClose: "关闭",
     },
   };
 
@@ -213,6 +231,36 @@
       : d + " " + MONTHS_EN[mo - 1] + " " + y + " UTC";
     return '<span class="age-badge" title="' + esc(m[0]) + ' UTC">🗓 ' + esc(text) + "</span>";
   }
+
+  var NEW_WINDOW = 24 * 60 * 60 * 1000;
+  function newRemaining(p) {
+    var added = Date.parse(p && p.addedAt);
+    if (isNaN(added)) return 0;
+    return Math.min(added + NEW_WINDOW, Date.now() + NEW_WINDOW) - Date.now();
+  }
+  function formatCountdown(ms) {
+    var total = Math.max(0, Math.ceil(ms / 1000));
+    var h = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, sec = total % 60;
+    return [h, m, sec].map(function (v) { return (v < 10 ? "0" : "") + v; }).join(":");
+  }
+  function newFlagHtml(p) {
+    var left = newRemaining(p);
+    if (left <= 0) return "";
+    return '<span class="new-flag" data-added-at="' + esc(p.addedAt) + '" title="' + esc(t("newTitle")) + '">' +
+      '<span class="new-pill">' + esc(t("newLabel")) + "</span>" +
+      '<span class="new-countdown" role="timer" aria-label="' + esc(t("newLeft")) + '">' + formatCountdown(left) + "</span></span>";
+  }
+  function tickNewFlags() {
+    var now = Date.now();
+    $$(".new-flag").forEach(function (flag) {
+      var left = Date.parse(flag.getAttribute("data-added-at")) + NEW_WINDOW - now;
+      if (!(left > 0)) { flag.remove(); return; }
+      var text = formatCountdown(left);
+      var out = flag.querySelector(".new-countdown");
+      if (out && out.textContent !== text) out.textContent = text;
+    });
+  }
+  setInterval(tickNewFlags, 1000);
 
   function logoHtml(p) {
     var logo = typeof p.logo === "string" ? p.logo.trim() : "";
@@ -306,6 +354,7 @@
     renderMobileTabs();
     renderSections();
     if (detailsProject) renderDetails();
+    renderTracker();
   }
 
   function setLang(lang) {
@@ -405,12 +454,13 @@
     var tags = (state.lang === "zh" && p.tagsZh ? p.tagsZh : p.tags) || [];
     var asWinner = view === "winners" || (view !== "ecosystem" && p.section === "winners");
     var prize = asWinner ? (state.lang === "zh" ? (p.prizeZh || p.prize) : p.prize) : "";
-    var cls = "card" + (asWinner && p.badge === "first" ? " w-first" : "");
+    var flag = newFlagHtml(p);
+    var cls = "card" + (asWinner && p.badge === "first" ? " w-first" : "") + (flag ? " is-new" : "");
     var sec = view && view !== "all" ? view : p.section;
     var details = ' data-details="' + esc(p.name) + '" data-view="' + esc(view || "all") + '"';
 
     return (
-      '<article class="' + cls + '" data-sec="' + esc(sec) + '" data-name="' + esc(p.name) + '">' +
+      '<article class="' + cls + '" data-sec="' + esc(sec) + '" data-name="' + esc(p.name) + '" data-slug="' + esc(slugOf.get(p) || "") + '">' +
         '<div class="card-top">' +
           '<div class="avatar' + (p.logo ? " has-logo" : "") + '">' + logoHtml(p) + "</div>" +
           '<div class="card-title-wrap">' +
@@ -419,7 +469,7 @@
           "</div>" +
           '<div class="badges">' + badgeHtml(p, view) + launchBadgeHtml(p) + "</div>" +
         "</div>" +
-        '<div class="prize"' + (prize ? ' title="' + esc(prize) + '"' : "") + ">" + (prize ? esc(prize) : "") + "</div>" +
+        '<div class="prize"' + (prize ? ' title="' + esc(prize) + '"' : "") + ">" + (prize ? '<span class="prize-text">' + esc(prize) + "</span>" : "") + flag + "</div>" +
         '<div class="card-desc-block">' +
           '<p class="card-desc"' + details + ">" + esc(pDesc(p)) + "</p>" +
           '<button type="button" class="card-more"' + details + ' aria-haspopup="dialog">' + esc(t("more")) + "</button>" +
@@ -556,6 +606,7 @@
 
   function openModal() {
     dismissSubmitPrompt();
+    showSubmitForm();
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -575,13 +626,18 @@
 
   var slugOf = new Map();
   var bySlug = {};
-  PROJECTS.forEach(function (p) {
-    var base = slugify(p.id) || slugify(p.name) || slugify(String(p.handle || "").replace(/^@/, "")) || "project";
-    var slug = base;
-    for (var n = 2; bySlug[slug]; n++) slug = base + "-" + n;
-    bySlug[slug] = p;
-    slugOf.set(p, slug);
-  });
+  function indexSlugs() {
+    slugOf.clear();
+    bySlug = {};
+    PROJECTS.forEach(function (p) {
+      var base = slugify(p.id) || slugify(p.name) || slugify(String(p.handle || "").replace(/^@/, "")) || "project";
+      var slug = base;
+      for (var n = 2; bySlug[slug]; n++) slug = base + "-" + n;
+      bySlug[slug] = p;
+      slugOf.set(p, slug);
+    });
+  }
+  indexSlugs();
 
   function requestedSlug() {
     var m = /^#project=([^&]+)/.exec(location.hash);
@@ -839,9 +895,8 @@
       .then(function (ok) {
         if (!ok) throw new Error("rejected");
         f.reset();
-        var msg = $("#formSuccess");
-        msg.textContent = t("submitOk");
-        msg.hidden = false;
+        showSubmitDone();
+        startTracking({ name: d.name, handle: d.handle, website: d.website, github: d.github, submittedAt: Date.now() });
       })
       .catch(function () { showError("submitFail"); })
       .then(function () { setSubmitting(false); });
@@ -894,6 +949,196 @@
       navigator.serviceWorker.register("sw.js").catch(function () {});
     });
   }
+
+
+  /* ---------------- submission status ---------------- */
+  var submitDone = $("#submitDone");
+  var tracker = $("#submitTracker");
+  var TRACK_KEY = "tapeecohub-pending-submission";
+  var TRACK_TTL = 30 * 60 * 1000;
+  var TRACK_EVERY = 15000;
+  var pending = null;
+  var liveProject = null;
+  var trackTimer = null;
+  var trackLoading = false;
+
+  function showSubmitForm() {
+    submitDone.hidden = true;
+    $("#submitForm").hidden = false;
+    $$(".modal-sub, .review-banner", modal).forEach(function (el) { el.hidden = false; });
+  }
+  function showSubmitDone() {
+    $("#submitForm").hidden = true;
+    $$(".modal-sub, .review-banner", modal).forEach(function (el) { el.hidden = true; });
+    submitDone.hidden = false;
+    $("#goCommunityBtn").focus();
+  }
+
+  function readPending() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(TRACK_KEY) || "null");
+      if (saved && saved.name && Date.now() - saved.submittedAt < TRACK_TTL) return saved;
+      if (saved) localStorage.removeItem(TRACK_KEY);
+    } catch (e) {}
+    return null;
+  }
+  function savePending(value) {
+    try {
+      if (value) localStorage.setItem(TRACK_KEY, JSON.stringify(value));
+      else localStorage.removeItem(TRACK_KEY);
+    } catch (e) {}
+  }
+
+  function siteKey(u) {
+    u = normalizeUrl(u);
+    if (!/^https?:\/\//i.test(u)) return "";
+    try {
+      var x = new URL(u);
+      return x.hostname.replace(/^www\./i, "").toLowerCase() + x.pathname.replace(/\/+$/, "").toLowerCase();
+    } catch (e) { return ""; }
+  }
+  function nameKey(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, ""); }
+
+  function findSubmitted(sub, list) {
+    var site = siteKey(sub.website), gh = siteKey(sub.github);
+    var name = nameKey(sub.name), handle = normalizeHandle(sub.handle).toLowerCase();
+    var byName = null, byHandle = null;
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p) continue;
+      var links = [siteKey(p.website), siteKey(p.url), siteKey(p.url2)];
+      if (site && links.indexOf(site) >= 0) return p;
+      if (gh && links.indexOf(gh) >= 0) return p;
+      if (name && (nameKey(p.name) === name || nameKey(p.nameZh) === name)) byName = byName || p;
+      if (handle && normalizeHandle(p.handle).toLowerCase() === handle) byHandle = byHandle || p;
+    }
+    if (byName) return byName;
+    if (byHandle && name && nameKey(byHandle.name).indexOf(name) >= 0) return byHandle;
+    return null;
+  }
+
+  function renderTracker() {
+    if (!pending) { tracker.hidden = true; return; }
+    var live = !!liveProject;
+    tracker.hidden = false;
+    tracker.classList.toggle("is-live", live);
+    $("#submitTrackerIcon").innerHTML = live ? "🎉" : '<span class="submit-tracker-spinner"></span>';
+    $("#submitTrackerText").textContent = t(live ? "trackLive" : "trackPending").replace("{name}", pending.name);
+    var action = $("#submitTrackerAction");
+    action.textContent = live ? t("viewMine") : t("trackCommunity");
+    action.setAttribute("data-track-action", live ? "view" : "community");
+  }
+
+  function stopTracking() {
+    clearInterval(trackTimer);
+    trackTimer = null;
+    pending = null;
+    liveProject = null;
+    savePending(null);
+    renderTracker();
+  }
+
+  function adoptProjects(list) {
+    PROJECTS = list;
+    nameModeCache = null;
+    indexSlugs();
+    renderSections();
+  }
+
+  function loadFreshProjects() {
+    return new Promise(function (resolve, reject) {
+      var prev = document.getElementById("freshProjects");
+      if (prev) prev.remove();
+      var script = document.createElement("script");
+      script.id = "freshProjects";
+      script.src = "projects.js?t=" + Date.now();
+      script.onload = function () {
+        script.remove();
+        Array.isArray(window.TAPEECO_PROJECTS) ? resolve(window.TAPEECO_PROJECTS) : reject(new Error("no projects"));
+      };
+      script.onerror = function () { script.remove(); reject(new Error("load failed")); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function checkSubmission() {
+    if (!pending || liveProject || trackLoading) return;
+    if (Date.now() - pending.submittedAt >= TRACK_TTL) { stopTracking(); return; }
+    trackLoading = true;
+    loadFreshProjects().then(function (list) {
+      if (!pending || liveProject) return;
+      var found = findSubmitted(pending, list);
+      if (list !== PROJECTS && (found || list.length !== PROJECTS.length)) adoptProjects(list);
+      if (found) {
+        liveProject = found;
+        clearInterval(trackTimer);
+        trackTimer = null;
+        renderTracker();
+      }
+    }).catch(function () {}).then(function () { trackLoading = false; });
+  }
+
+  function startTracking(sub) {
+    clearInterval(trackTimer);
+    pending = sub;
+    liveProject = null;
+    savePending(sub);
+    renderTracker();
+    checkSubmission();
+    trackTimer = setInterval(checkSubmission, TRACK_EVERY);
+  }
+
+  function resumeTracking() {
+    var saved = readPending();
+    if (!saved) return;
+    pending = saved;
+    renderTracker();
+    checkSubmission();
+    trackTimer = setInterval(checkSubmission, TRACK_EVERY);
+  }
+
+  function goToCommunity() {
+    if (!modal.hidden) closeModal();
+    state.query = "";
+    $("#search").value = "";
+    $("#searchClear").hidden = true;
+    setSection("community", true);
+  }
+
+  function viewMyProject() {
+    var p = liveProject;
+    if (!p) return;
+    var tab = p.section === "winners" ? "winners" : p.section === "community" || inTab(p, "community") ? "community" : p.section;
+    stopTracking();
+    if (!detailsModal.hidden) closeDetails();
+    state.query = "";
+    $("#search").value = "";
+    $("#searchClear").hidden = true;
+    setSection(VIEWS.indexOf(tab) >= 0 ? tab : "all", false);
+    var slug = slugOf.get(p);
+    var card = slug && $('.card[data-slug="' + slug + '"]');
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("is-highlight");
+      setTimeout(function () { card.classList.remove("is-highlight"); }, 3200);
+    }
+    openDetails(p.name, tab);
+  }
+
+  $("#goCommunityBtn").addEventListener("click", goToCommunity);
+  $("#submitAnotherBtn").addEventListener("click", function () {
+    showSubmitForm();
+    var first = modal.querySelector("input");
+    if (first) first.focus();
+  });
+  $("#submitTrackerClose").addEventListener("click", stopTracking);
+  $("#submitTrackerAction").addEventListener("click", function () {
+    if (this.getAttribute("data-track-action") === "view") viewMyProject();
+    else goToCommunity();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) checkSubmission();
+  });
 
   /* ---------------- submit prompt ---------------- */
   var submitPrompt = $("#submitPrompt");
@@ -949,4 +1194,5 @@
   applyLang();
   openDetailsFromUrl();
   showSubmitPrompt();
+  resumeTracking();
 })();

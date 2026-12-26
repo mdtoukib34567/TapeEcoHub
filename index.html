@@ -159,6 +159,16 @@
           <button type="submit" class="btn btn-gold" id="submitBtn" data-i18n="submitProject">Submit Project</button>
         </div>
       </form>
+
+      <div class="submit-done" id="submitDone" role="status" hidden>
+        <span class="submit-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        
+        <p class="submit-done-text" id="submitDoneText" data-i18n="submitDoneText">Submission received! Auto-review usually takes 1–2 minutes. Once approved, your project will appear near the top of Community Labs (#3) with a NEW badge.</p>
+        <div class="submit-done-actions">
+          <button type="button" class="btn btn-gold" id="goCommunityBtn" data-i18n="goCommunity">Go to Community Labs</button>
+          <button type="button" class="btn btn-ghost" id="submitAnotherBtn" data-i18n="submitAnother">Submit another project</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -185,6 +195,14 @@
   </aside>
 
   <div class="toast" id="toast" hidden></div>
+
+  <!-- ============ Submission tracker ============ -->
+  <aside class="submit-tracker" id="submitTracker" role="status" aria-live="polite" hidden>
+    <span class="submit-tracker-icon" id="submitTrackerIcon" aria-hidden="true"><span class="submit-tracker-spinner"></span></span>
+    <p class="submit-tracker-text" id="submitTrackerText"></p>
+    <button type="button" class="submit-tracker-action" id="submitTrackerAction"></button>
+    <button type="button" class="submit-tracker-close" id="submitTrackerClose" data-i18n-aria="trackClose" aria-label="Dismiss">✕</button>
+  </aside>
 
   <script src="projects.js"></script>
   <script src="app.js"></script>

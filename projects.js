@@ -6,6 +6,7 @@
 // badge:     winners only — "first" | "second" | "third" | "cf" | "builder1" | "builder2"
 // logo:      path under assets/logos/
 // launchedAt: UTC date, "YYYY-MM-DD"
+// addedAt:   optional ISO-8601 UTC time the project was listed; shows a NEW badge with a 24-hour countdown
 // Leave website empty when a project has no public site; the card links its X profile.
 
 window.TAPEECO_PROJECTS = [
@@ -804,6 +805,7 @@ window.TAPEECO_PROJECTS = [
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
     launchedAt: "2026-12-18",
+    addedAt: "2026-12-26T09:36:29Z",
     category: "DevTool",
     tags: ["AI Circuits", "Verification", "X Layer"],
     tagsZh: ["AI 电路", "验证", "X Layer"],
@@ -823,6 +825,7 @@ window.TAPEECO_PROJECTS = [
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
     launchedAt: "2026-12-24",
+    addedAt: "2026-12-26T09:28:58Z",
     category: "DevTool",
     tags: ["TAP-13","Signature Verification","Open Source"],
     tagsZh: ["TAP-13","签名验证","开源"],
@@ -839,6 +842,7 @@ window.TAPEECO_PROJECTS = [
     twitter: "https://x.com/abtonmoy00",
     website: "https://www.tapescan.online",
     launchedAt: "2026-12-25",
+    addedAt: "2026-12-25T18:54:17Z",
     category: "Tool",
     tags: ["Red Packets","NFTs","Tools"],
     tagsZh: ["红包","NFT","工具"],
@@ -858,6 +862,7 @@ window.TAPEECO_PROJECTS = [
     url2Label: "GitHub",
     url2LabelZh: "GitHub",
     launchedAt: "2026-12-20",
+    addedAt: "2026-12-25T18:46:29Z",
     category: "Social",
     tags: ["On-Chain Chat","Voice Calls","Open Source"],
     tagsZh: ["链上聊天","语音通话","开源"],
