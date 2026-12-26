@@ -7,7 +7,6 @@
   "use strict";
 
   var PROJECTS = Array.isArray(window.TAPEECO_PROJECTS) ? window.TAPEECO_PROJECTS : [];
-  var OFFERS = Array.isArray(window.TAPEECO_OFFERS) ? window.TAPEECO_OFFERS : [];
 
   var VIEWS = ["all", "leaders", "ecosystem", "tapegame", "winners", "community"];
   var TABS = [["all", "tabHome"], ["leaders", "tabLeaders"], ["ecosystem", "tabEco"], ["tapegame", "tabGame"], ["winners", "tabWinners"], ["community", "tabCommunity"]];
@@ -43,7 +42,6 @@
       heroSub: "Core protocols, award winners, great projects that missed the prizes, and builders shipping right now — all in one place.",
       submitBtn: "Submit Project", exploreBtn: "Explore Directory ↓",
       searchPh: "Search project name…",
-      offersLabel: "Live offers", offerLive: "Live Offer", offerView: "View on X ↗",
       themeLabel: "Theme", navSections: "Sections", searchLabel: "Search", clearLabel: "Clear search", langLabel: "Language", themeDark: "Dark", themeLight: "Light", themeBlack: "Black", themeAuto: "Auto",
       catAll: "All categories",
       results: "{n} projects shown", resultsOne: "1 project shown",
@@ -107,7 +105,6 @@
       heroSub: "核心协议、获奖项目、未获奖的优秀项目，以及正在开发中的建设者——全部汇聚于此。",
       submitBtn: "提交项目", exploreBtn: "浏览目录 ↓",
       searchPh: "搜索项目名称…",
-      offersLabel: "进行中的活动", offerLive: "进行中", offerView: "查看推文 ↗",
       themeLabel: "主题", navSections: "板块", searchLabel: "搜索", clearLabel: "清除搜索", langLabel: "语言", themeDark: "深色", themeLight: "浅色", themeBlack: "纯黑", themeAuto: "自动",
       catAll: "全部分类",
       results: "显示 {n} 个项目",
@@ -500,51 +497,6 @@
       list.map(function (p) { return cardHtml(p, view); }).join("") + "</div>";
   }
 
-
-  /* ---------------- live offers ---------------- */
-  function localized(v) {
-    if (v && typeof v === "object") return v[state.lang] || v.en || v.zh || "";
-    return v || "";
-  }
-
-  function offerIsLive(o) {
-    if (!o.endsAt) return true;
-    var end = Date.parse(o.endsAt + "T23:59:59+08:00");
-    return isNaN(end) || Date.now() <= end;
-  }
-
-  function offerHtml(o) {
-    var zh = state.lang === "zh";
-    var url = safeUrl(localized(o.url));
-    var img = localized(o.image);
-    var title = zh ? (o.titleZh || o.title) : o.title;
-    var desc = zh ? (o.descZh || o.desc) : o.desc;
-    var dates = zh ? (o.datesZh || o.dates) : o.dates;
-    return '<a class="offer" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
-      (img ? '<span class="offer-media"><img src="' + esc(img) + '" alt="' + esc(title) + '" width="1152" height="648" decoding="async" /></span>' : "") +
-      '<span class="offer-body">' +
-        '<span class="offer-meta"><span class="offer-live"><span class="offer-live-dot" aria-hidden="true"></span>' + esc(t("offerLive")) + "</span>" +
-          (o.by ? '<span class="offer-by">' + esc(o.by) + "</span>" : "") + "</span>" +
-        '<span class="offer-title">' + esc(title) + "</span>" +
-        (desc ? '<span class="offer-desc">' + esc(desc) + "</span>" : "") +
-        '<span class="offer-foot">' +
-          (dates ? '<span class="offer-dates"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + esc(dates) + "</span>" : "") +
-          '<span class="offer-cta">' + esc(t("offerView")) + "</span>" +
-        "</span>" +
-      "</span>" +
-    "</a>";
-  }
-
-  function renderOffers() {
-    var root = $("#offersRoot");
-    if (!root) return;
-    var show = state.section === "all" && state.query.trim() === "";
-    var live = show ? OFFERS.filter(offerIsLive) : [];
-    root.setAttribute("aria-label", t("offersLabel"));
-    root.innerHTML = live.map(offerHtml).join("");
-    root.hidden = live.length === 0;
-  }
-
   function renderSections() {
     var root = $("#sectionsRoot");
     var out = [];
@@ -567,7 +519,6 @@
     }
 
     root.innerHTML = out.join("");
-    renderOffers();
     $("#emptyState").hidden = out.length > 0;
     var rc = $("#resultCount");
     rc.textContent = !searching ? "" : total === 1 && state.lang !== "zh" ? t("resultsOne") : t("results").replace("{n}", total);
