@@ -872,6 +872,25 @@ window.TAPEECO_PROJECTS = [
 
   {
     section: "community",
+    name: "TapeMind",
+    nameZh: "TapeMind",
+    logo: "assets/logos/mefta_.jpg",
+    handle: "@mefta_",
+    twitter: "https://x.com/mefta_",
+    website: "https://tapemind.xyz",
+    url2: "https://github.com/meftaa/tapemind-mvp",
+    url2Label: "GitHub",
+    url2LabelZh: "GitHub",
+    launchedAt: "2026-12-18",
+    category: "DevTool",
+    tags: ["AI Circuits", "Verification", "X Layer"],
+    tagsZh: ["AI 电路", "验证", "X Layer"],
+    desc: "AI-assisted circuit studio for designing, simulating, and exhaustively verifying digital logic circuits before on-chain deployment. Its first circuit, TapeMind Processor #507, was deployed on X Layer and matched all 256 input combinations.",
+    descZh: "AI 辅助电路工作室，可在上链部署前设计、仿真并穷举验证数字逻辑电路。首个电路 TapeMind Processor #507 已部署到 X Layer，全部 256 种输入组合均匹配。"
+  },
+
+  {
+    section: "community",
     name: "TAPProof",
     nameZh: "TAPProof",
     logo: "assets/logos/im_comatose.jpg",
