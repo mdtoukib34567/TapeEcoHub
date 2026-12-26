@@ -259,6 +259,7 @@
       var out = flag.querySelector(".new-countdown");
       if (out && out.textContent !== text) out.textContent = text;
     });
+    refreshHomeFeatures();
   }
   setInterval(tickNewFlags, 1000);
 
@@ -543,7 +544,41 @@
       var list = byTab(tab).filter(function (p) { return out.indexOf(p) < 0; });
       out = out.concat(tab === "winners" ? winnersSorted(list) : list);
     });
-    return out;
+    return featureRecentOnHome(out);
+  }
+
+  var HOME_FEATURE_WINDOW = 12 * 60 * 60 * 1000;
+  var HOME_PINNED = 3;
+
+  function addedTime(p) { return Date.parse(p && p.addedAt); }
+
+  function isHomeFeatured(p, now) {
+    var age = now - addedTime(p);
+    return age >= 0 && age < HOME_FEATURE_WINDOW;
+  }
+
+  function featureRecentOnHome(list) {
+    var now = Date.now();
+    var pinned = list.slice(0, HOME_PINNED);
+    var rest = list.slice(HOME_PINNED);
+    var recent = rest.filter(function (p) { return isHomeFeatured(p, now); })
+      .sort(function (a, b) { return addedTime(b) - addedTime(a); });
+    if (!recent.length) return list;
+    return pinned.concat(recent, rest.filter(function (p) { return recent.indexOf(p) < 0; }));
+  }
+
+  function homeFeatureKey() {
+    var now = Date.now();
+    return PROJECTS.filter(function (p) { return isHomeFeatured(p, now); })
+      .map(function (p) { return p.name; }).sort().join("\n");
+  }
+  var lastHomeFeatureKey = homeFeatureKey();
+
+  function refreshHomeFeatures() {
+    var key = homeFeatureKey();
+    if (key === lastHomeFeatureKey) return;
+    lastHomeFeatureKey = key;
+    if (state.section === "all" || state.query.trim() !== "") renderSections();
   }
 
   function gridHtml(list, view) {
